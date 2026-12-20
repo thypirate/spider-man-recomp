@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Guidance for coding agents (Codex and others) working in this repository. `CLAUDE.md` has the full detail: disc facts,
+build commands, test runs, layout and rules. Where the two differ, `CLAUDE.md` wins. The owner's instructions and the
+current task come before both.
+
+## What this repo is
+
+A static-recompilation port of **Spider-Man (USA)** (PlayStation, one disc: SLUS-00875) on
+[PSXRecomp](https://github.com/mstan/psxrecomp) (PolyForm Noncommercial 1.0.0). The framework is the `psxrecomp/`
+submodule on the owner's fork `thypirate/psxrecomp`, branch `feat/input-schedule`. The Circuit Breakers, Porsche
+Challenge and Syphon Filter ports are the reference for framework, feature and packaging work, but they use other
+engines: none of their addresses or byte patterns apply here.
+
+The boot EXE loads at 0x80010000. More game code comes as 30 modules (`.bin` with a `.rel` beside each) inside the
+`CD.WAD` archive. Music and speech are XA audio in `COMPILED.XA`; there is no CD audio.
+
+`psxrecomp/AGENTS.md` belongs to the upstream framework author; its Beads database, `F:/` paths and build rules do
+not apply here. The engineering rules in `psxrecomp/CLAUDE.md` do apply.
+
+GTTeancum/SpideyPS1recomp (another port of this game, on another framework) has no licence: read it for leads only,
+check every fact on our disc, and copy no code, data or assets from it.
+
+## Hard rules
+
+- Never commit disc-derived or proprietary data: disc images, the BIOS, extracted files, runtime dumps, savestates,
+  `generated/`, `evidence/`, `analysis/`, build trees, zips. Never commit `scratchpad.md`, `plan.md`, `why.md` or
+  `SKILL-FEEDBACK.md`. All are gitignored; keep it that way. No absolute paths in committed config.
+- Never hand-edit `generated/`. Fix the recompiler or the config instead.
+- Framework fixes go only to the fork `thypirate/psxrecomp`, on their own branch, never upstream.
+- One new branch per task, from `main`. Commit only after the owner has tested and OK'd the change. Push only when
+  the owner asks. Subjects `feat: …`, `fix: …`, `chore: …`.
+- Don't post issues or PRs anywhere without explicit approval.
+- Evidence over inference: a finding cites an address plus a debug-server observation or disassembly reference.
+  Static analysis never counts as observed execution.
+- Same feel: no new effects, no AI art or upscales, no replacement models or suits, no change to how Spider-Man
+  moves, no official art.
+
+## Working alongside Claude
+
+Claude Code also works in this repo, often at the same time. To avoid stepping on each other:
+
+- Work in your own git worktree and branch (`git worktree add ../spider-<task>-tree -b <type>/<task> main`), with
+  your own build folder inside it.
+- Use your own debug port. Codex: **4950-4969**. Claude uses the rest of 4900-4999. Circuit Breakers sessions use
+  4800-4899, Porsche Challenge 4700-4799, SF1 4600-4699, SF2 4500-4599, SF3 43xx/44xx.
+- Load the `ps1-recomp` skill from `.agents/skills/` before you start. It is a gitignored copy, so a new worktree
+  needs it copied in (the brief says when it is there). Note in your report every place the skill was wrong or
+  missing for this game.
+- Each task comes with a brief from Claude or the owner: goal, files you own, savestates, done criteria. Don't edit
+  files outside your brief; if you must, say so in your report.
+- Deliverable: the diff, a short report (findings with evidence, before/after numbers, open questions) and, for
+  runtime changes, a zip build for the owner to playtest. Claude reviews the diff; the owner OKs it.
+- Write findings into a report file in your worktree's `analysis/<task>/`, not into the shared `scratchpad.md`.
+- Only kill processes you started. Run the game muted and with the controller blocked (see `CLAUDE.md`).
