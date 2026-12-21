@@ -100,6 +100,10 @@
               "note": "Level Select (EEL NATS cheat), Normal: l3a3."
             },
             {
+              "load_addr": "0x801539D4",
+              "note": "Attract demo dem3."
+            },
+            {
               "load_addr": "0x801561E8",
               "note": "Level Select (EEL NATS cheat), Normal: l3a4."
             },
@@ -294,6 +298,10 @@
             {
               "load_addr": "0x801B4F98",
               "note": "Level Select (EEL NATS cheat), Normal: l5a7."
+            },
+            {
+              "load_addr": "0x801BDA30",
+              "note": "Attract demo dem4."
             },
             {
               "load_addr": "0x801BDB80",
@@ -505,7 +513,7 @@
             },
             {
               "load_addr": "0x8018DA28",
-              "note": "Attract demo after the title."
+              "note": "Attract demo dem1 (the demos cycle dem1, dem3, dem2, dem4 while the title is left idle)."
             },
             {
               "load_addr": "0x8018F9D4",
@@ -634,6 +642,10 @@
               "note": "Level Select (EEL NATS cheat), Normal: l5a1."
             },
             {
+              "load_addr": "0x801C6238",
+              "note": "Attract demo dem4."
+            },
+            {
               "load_addr": "0x801C6388",
               "note": "Level Select (EEL NATS cheat), Normal: l5a5."
             },
@@ -669,7 +681,7 @@
     }
   ],
   "notes": [
-    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), and Training stages (analysis/tools/trsurvey.py, local; Standard controls), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Target Practice picks one of lfa10-18 at random; all four seen load training at the same base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added."
+    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), Training stages (analysis/tools/trsurvey.py, local; Standard and Kid Mode load alike) and the attract demos (analysis/tools/demosurvey.py, local), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Target Practice picks one of lfa10-18 at random; all six seen load training at the same base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added."
   ],
-  "expected_records": 88
+  "expected_records": 91
 }
