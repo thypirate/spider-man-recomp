@@ -1,0 +1,187 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLUS-00875",
+  "static_output": "generated/overlays_static.c",
+  "disc_hashes": {
+    "sha1": "65f186e0c8735f89768c6f782203882e95b02a29"
+  },
+  "cross_image_call_roots": true,
+  "bios_resident": true,
+  "checks": [],
+  "images": [
+    {
+      "method": "indexed_relocated_members",
+      "index_file": "CD.HED",
+      "data_file": "CD.WAD",
+      "index_sha256": "858d5090556d1aba32014d78814c8888053ad1ac6c6f888f261b918be4a881c3",
+      "data_sha256": "d31f241eb5b0e1525323c086352fd5d89de347fe31e87361cfb26de7f240450e",
+      "name_alignment": 4,
+      "index_terminator": "0xFF",
+      "image_suffix": ".bin",
+      "relocation_suffix": ".rel",
+      "note": "Code modules. Loader 0x8001B990: allocates each image from the game heap (0x800651C8), reads name.bin, relocates it with name.rel (0x8001BF58, the counted-container kinds exactly), then calls image+0 (jalr at 0x8001BB18), hence entry_offsets [0]. The heap address depends on the route, so each observed placement is its own guarded variant; unseen placements run interpreted.",
+      "members": [
+        {
+          "name": "blackcat",
+          "image_size": 6412,
+          "relocation_count": 104,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x80162438",
+              "note": "Level 1 Bank Heist, loaded right after thug (route4, two runs, 2026-12-21)."
+            }
+          ]
+        },
+        {
+          "name": "shell",
+          "image_size": 112912,
+          "relocation_count": 1878,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014D5AC",
+              "note": "Title and menus, every HLE run (2026-12-21); the image in RAM equals the disc image relocated here."
+            }
+          ]
+        },
+        {
+          "name": "thug",
+          "image_size": 46484,
+          "relocation_count": 832,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8018DA28",
+              "note": "Attract demo after the title (2026-12-21, two runs)."
+            },
+            {
+              "load_addr": "0x80156C30",
+              "note": "New Game, Normal, level 1 Bank Heist (route4, two runs, 2026-12-21)."
+            }
+          ]
+        }
+      ],
+      "excluded_members": [
+        {
+          "name": "carnage",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "chopper",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "cop",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "docock",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "hostage",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "jonah",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l2a1lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l5a5lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l5a6lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l5a7lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l6a1lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l6a2lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "l6a3lsc",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "lizard",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "lizman",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "mj",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "mysterio",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "rhino",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "scorpion",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "simby",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "spclone",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "submarin",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "superock",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "torch",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "training",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "turret",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        },
+        {
+          "name": "venom",
+          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Placements are observed with analysis/tools/ovl_poll.py (local): it polls the game's resident-module list at 0x800B4DBC and checks the image in RAM against the disc image relocated at that base."
+  ],
+  "expected_records": 5
+}
