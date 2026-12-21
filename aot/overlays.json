@@ -280,6 +280,18 @@
           ],
           "placements": [
             {
+              "load_addr": "0x801A3134",
+              "note": "Training > Survival Mode > Combat Room: lba3."
+            },
+            {
+              "load_addr": "0x801A7834",
+              "note": "Training > Time Attack: l9a3."
+            },
+            {
+              "load_addr": "0x801A9670",
+              "note": "Training > Survival Mode > Building Top: lca3."
+            },
+            {
               "load_addr": "0x801B4F98",
               "note": "Level Select (EEL NATS cheat), Normal: l5a7."
             },
@@ -388,6 +400,14 @@
           ],
           "placements": [
             {
+              "load_addr": "0x8018C734",
+              "note": "Training > Time Attack: l9a4."
+            },
+            {
+              "load_addr": "0x8018C768",
+              "note": "Training > Survival Mode > Combat Room: lba4."
+            },
+            {
               "load_addr": "0x801907D8",
               "note": "Level Select (EEL NATS cheat), Normal: l7a2."
             },
@@ -398,6 +418,10 @@
             {
               "load_addr": "0x80192498",
               "note": "Level Select (EEL NATS cheat), Normal: l7a4."
+            },
+            {
+              "load_addr": "0x80199DEC",
+              "note": "Training > Survival Mode > Building Top: lca4."
             },
             {
               "load_addr": "0x8019F024",
@@ -464,6 +488,18 @@
           ],
           "placements": [
             {
+              "load_addr": "0x801539D4",
+              "note": "Training > Survival Mode > Combat Room: lba1; Training > Time Attack: l9a1."
+            },
+            {
+              "load_addr": "0x80153BD4",
+              "note": "Training > Survival Mode > Combat Room: lba2."
+            },
+            {
+              "load_addr": "0x801541D4",
+              "note": "Training > Time Attack: l9a2."
+            },
+            {
               "load_addr": "0x80156C30",
               "note": "Level Select (EEL NATS cheat), Normal: l1a1."
             },
@@ -476,6 +512,14 @@
               "note": "Level Select (EEL NATS cheat), Normal: l2a1."
             },
             {
+              "load_addr": "0x801946C0",
+              "note": "Training > Survival Mode > Building Top: lca2."
+            },
+            {
+              "load_addr": "0x8019786C",
+              "note": "Training > Survival Mode > Building Top: lca1."
+            },
+            {
               "load_addr": "0x80199CB8",
               "note": "Level Select (EEL NATS cheat), Normal: l1a3."
             },
@@ -486,6 +530,72 @@
             {
               "load_addr": "0x801C1ED0",
               "note": "Level Select (EEL NATS cheat), Normal: l1a2."
+            }
+          ]
+        },
+        {
+          "name": "training",
+          "image_size": 3672,
+          "relocation_count": 70,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Training > Item Collection > Zip-Line Training: lha1; Training > Speed Training: lda3."
+            },
+            {
+              "load_addr": "0x8014A70C",
+              "note": "Training > Survival Mode > Building Top: lca1, lca2, lca3."
+            },
+            {
+              "load_addr": "0x8014A888",
+              "note": "Training > Target Practice: lfa11, lfa12, lfa16, lfa17."
+            },
+            {
+              "load_addr": "0x8014ACD0",
+              "note": "Training > Speed Training: lda1."
+            },
+            {
+              "load_addr": "0x80151B28",
+              "note": "Training > Speed Training: lda2."
+            },
+            {
+              "load_addr": "0x801533D4",
+              "note": "Training > Item Collection > Item Hunt: lga1."
+            },
+            {
+              "load_addr": "0x8015F1DC",
+              "note": "Training > Survival Mode > Combat Room: lba1; Training > Time Attack: l9a1."
+            },
+            {
+              "load_addr": "0x8015F3DC",
+              "note": "Training > Survival Mode > Combat Room: lba2."
+            },
+            {
+              "load_addr": "0x8015F9DC",
+              "note": "Training > Time Attack: l9a2."
+            },
+            {
+              "load_addr": "0x8019AF3C",
+              "note": "Training > Time Attack: l9a4."
+            },
+            {
+              "load_addr": "0x8019AF70",
+              "note": "Training > Survival Mode > Combat Room: lba4."
+            },
+            {
+              "load_addr": "0x801A85F4",
+              "note": "Training > Survival Mode > Building Top: lca4."
+            },
+            {
+              "load_addr": "0x801AB93C",
+              "note": "Training > Survival Mode > Combat Room: lba3."
+            },
+            {
+              "load_addr": "0x801B003C",
+              "note": "Training > Time Attack: l9a3."
             }
           ]
         },
@@ -553,17 +663,13 @@
       "excluded_members": [
         {
           "name": "torch",
-          "reason": "Not loaded in the first 5,000 frames of any Level Select entry, the menus or the attract demo; no placement established yet. Runs interpreted."
-        },
-        {
-          "name": "training",
-          "reason": "Not loaded in the first 5,000 frames of any Level Select entry, the menus or the attract demo; no placement established yet. Runs interpreted."
+          "reason": "Named only by the trigger file of l1a2a, a sub-area outside Level Select and Training; not seen loaded yet, so no placement is established. Runs interpreted."
         }
       ]
     }
   ],
   "notes": [
-    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added."
+    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), and Training stages (analysis/tools/trsurvey.py, local; Standard controls), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Target Practice picks one of lfa10-18 at random; all four seen load training at the same base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added."
   ],
-  "expected_records": 63
+  "expected_records": 88
 }
