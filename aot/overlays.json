@@ -31,7 +31,337 @@
           "placements": [
             {
               "load_addr": "0x80162438",
-              "note": "Level 1 Bank Heist, loaded right after thug (route4, two runs, 2026-12-21)."
+              "note": "Level Select (EEL NATS cheat), Normal: l1a1."
+            },
+            {
+              "load_addr": "0x801C70C8",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a3."
+            },
+            {
+              "load_addr": "0x801CD6D8",
+              "note": "Level Select (EEL NATS cheat), Normal: l1a2."
+            }
+          ]
+        },
+        {
+          "name": "carnage",
+          "image_size": 28968,
+          "relocation_count": 372,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8018A8EC",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a5."
+            }
+          ]
+        },
+        {
+          "name": "chopper",
+          "image_size": 26340,
+          "relocation_count": 257,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8015555C",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a2."
+            },
+            {
+              "load_addr": "0x8015C09C",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a3."
+            },
+            {
+              "load_addr": "0x8015F9F0",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a4."
+            },
+            {
+              "load_addr": "0x80160D50",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a5."
+            },
+            {
+              "load_addr": "0x80161360",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a1."
+            }
+          ]
+        },
+        {
+          "name": "cop",
+          "image_size": 37316,
+          "relocation_count": 688,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x80152894",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a3."
+            },
+            {
+              "load_addr": "0x801561E8",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a4."
+            },
+            {
+              "load_addr": "0x80157548",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a5."
+            },
+            {
+              "load_addr": "0x80157B58",
+              "note": "Level Select (EEL NATS cheat), Normal: l3a1."
+            }
+          ]
+        },
+        {
+          "name": "docock",
+          "image_size": 21984,
+          "relocation_count": 352,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801B74B8",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a4."
+            }
+          ]
+        },
+        {
+          "name": "hostage",
+          "image_size": 3808,
+          "relocation_count": 69,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l1a3, l1a4."
+            },
+            {
+              "load_addr": "0x8014AD34",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a1."
+            }
+          ]
+        },
+        {
+          "name": "jonah",
+          "image_size": 11668,
+          "relocation_count": 234,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801AE304",
+              "note": "Level Select (EEL NATS cheat), Normal: l2a2."
+            }
+          ]
+        },
+        {
+          "name": "l2a1lsc",
+          "image_size": 2436,
+          "relocation_count": 63,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l2a1."
+            }
+          ]
+        },
+        {
+          "name": "l5a5lsc",
+          "image_size": 1580,
+          "relocation_count": 29,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a5."
+            }
+          ]
+        },
+        {
+          "name": "l5a6lsc",
+          "image_size": 1224,
+          "relocation_count": 20,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a6."
+            }
+          ]
+        },
+        {
+          "name": "l5a7lsc",
+          "image_size": 712,
+          "relocation_count": 10,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a7."
+            }
+          ]
+        },
+        {
+          "name": "l6a1lsc",
+          "image_size": 888,
+          "relocation_count": 13,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a1."
+            }
+          ]
+        },
+        {
+          "name": "l6a2lsc",
+          "image_size": 480,
+          "relocation_count": 8,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a2."
+            }
+          ]
+        },
+        {
+          "name": "l6a3lsc",
+          "image_size": 480,
+          "relocation_count": 8,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a3."
+            }
+          ]
+        },
+        {
+          "name": "lizard",
+          "image_size": 956,
+          "relocation_count": 22,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014AED8",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a3."
+            }
+          ]
+        },
+        {
+          "name": "lizman",
+          "image_size": 34320,
+          "relocation_count": 665,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801B4F98",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a7."
+            },
+            {
+              "load_addr": "0x801BDB80",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a5."
+            },
+            {
+              "load_addr": "0x801C25B4",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a1."
+            },
+            {
+              "load_addr": "0x801C2B28",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a2."
+            },
+            {
+              "load_addr": "0x801C7550",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a3."
+            },
+            {
+              "load_addr": "0x801CBC4C",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a4."
+            },
+            {
+              "load_addr": "0x801CE134",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a6."
+            }
+          ]
+        },
+        {
+          "name": "mj",
+          "image_size": 984,
+          "relocation_count": 22,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014A6D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a4."
+            }
+          ]
+        },
+        {
+          "name": "mysterio",
+          "image_size": 28696,
+          "relocation_count": 417,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x80193AA0",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a5."
+            }
+          ]
+        },
+        {
+          "name": "rhino",
+          "image_size": 21576,
+          "relocation_count": 346,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x80186614",
+              "note": "Level Select (EEL NATS cheat), Normal: l4a1."
+            }
+          ]
+        },
+        {
+          "name": "scorpion",
+          "image_size": 36036,
+          "relocation_count": 456,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801A52FC",
+              "note": "Level Select (EEL NATS cheat), Normal: l2a2."
             }
           ]
         },
@@ -45,7 +375,83 @@
           "placements": [
             {
               "load_addr": "0x8014D5AC",
-              "note": "Title and menus, every HLE run (2026-12-21); the image in RAM equals the disc image relocated here."
+              "note": "Title, menus and Level Select; every boot, also after quitting a level."
+            }
+          ]
+        },
+        {
+          "name": "simby",
+          "image_size": 58640,
+          "relocation_count": 772,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801907D8",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a2."
+            },
+            {
+              "load_addr": "0x80191698",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a3."
+            },
+            {
+              "load_addr": "0x80192498",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a4."
+            },
+            {
+              "load_addr": "0x8019F024",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a1."
+            },
+            {
+              "load_addr": "0x801B4104",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a1."
+            },
+            {
+              "load_addr": "0x801C90D0",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a3."
+            }
+          ]
+        },
+        {
+          "name": "spclone",
+          "image_size": 6020,
+          "relocation_count": 92,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801A0CA0",
+              "note": "Level Select (EEL NATS cheat), Normal: l7a4."
+            }
+          ]
+        },
+        {
+          "name": "submarin",
+          "image_size": 920,
+          "relocation_count": 23,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8014B184",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a5."
+            }
+          ]
+        },
+        {
+          "name": "superock",
+          "image_size": 22080,
+          "relocation_count": 385,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801B8FA4",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a6."
             }
           ]
         },
@@ -58,130 +464,106 @@
           ],
           "placements": [
             {
-              "load_addr": "0x8018DA28",
-              "note": "Attract demo after the title (2026-12-21, two runs)."
+              "load_addr": "0x80156C30",
+              "note": "Level Select (EEL NATS cheat), Normal: l1a1."
             },
             {
-              "load_addr": "0x80156C30",
-              "note": "New Game, Normal, level 1 Bank Heist (route4, two runs, 2026-12-21)."
+              "load_addr": "0x8018DA28",
+              "note": "Attract demo after the title."
+            },
+            {
+              "load_addr": "0x8018F9D4",
+              "note": "Level Select (EEL NATS cheat), Normal: l2a1."
+            },
+            {
+              "load_addr": "0x80199CB8",
+              "note": "Level Select (EEL NATS cheat), Normal: l1a3."
+            },
+            {
+              "load_addr": "0x801A22C8",
+              "note": "Level Select (EEL NATS cheat), Normal: l1a4."
+            },
+            {
+              "load_addr": "0x801C1ED0",
+              "note": "Level Select (EEL NATS cheat), Normal: l1a2."
+            }
+          ]
+        },
+        {
+          "name": "turret",
+          "image_size": 7508,
+          "relocation_count": 93,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x80189C98",
+              "note": "Level Select (EEL NATS cheat), Normal: l8a2."
+            }
+          ]
+        },
+        {
+          "name": "venom",
+          "image_size": 37364,
+          "relocation_count": 487,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x8018D5F0",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a2."
+            },
+            {
+              "load_addr": "0x801999E0",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a4."
+            },
+            {
+              "load_addr": "0x801A2130",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a1."
+            },
+            {
+              "load_addr": "0x801C6388",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a5."
+            },
+            {
+              "load_addr": "0x801C7304",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a3."
+            },
+            {
+              "load_addr": "0x801CADBC",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a1."
+            },
+            {
+              "load_addr": "0x801CB330",
+              "note": "Level Select (EEL NATS cheat), Normal: l6a2."
+            },
+            {
+              "load_addr": "0x801CFD58",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a3."
+            },
+            {
+              "load_addr": "0x801D4454",
+              "note": "Level Select (EEL NATS cheat), Normal: l5a4."
             }
           ]
         }
       ],
       "excluded_members": [
         {
-          "name": "carnage",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "chopper",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "cop",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "docock",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "hostage",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "jonah",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l2a1lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l5a5lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l5a6lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l5a7lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l6a1lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l6a2lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "l6a3lsc",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "lizard",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "lizman",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "mj",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "mysterio",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "rhino",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "scorpion",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "simby",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "spclone",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "submarin",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "superock",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
           "name": "torch",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+          "reason": "Not loaded in the first 5,000 frames of any Level Select entry, the menus or the attract demo; no placement established yet. Runs interpreted."
         },
         {
           "name": "training",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "turret",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
-        },
-        {
-          "name": "venom",
-          "reason": "No heap placement established yet (phase 3 level survey); runs interpreted until one is."
+          "reason": "Not loaded in the first 5,000 frames of any Level Select entry, the menus or the attract demo; no placement established yet. Runs interpreted."
         }
       ]
     }
   ],
   "notes": [
-    "Placements are observed with analysis/tools/ovl_poll.py (local): it polls the game's resident-module list at 0x800B4DBC and checks the image in RAM against the disc image relocated at that base."
+    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added."
   ],
-  "expected_records": 5
+  "expected_records": 63
 }
