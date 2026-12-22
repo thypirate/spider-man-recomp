@@ -63,7 +63,7 @@ psxrecomp_add_game_runtime(psx-runtime
     # Native code for the code modules in CD.WAD at their observed heap placements (aot/overlays.json).
     GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/overlays_static.c"
     # Our own feature code, one file per package in mods/preloaded/packages/.
-    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_rate.c"
+    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_rate.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_widescreen.c"
     # CODEGEN_SETUP_SOURCES — add with recomp-ui / wizard later
 )
 
