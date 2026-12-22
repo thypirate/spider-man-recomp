@@ -199,6 +199,10 @@ static int32_t obj_dt(uint32_t obj) { return (int32_t)rd(obj + 0x80u); }
  * has come for PLAY_GRACE vblanks (a level pass takes at most 6, the game's dt cap). */
 #define PLAY_GRACE 8u
 static unsigned s_play_age = PLAY_GRACE;
+/* The hooks below keep the level at the 30 pace when a pass takes one vblank. Outside the level loop (menus, the
+ * title, movies) no wait is skipped, so the game runs as at 30 and the hooks must leave it alone: in the main menu
+ * the animation hook zeroed the step of the Spider-Man model (dt 0 there), and it stood still. */
+static int rate60(void) { return s_sixty && s_play_age < PLAY_GRACE; }
 static void timing(void) {
     psx_mod_set_guest_cycle_scale_gate(s_sixty && s_play_age < PLAY_GRACE);
     psx_mod_set_gpu_time_scale(s_sixty ? GPU_TIME_SCALE : 1u);
@@ -221,7 +225,7 @@ static int wait_vblanks(struct CPUState* cpu, uint32_t address) {
 }
 static void anim_step(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty) return;
+    if (!rate60()) return;
     const int32_t dt = (int32_t)psx_mod_read_word((cpu->gpr[4] + 0x80u) & 0x1FFFFFu);
     if (dt >= 2) return;
     cpu->gpr[5] = dt <= 0 ? 0u : (uint32_t)((int32_t)cpu->gpr[5] / 2); /* rounds toward zero, as the game does */
@@ -250,7 +254,7 @@ static int32_t s_olog[OLOG_N][8];
 static unsigned s_olog_head;
 /* Returns the axes to update by hand (bit i = axis i), or -1 to let the original call run. */
 static int odd_pass_axes(struct CPUState* cpu, uint32_t ra, int first) {
-    if (!s_sixty || (cpu->gpr[31] & 0x1FFFFFFFu) != ra) return -1;
+    if (!rate60() || (cpu->gpr[31] & 0x1FFFFFFFu) != ra) return -1;
     const uint32_t obj = cpu->gpr[4] - 0x60u, stamp = rd(obj + 0x7Cu);
     if (obj_dt(obj) >= 2 || !(stamp & 1u)) return -1;
     const int k = track_get(obj);
@@ -320,7 +324,7 @@ static int slide_skip(uint32_t obj) {
 static void slide_dt(struct CPUState* cpu, uint32_t address) {
     (void)address;
     const uint32_t target = rd(cpu->gpr[7] + 4u);
-    if (!s_sixty || !s_run_obj || target != s_run_obj || !s_split[s_run_slot].slid) return;
+    if (!rate60() || !s_run_obj || target != s_run_obj || !s_split[s_run_slot].slid) return;
     cpu->gpr[8] = (uint32_t)s_run_dt;
     s_slide_dt++;
 }
@@ -361,7 +365,7 @@ static void pass_count(struct CPUState* cpu, uint32_t address) {
     (void)address;
     const uint32_t clock = rd(GAME_CLOCK), d = clock - s_count_clock;
     s_count_clock = clock;
-    if (!s_sixty || d != 1u) s_count_held = 0;
+    if (!rate60() || d != 1u) s_count_held = 0;
     else {
         s_count_held ^= 1;
         if (s_count_held) { cpu->gpr[2] -= 1u; cpu->gpr[3] -= 1u; s_count_holds++; } /* both counters stay this pass */
@@ -370,15 +374,15 @@ static void pass_count(struct CPUState* cpu, uint32_t address) {
 static uint64_t s_pickup_holds, s_pickup_mids, s_shake_holds;
 static void pickup_life(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (s_sixty && s_count_held) { cpu->gpr[2] += 1u; s_pickup_holds++; }
+    if (rate60() && s_count_held) { cpu->gpr[2] += 1u; s_pickup_holds++; }
 }
 static void pickup_fade(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (s_sixty && s_count_held) cpu->gpr[2] += 2u;
+    if (rate60() && s_count_held) cpu->gpr[2] += 2u;
 }
 static int pickup_move(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty || !s_count_held) return 0;
+    if (!rate60() || !s_count_held) return 0;
     const uint32_t obj = cpu->gpr[4];
     const int32_t spin = (int16_t)psx_mod_read_half((obj + 0x86u) & 0x1FFFFFu), dt = (int32_t)rd(obj + 0x80u);
     psx_mod_write_half((obj + 0x12u) & 0x1FFFFFu, (uint16_t)((psx_mod_read_half((obj + 0x12u) & 0x1FFFFFu) + spin * dt) & 0xFFF));
@@ -394,12 +398,12 @@ static int pickup_move(struct CPUState* cpu, uint32_t address) {
 }
 static void shake_decay(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (s_sixty && s_count_held) { cpu->gpr[2] = cpu->gpr[3]; s_shake_holds++; }
+    if (rate60() && s_count_held) { cpu->gpr[2] = cpu->gpr[3]; s_shake_holds++; }
 }
 static uint64_t s_feeler_skips;
 static void feeler(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (s_sixty && s_count_held && cpu->gpr[3] == 1u) { cpu->gpr[3] = 0; s_feeler_skips++; } /* branches past it */
+    if (rate60() && s_count_held && cpu->gpr[3] == 1u) { cpu->gpr[3] = 0; s_feeler_skips++; } /* branches past it */
 }
 static uint64_t s_upd_runs, s_upd_holds, s_upd_kept;
 static int s_upd_inner;
@@ -407,7 +411,7 @@ static int s_upd_inner;
 static struct { uint32_t vt, fn, n; } s_pk[PK_N]; /* test: the element kinds updated, for "sm_rate plist" */
 static int updates(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty || s_upd_inner) return 0;
+    if (!rate60() || s_upd_inner) return 0;
     const uint32_t first = cpu->gpr[4], ra = cpu->gpr[31];
     for (uint32_t e = first, guard = 0; e && guard < 512; e = rd(e + 4u), guard++) {
         const uint32_t vt = rd(e + 0x38u), fn = rd(vt + 0x14u);
@@ -434,7 +438,7 @@ static unsigned s_arc_next;
 static uint64_t s_arc_runs, s_arc_skips;
 static int strip_arc(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty) return 0;
+    if (!rate60()) return 0;
     const uint32_t obj = cpu->gpr[4];
     int k = -1;
     for (int j = 0; j < ARC_N; j++) if (s_arc[j].obj == obj) { k = j; break; }
@@ -450,7 +454,7 @@ static int obj_update(struct CPUState* cpu, uint32_t address) {
     const uint32_t handler = rd(cls + 0x1Cu);
     if ((handler < MODULE_LO || handler >= 0x80200000u) && handler != SCRIPT_OBJ && handler != SCRIPT_OBJ2) return 0;
     const int hs = handler_stats(obj, handler);
-    if (!s_sixty) return 0;
+    if (!rate60()) return 0;
     const uint32_t self = obj + (uint32_t)(int32_t)(int16_t)psx_mod_read_half((cls + 0x18u) & 0x1FFFFFu);
     const int anim = psx_mod_read_half(obj & 0x1FFFFFu) & 2u;
     (void)psx_mod_call_guest(cpu, OBJ_TICK, ra, obj, 0, 0, 0);
@@ -520,7 +524,7 @@ static int obj_update(struct CPUState* cpu, uint32_t address) {
 /* What the handler's pass did, for the movement-only pass after it. */
 static int enemy_move_seen(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (s_sixty && s_run_obj && cpu->gpr[4] == s_run_obj && s_split[s_run_slot].obj == s_run_obj) {
+    if (rate60() && s_run_obj && cpu->gpr[4] == s_run_obj && s_split[s_run_slot].obj == s_run_obj) {
         s_split[s_run_slot].moved = 1;
         s_split[s_run_slot].a1 = cpu->gpr[5];
     }
@@ -528,7 +532,7 @@ static int enemy_move_seen(struct CPUState* cpu, uint32_t address) {
 }
 static int render_xform_seen(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (s_sixty && s_run_obj && cpu->gpr[4] == s_run_obj && s_split[s_run_slot].obj == s_run_obj) {
+    if (rate60() && s_run_obj && cpu->gpr[4] == s_run_obj && s_split[s_run_slot].obj == s_run_obj) {
         if (!s_split[s_run_slot].drawn && !s_split[s_run_slot].moved) s_split[s_run_slot].xfirst = 1;
         s_split[s_run_slot].drawn = 1;
     }
@@ -543,7 +547,7 @@ static void enemy_move_dt(struct CPUState* cpu, uint32_t address) {
         l[0] = obj; l[1] = cpu->gpr[5]; l[2] = rd(sp + 0x58u); l[3] = rd(obj + 0x2A4u); l[4] = rd(obj + 0x2A8u);
         s_skip_moves++;
     }
-    if (!s_sixty || !s_run_obj || obj != s_run_obj) return;
+    if (!rate60() || !s_run_obj || obj != s_run_obj) return;
     const int32_t step = (int32_t)rd(sp + 0x58u);
     if (step <= s_run_dt) return;
     if (cpu->gpr[5]) wr(obj + 0x1F4u, rd(obj + 0x1F4u) + (uint32_t)(step - s_run_dt)); /* a1 is still the argument */
@@ -555,7 +559,7 @@ static int32_t half_for(uint32_t obj, int32_t v) { return (rd(obj + 0x7Cu) & 1u)
 static int vec_add(struct CPUState* cpu, uint32_t a) {
     (void)a;
     if (enemy_skip_call(cpu, ENEMY_ROOT_RA) || enemy_skip_call(cpu, ENEMY_ACCEL_RA)) return 1;
-    if (s_sixty && (cpu->gpr[31] & 0x1FFFFFFFu) == MOVE_RIDE_RA) { /* position += velocity, once per pass */
+    if (rate60() && (cpu->gpr[31] & 0x1FFFFFFFu) == MOVE_RIDE_RA) { /* position += velocity, once per pass */
         const uint32_t obj = cpu->gpr[4] - 4u;
         if (obj_dt(obj) >= 2) return 0;
         for (uint32_t i = 0; i < 3; i++)
@@ -598,7 +602,7 @@ static void move_step(struct CPUState* cpu, uint32_t address) {
     (void)address;
     s_move_obj = 0;
     const uint32_t obj = cpu->gpr[19], sp = cpu->gpr[29];
-    if (!s_sixty || obj_dt(obj) >= 2) return;
+    if (!rate60() || obj_dt(obj) >= 2) return;
     const int odd = (int)(rd(obj + 0x7Cu) & 1u);
     for (int i = 0; i < 3; i++) {
         const int32_t v = (int32_t)rd(sp + 0x30u + 4u * (uint32_t)i);
@@ -614,7 +618,7 @@ static void move_step(struct CPUState* cpu, uint32_t address) {
 static void move_saved(struct CPUState* cpu, uint32_t address) {
     (void)address;
     const uint32_t obj = cpu->gpr[19], sp = cpu->gpr[29];
-    if (!s_sixty || s_move_obj != obj) return;
+    if (!rate60() || s_move_obj != obj) return;
     s_move_obj = 0;
     for (int i = 0; i < 3; i++) {
         const int32_t step = (int32_t)rd(sp + 0x30u + 4u * (uint32_t)i);
@@ -626,7 +630,7 @@ static void move_saved(struct CPUState* cpu, uint32_t address) {
 static void move_landing(struct CPUState* cpu, uint32_t address) {
     (void)address;
     const uint32_t obj = cpu->gpr[19];
-    if (!s_sixty || obj_dt(obj) >= 2) return;
+    if (!rate60() || obj_dt(obj) >= 2) return;
     const int32_t s6 = (int32_t)cpu->gpr[22];
     cpu->gpr[17] = (uint32_t)((rd(obj + 0x7Cu) & 1u) ? s6 - (s6 >> 1) : s6 >> 1); /* two passes add up to s6 */
 }
@@ -634,7 +638,7 @@ static void move_landing(struct CPUState* cpu, uint32_t address) {
 static void wall_step(struct CPUState* cpu, uint32_t address) {
     (void)address;
     const uint32_t obj = cpu->gpr[20], sp = cpu->gpr[29];
-    if (!s_sixty || obj_dt(obj) >= 2) return;
+    if (!rate60() || obj_dt(obj) >= 2) return;
     for (uint32_t i = 0; i < 3; i++) wr(sp + 0x30u + 4u * i, (uint32_t)half_for(obj, (int32_t)rd(sp + 0x30u + 4u * i)));
     s_wall_steps++;
 }
@@ -642,7 +646,7 @@ static void wall_step(struct CPUState* cpu, uint32_t address) {
  * covers half of one, so up to half a pass left is a full (halved) step: scale by twice the time left, at most 1. */
 static void jump_part(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty || obj_dt(cpu->gpr[22]) >= 2) return;
+    if (!rate60() || obj_dt(cpu->gpr[22]) >= 2) return;
     const uint32_t left = cpu->gpr[3];
     cpu->gpr[3] = left >= 0x8000u ? 0x10000u : left << 1;
     s_jump_parts++;
@@ -651,20 +655,20 @@ static void jump_part(struct CPUState* cpu, uint32_t address) {
  * stick * dt * ramp, so a ramp that grows every vblank speeds up twice as fast. A dt-1 pass adds half. */
 static void input_lock(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty || (int32_t)cpu->gpr[5] <= 0 || !(cpu->gpr[5] & 1u)) return;
+    if (!rate60() || (int32_t)cpu->gpr[5] <= 0 || !(cpu->gpr[5] & 1u)) return;
     cpu->gpr[5]++;
     s_locks++;
 }
 static void aim_ramp(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty || obj_dt(cpu->gpr[16]) >= 2) return;
+    if (!rate60() || obj_dt(cpu->gpr[16]) >= 2) return;
     cpu->gpr[2] -= 0x10u;
     s_aim_ramps++;
 }
 /* The camera eases toward its goals by a fixed share per pass. On a dt-1 pass take the share a that, done twice,
  * covers what the game's share f covers in one pass: (1 - a)^2 = 1 - f. */
 static double half_share(double f) { return f <= 0.0 ? 0.0 : f >= 1.0 ? 1.0 : 1.0 - sqrt(1.0 - f); }
-static int cam_half_pass(uint32_t cam) { return s_sixty && obj_dt(cam) < 2; }
+static int cam_half_pass(uint32_t cam) { return rate60() && obj_dt(cam) < 2; }
 /* Target point: per axis k/16 of the new point and (16-k)/16 of the last (k at +0x130..+0x138). Blend here with the
  * half share and hand the game the result as both inputs. */
 static void cam_blend(struct CPUState* cpu, uint32_t address) {
@@ -704,7 +708,7 @@ static void cam_dist_half(struct CPUState* cpu, uint32_t address) { (void)addres
 /* The velocity the movement code leaves (the fall path writes the y velocity back only at its end). */
 static void move_exit(struct CPUState* cpu, uint32_t address) {
     (void)address;
-    if (!s_sixty) return;
+    if (!rate60()) return;
     const uint32_t obj = cpu->gpr[19];
     const int k = track_get(obj);
     for (uint32_t i = 0; i < 3; i++) s_track[k].v[i] = (int32_t)rd(obj + 0x60u + 4u * i);
@@ -732,7 +736,9 @@ static void forget(void) {
 static void vblank(void) {
     if (s_play_age < PLAY_GRACE && ++s_play_age == PLAY_GRACE) timing();
 }
-static void restored(void) { s_play_age = PLAY_GRACE; timing(); forget(); } /* the GPU time scale is not part of savestates */
+/* A savestate is most often taken in a level: start as in the level loop, so the first pass after a load keeps the
+ * 30 pace too. In a menu the gate shuts again after PLAY_GRACE vblanks. */
+static void restored(void) { s_play_age = 0; timing(); forget(); } /* the GPU time scale is not part of savestates */
 static int option_changed(const char* option_id, const char* value) {
     (void)option_id; (void)value;
     apply();
