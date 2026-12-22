@@ -17,7 +17,7 @@ It uses another engine than the earlier ports: Syphon Filter 1-3 (`thypirate/syp
 `-3-recomp`), Porsche Challenge (`thypirate/porsche-challenge-recomp`) and Circuit Breakers
 (`thypirate/circuit-breakers-recomp`). Their framework work, build recipe, launcher and release process carry over;
 their hook sites, byte patterns and addresses do not. The layout is PSXRecomp's New Project Layout: game code and
-config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `feat/input-schedule`, and
+config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `main`, and
 `recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `feat/smaa`.
 
 Status (2026-12-22): the game builds and runs natively on Windows. All 34 levels and the 18 training stages load
@@ -129,7 +129,7 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
 - **Framework rules apply** (`psxrecomp/CLAUDE.md`): faithful core over per-game hacks, no printf debugging or log
   files (use the debug server), unknown is acceptable, guessing is not. `psxrecomp/AGENTS.md` (Beads, `F:/` paths)
   is the upstream author's machine setup and does not apply here. Framework fixes go only to the fork
-  `thypirate/psxrecomp`, on their own branch with a PR into `feat/input-schedule`, never upstream, never as patch files
+  `thypirate/psxrecomp`, on their own branch with a PR into `main`, never upstream, never as patch files
   here.
 - **Evidence over inference.** A finding cites an address plus a debug-server observation or a disassembly
   reference; mark each line O (observed) or I (inferred). Anything else is an open question.

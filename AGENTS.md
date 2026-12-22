@@ -8,7 +8,7 @@ current task come before both.
 
 A static-recompilation port of **Spider-Man (USA)** (PlayStation, one disc: SLUS-00875) on
 [PSXRecomp](https://github.com/mstan/psxrecomp) (PolyForm Noncommercial 1.0.0). The framework is the `psxrecomp/`
-submodule on the owner's fork `thypirate/psxrecomp`, branch `feat/input-schedule`. The Circuit Breakers, Porsche
+submodule on the owner's fork `thypirate/psxrecomp`, branch `main`. The Circuit Breakers, Porsche
 Challenge and Syphon Filter ports are the reference for framework, feature and packaging work, but they use other
 engines: none of their addresses or byte patterns apply here.
 
