@@ -33,11 +33,29 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "generated"
 strict = true
+# Functions a mod may hook at their entry. sm.enhancement.frame-rate (src/sm_rate.c): the vblank wait, the vector
+# helpers the movement code calls for its velocity, rand (a test counter), the generic object update, the module
+# objects' movement and render transform (enemies at rate 60), the effect list update, the beam effect step, the
+# slerp the camera turns with and the pickups' spin and fall.
+mod_function_entry_funcs = ["0x8005E748", "0x80065AC0", "0x80065C50", "0x80065A64", "0x8005E7A0", "0x8005A4DC", "0x8003C028", "0x8007A648", "0x8003553C", "0x800114BC", "0x8006CB24", "0x8001EA24"]
+# Instructions a mod may hook: sm.enhancement.frame-rate, the animation step, the movement step and the module
+# objects' movement dt, the slide controller's dt (attack lunges), the module pass counter, the player's wall feeler,
+# the wall movement's step, the jump's last rise pass, the stick ramp (target swing aim), the input lock, the camera's target
+# blend and distance eases, the pickups' lifetime and fade-in, and the camera shake's decay.
+mod_instruction_sites = ["0x8005A308", "0x800359A0", "0x80036104", "0x80036338", "0x80036598", "0x8003C0C8", "0x80039548", "0x8002BBE4", "0x80036138", "0x800369FC", "0x800457BC", "0x8004AD8C", "0x8004FAFC", "0x8007148C", "0x80070C78", "0x80070B08", "0x8001E390", "0x8001E92C", "0x80071BE0", "0x80071C0C", "0x80071C38"]
 
 [runtime]
 window_title = "SpiderMan Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+
+# Rate 60 of sm.enhancement.frame-rate needs an update and a picture in one vblank, more CPU time than the console had.
+# The plugin opens this gate only at rate 60, while the level loop runs (movies and loading screens busy-wait and
+# would run slower): at rate 30 the timing is the original.
+[timing]
+guest_cycle_scale = 4
+guest_cycle_scale_gated = true
+guest_cycle_scale_batch = true
 
 [video]
 renderer = "opengl"
