@@ -120,6 +120,13 @@
  * Spider-Man already free, and in level 1 he walked off the roof. (O: write trace, same at both rates: the player's
  * update sets it, the level loop ends the scene at the end of that pass, 0x8002BCE0 -> 0x80049BC0.) So at rate 60 an
  * object whose movement-only pass saw the request set gets it shown again for its next handler call, and only that.
+ * Poses: the pose fill 0x80074310 (from 0x800742A8) blends each bone between the two key poses around the whole
+ * animation frame obj+0x124 (keys every N frames, weight ((frame - key) << 12) / N at 0x800743BC, GTE interpolation
+ * per bone) and leaves out the frame's fraction obj+0x142. A slow animation (the idle) so changes pose only when the
+ * whole frame ticks over, at both rates. At rate 60 the fraction (>> 4, to 12 bits) is added to that weight, so the
+ * pose moves every vblank between the same keys; at rate 30 the poses stay as they were. The pose source 0x80010614
+ * has two more kinds, which use only the whole frame too: angle-and-offset frames (Spider-Man and most people) and
+ * stored matrices per frame. At rate 60 both are mixed with the next frame by the fraction (pose_cache, pose_stored).
  * Test aid: the debug command "sm_rate" reports the setting and how many waits were skipped; "sm_rate 30" or
  * "sm_rate 60" switches it in a running game. SM_RATE=30 or 60 overrides the option for a test run. */
 #include <math.h>
@@ -154,6 +161,12 @@
 #define CAM_SLERP_RA 0x8007044Cu    /* the camera's orientation: slerp(+0x204 last, +0x1F4 goal, 0x3FF) -> +0x1E4 */
 #define CAM_DIST_EIGHTH 0x80070C78u /* sw v0,464(s2): distance += (goal +0x1D4 - t0) / 8 */
 #define CAM_DIST_HALF 0x80070B08u   /* sw v0,464(s2): distance += (goal +0x1D4 - a0) / 2 */
+#define POSE_CACHE  0x80010930u     /* lh v1,0x124(s5): v0 = cached frame (obj+0x138), a1 = pose buffer, s3 = bones, s5 = object */
+#define POSE_DONE   0x80010B14u     /* lhu v0,0x124(s5): the angle-and-offset pose is built */
+#define POSE_STORED 0x800106BCu     /* lh v1,0x124(s5): stored matrices; v0 = anim record, a1 = bones, s1 = model base */
+#define POSE_EXIT   0x80010B24u     /* lw ra,0x3C(sp): v0 = the pose's matrices */
+#define POSE_SHARED 0x800A58E4u     /* the keyed poses' shared buffer */
+#define POSE_WEIGHT 0x800743BCu     /* div v0,v1: v0 = (frame - key) << 12, v1 = frames between keys, a3 = object */
 #define INPUT_LOCK 0x8004FAFCu      /* sw a1,3896(a0): a1 = the input lock in vblanks, a0 = object */
 #define AIM_RAMP 0x8004AD8Cu        /* sw v0,2320(s0): v0 = the stick ramp obj+0x910 plus 0x20, s0 = object */
 #define FEELER_CHECK 0x80036138u    /* addiu v0,zr,1 before bne v1,v0 (0x8003613C): v1 = obj+0xF3C */
@@ -674,6 +687,101 @@ static void input_lock(struct CPUState* cpu, uint32_t address) {
     cpu->gpr[5]++;
     s_locks++;
 }
+static uint64_t s_pose_blends;
+static void pose_weight(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    if (!rate60()) return;
+    cpu->gpr[2] += (uint32_t)psx_mod_read_half((cpu->gpr[7] + 0x142u) & 0x1FFFFFu) >> 4;
+    s_pose_blends++;
+}
+/* Angle-and-offset poses (models of type 0x2C, Spider-Man among them): the pose builder 0x80010614 turns one stored
+ * frame (12 bytes per bone: three angles in 4096ths of a turn, three offsets, after the bones' matrices in the buffer
+ * at obj+0x130) into the bones' matrices, and keeps them until the whole frame obj+0x124 changes (obj+0x138). At rate
+ * 60 the frame moves half a step per vblank, so the pose changed every other vblank. Here the cache is always missed
+ * at rate 60, and when the fraction obj+0x142 is not 0 the stored frame is mixed with the next one for this build
+ * only (angles the short way round), then put back once the build ends. The next frame follows the step 0x8005A2DC:
+ * looping (obj+0x13C = 1) wraps at the length obj+0x144; playing once (0) stops at the end obj+0x140. */
+static uint64_t s_pose_builds, s_pose_mixes, s_pose_stored;
+static uint32_t s_mix_at, s_mix_len, s_stored_obj;
+static uint8_t s_mix_saved[64u * 12u];
+static struct { uint32_t obj; uint16_t frac; } s_built[256];   /* the fraction each object's cached pose was built at */
+static uint16_t rh(uint32_t a) { return psx_mod_read_half(a & 0x1FFFFFu); }
+static void wh(uint32_t a, uint16_t v) { psx_mod_write_half(a & 0x1FFFFFu, v); }
+static void pose_restore(void) {
+    for (uint32_t i = 0; i < s_mix_len; i++) psx_mod_write_byte((s_mix_at + i) & 0x1FFFFFu, s_mix_saved[i]);
+    s_mix_len = 0;
+}
+/* The frame after obj+0x124 in the way the step 0x8005A2DC moves it, or -1 when there is none to mix toward. */
+static int32_t pose_next(uint32_t obj, int32_t frame) {
+    const uint8_t mode = psx_mod_read_byte((obj + 0x13Cu) & 0x1FFFFFu);
+    int32_t next = frame + 1;
+    if (frame < 0) return -1;
+    if (mode == 1u) return next >= (int32_t)rh(obj + 0x144u) ? 0 : next;
+    if (mode == 0u) {
+        const int8_t dir = (int8_t)psx_mod_read_byte((obj + 0x13Du) & 0x1FFFFFu);
+        if (dir == 1) return next > (int16_t)rh(obj + 0x140u) ? -1 : next;
+        return dir == -1 ? next : -1;
+    }
+    return -1;
+}
+static int32_t mix(int32_t a, int32_t b, uint32_t frac) { return a + (int32_t)(((int64_t)(b - a) * (int64_t)frac) >> 16); }
+static void pose_cache(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    if (s_mix_len) pose_restore();
+    if (!rate60()) return;
+    const uint32_t obj = cpu->gpr[21], bones = cpu->gpr[19], buf = cpu->gpr[5];
+    const uint32_t frac = rh(obj + 0x142u);
+    const int32_t frame = (int16_t)rh(obj + 0x124u);
+    const uint32_t k = ((obj >> 3) * 2654435761u) >> 24;
+    if ((int32_t)cpu->gpr[2] == frame && s_built[k].obj == obj && s_built[k].frac == frac) return;   /* cache still right */
+    cpu->gpr[2] = 0x80000000u;                       /* never equal to the 16-bit frame: build again */
+    s_built[k].obj = obj; s_built[k].frac = (uint16_t)frac;
+    s_pose_builds++;
+    if (!frac || !bones || bones > 64u || !buf) return;
+    const int32_t next = pose_next(obj, frame);
+    if (next < 0) return;
+    const uint32_t data = buf + bones * 24u, a = data + (uint32_t)frame * bones * 12u, b = data + (uint32_t)next * bones * 12u;
+    s_mix_at = a; s_mix_len = bones * 12u;
+    for (uint32_t i = 0; i < s_mix_len; i++) s_mix_saved[i] = psx_mod_read_byte((a + i) & 0x1FFFFFu);
+    for (uint32_t i = 0; i < bones * 6u; i++) {
+        const int32_t va = (int16_t)rh(a + i * 2u), vb = (int16_t)rh(b + i * 2u);
+        int32_t vm;
+        if (i % 6u < 3u) vm = va + mix(0, ((vb - va + 2048) & 4095) - 2048, frac);   /* angle: the short way round */
+        else vm = mix(va, vb, frac);
+        wh(a + i * 2u, (uint16_t)vm);
+    }
+    s_pose_mixes++;
+}
+static void pose_done(struct CPUState* cpu, uint32_t address) {
+    (void)cpu; (void)address;
+    if (s_mix_len) pose_restore();
+}
+/* Stored-matrix animations of keyed models (anim record +10 = 0): one 3x3 matrix and offset per bone per frame, used as
+ * stored. With a fraction, the frame's and the next frame's matrices are mixed into the keyed poses' shared buffer,
+ * which the pose source then returns instead. Neighbouring frames are close, so a straight mix keeps the shape. */
+static void pose_stored(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    s_stored_obj = 0;
+    if (!rate60()) return;
+    const uint32_t obj = cpu->gpr[21], bones = cpu->gpr[5];
+    const uint32_t frac = rh(obj + 0x142u);
+    const int32_t frame = (int16_t)rh(obj + 0x124u);
+    if (!frac || !bones || bones > 56u) return;
+    const int32_t next = pose_next(obj, frame);
+    if (next < 0) return;
+    const uint32_t base = cpu->gpr[17] + rd(cpu->gpr[2] + 4u);
+    const uint32_t a = base + (uint32_t)frame * bones * 24u, b = base + (uint32_t)next * bones * 24u;
+    for (uint32_t i = 0; i < bones * 12u; i++)
+        wh(POSE_SHARED + i * 2u, (uint16_t)mix((int16_t)rh(a + i * 2u), (int16_t)rh(b + i * 2u), frac));
+    s_stored_obj = obj;
+    s_pose_stored++;
+}
+static void pose_exit(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    if (!s_stored_obj) return;
+    if (cpu->gpr[21] == s_stored_obj) cpu->gpr[2] = POSE_SHARED;
+    s_stored_obj = 0;
+}
 static void aim_ramp(struct CPUState* cpu, uint32_t address) {
     (void)address;
     if (!rate60() || obj_dt(cpu->gpr[16]) >= 2) return;
@@ -819,14 +927,14 @@ static int command(const char* args, char* reply, int cap) {
     }
     return snprintf(reply, (size_t)cap,
                     "{\"rate\":%d,\"skipped\":%llu,\"halved\":%llu,\"steps\":%llu,\"vel_skipped\":%llu,"
-                    "\"ai_runs\":%llu,\"ai_skips\":%llu,\"move_cut\":%llu,\"slides\":%llu,\"slide_dt\":%llu,\"mids\":%llu,\"count_holds\":%llu,\"upd_runs\":%llu,\"upd_holds\":%llu,\"upd_kept\":%llu,\"arc_runs\":%llu,\"arc_skips\":%llu,\"feeler_skips\":%llu,\"ride_steps\":%llu,\"wall_steps\":%llu,\"jump_parts\":%llu,\"aim_ramps\":%llu,\"cam_steps\":%llu,\"cam_slerps\":%llu,\"locks\":%llu,\"pickup_holds\":%llu,\"pickup_mids\":%llu,\"shake_holds\":%llu,\"skip_holds\":%llu,"
+                    "\"ai_runs\":%llu,\"ai_skips\":%llu,\"move_cut\":%llu,\"slides\":%llu,\"slide_dt\":%llu,\"mids\":%llu,\"count_holds\":%llu,\"upd_runs\":%llu,\"upd_holds\":%llu,\"upd_kept\":%llu,\"arc_runs\":%llu,\"arc_skips\":%llu,\"feeler_skips\":%llu,\"ride_steps\":%llu,\"wall_steps\":%llu,\"jump_parts\":%llu,\"aim_ramps\":%llu,\"cam_steps\":%llu,\"cam_slerps\":%llu,\"locks\":%llu,\"pickup_holds\":%llu,\"pickup_mids\":%llu,\"shake_holds\":%llu,\"skip_holds\":%llu,\"pose_blends\":%llu,\"pose_builds\":%llu,\"pose_mixes\":%llu,\"pose_stored\":%llu,"
                     "\"cycle_scale\":%u}",
                     s_sixty ? 60 : 30, (unsigned long long)s_skipped, (unsigned long long)s_halved,
                     (unsigned long long)s_steps, (unsigned long long)s_vel_skipped, (unsigned long long)s_ai_runs,
                     (unsigned long long)s_ai_skips, (unsigned long long)s_move_cut, (unsigned long long)s_slides,
                     (unsigned long long)s_slide_dt, (unsigned long long)s_mids, (unsigned long long)s_count_holds, (unsigned long long)s_upd_runs, (unsigned long long)s_upd_holds, (unsigned long long)s_upd_kept,
                     (unsigned long long)s_arc_runs, (unsigned long long)s_arc_skips, (unsigned long long)s_feeler_skips, (unsigned long long)s_ride_steps, (unsigned long long)s_wall_steps,
-                    (unsigned long long)s_jump_parts, (unsigned long long)s_aim_ramps, (unsigned long long)s_cam_steps, (unsigned long long)s_cam_slerps, (unsigned long long)s_locks, (unsigned long long)s_pickup_holds, (unsigned long long)s_pickup_mids, (unsigned long long)s_shake_holds, (unsigned long long)s_skip_holds, psx_mod_guest_cycle_scale());
+                    (unsigned long long)s_jump_parts, (unsigned long long)s_aim_ramps, (unsigned long long)s_cam_steps, (unsigned long long)s_cam_slerps, (unsigned long long)s_locks, (unsigned long long)s_pickup_holds, (unsigned long long)s_pickup_mids, (unsigned long long)s_shake_holds, (unsigned long long)s_skip_holds, (unsigned long long)s_pose_blends, (unsigned long long)s_pose_builds, (unsigned long long)s_pose_mixes, (unsigned long long)s_pose_stored, psx_mod_guest_cycle_scale());
 }
 
 PSX_MOD_CONSTRUCTOR(sm_register_rate) {
@@ -848,6 +956,11 @@ PSX_MOD_CONSTRUCTOR(sm_register_rate) {
     (void)psx_mod_register_instruction_plugin(ID, JUMP_PART, 0x8EC20FA0u, jump_part);
     (void)psx_mod_register_instruction_plugin(ID, AIM_RAMP, 0xAE020910u, aim_ramp);
     (void)psx_mod_register_instruction_plugin(ID, INPUT_LOCK, 0xAC850F38u, input_lock);
+    (void)psx_mod_register_instruction_plugin(ID, POSE_WEIGHT, 0x0043001Au, pose_weight);
+    (void)psx_mod_register_instruction_plugin(ID, POSE_CACHE, 0x86A30124u, pose_cache);
+    (void)psx_mod_register_instruction_plugin(ID, POSE_DONE, 0x96A20124u, pose_done);
+    (void)psx_mod_register_instruction_plugin(ID, POSE_STORED, 0x86A30124u, pose_stored);
+    (void)psx_mod_register_instruction_plugin(ID, POSE_EXIT, 0x8FBF003Cu, pose_exit);
     (void)psx_mod_register_instruction_plugin(ID, CAM_BLEND, 0x8E260104u, cam_blend);
     (void)psx_mod_register_function_filter_plugin(ID, CAM_SLERP, cam_slerp);
     (void)psx_mod_register_instruction_plugin(ID, CAM_DIST_EIGHTH, 0xAE4201D0u, cam_dist_eighth);
