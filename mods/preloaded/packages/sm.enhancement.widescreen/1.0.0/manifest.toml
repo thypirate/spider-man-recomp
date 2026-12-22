@@ -3,7 +3,7 @@ id = "sm.enhancement.widescreen"
 version = "1.0.0"
 name = "Widescreen"
 author = "spider-man-recomp"
-description = "Wider levels, up to 21:9. Menus, movies and loading screens stay 4:3. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror, stretch or repeat overrides the side bars; SM_MOVIE_FIT=full or original overrides the movie size."
+description = "Wider levels, up to 21:9. Menus and loading screens stay 4:3; movies can fill the width. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror, stretch or repeat overrides the side bars; SM_MOVIE_FIT=full or original overrides the movie size."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -13,7 +13,7 @@ game_id = "SLUS-00875"
 [[feature]]
 id = "widescreen"
 name = "Widescreen"
-description = "Shows more at the sides in the levels. Menus, movies and loading screens stay 4:3."
+description = "Shows more at the sides in the levels. Menus and loading screens stay 4:3; movies follow \"Movies in widescreen\"."
 group = "Video"
 default_enabled = true
 

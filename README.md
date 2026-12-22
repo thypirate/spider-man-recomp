@@ -4,16 +4,19 @@ Static recompilation of **Spider-Man** (PlayStation, USA, SLUS-00875) built on
 [thypirate/psxrecomp](https://github.com/thypirate/psxrecomp) for this game's fixes.
 
 > [!WARNING]
-> **Work in progress.** This is an unofficial port and there is no release yet. The project has only just started:
-> the disc is identified, but the game has not been built or booted yet. You need your own copy of the game, which
-> is not included. A BIOS dump of your own console is recommended; without one the free OpenBIOS is used.
+> **Work in progress.** This is an unofficial port and there is no release yet. The game builds and runs on
+> Windows; it is being playtested before the first release. You need your own copy of the game, which is not
+> included. A BIOS dump of your own console is recommended; without one the free OpenBIOS is used.
 
 # Status
 
-- **Disc identified**: USA (SLUS-00875), one data track. Music and speech are XA audio on the data track. The build
-  checks the data track's checksum and refuses other versions.
-- **Next**: first build and boot to the title screen, then the game's code modules, then every level playable, then
-  the features.
+- **Disc**: USA (SLUS-00875), one data track. Music and speech are XA audio on the data track. The build checks the
+  data track's checksum and refuses other versions.
+- **Game code**: the boot program and the 30 code modules the game loads from `CD.WAD` (enemies, bosses, level
+  scripts, training) are all recompiled to native code.
+- **Levels**: all 34 levels and the 18 training stages load and run on Windows; a full playthrough test is under
+  way.
+- **Next**: a full playtest, then build kits for Windows, Linux and macOS for the first release.
 
 # Features
 
@@ -22,8 +25,18 @@ and controls stay as they were.
 
 - **Smooth 60 fps**: the levels update every vblank, 60 times a second instead of 30. Spider-Man, enemies, effects and
   the camera keep their original speed. Menus and movies run as on the PS1.
+- **Widescreen**: 16:9, or fit the window up to 21:9; the levels show more at the sides and the HUD stays in place.
+  Menus and loading screens stay 4:3, with black or filled side bars.
+- **Full-width movies**: the letterboxed movies are enlarged to the full height of a wide screen, uncropped. The
+  logos keep their size.
 
-Planned: widescreen, high resolution with steady geometry, and full-width movies.
+Always on:
+
+- **Analog pad**: the game switches the pad to analog itself, as on the console; the Analog button still works. With
+  several pads connected, the one you press a button on takes over.
+- **Console-accurate XA audio**: music and speech are resampled the way the PlayStation does it.
+
+Steady geometry (PGXP) is on hold: at 60 fps it costs too much speed.
 
 |           |                              |
 | --------- | ---------------------------- |
@@ -77,6 +90,8 @@ spider-man-recomp/
 ├── symbols.toml, psx_symbols.h    names of identified game routines and addresses
 ├── seeds/, codegen_setup.*        recompiler inputs (function entry points)
 ├── catalog_identity.json, disc_probe.json, .recomp.json   disc identity from the scaffold's probe
+├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c)
+├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon
 ├── packaging/                     release recipe and player instructions

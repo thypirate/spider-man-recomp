@@ -20,9 +20,11 @@ their hook sites, byte patterns and addresses do not. The layout is PSXRecomp's 
 config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `feat/input-schedule`, and
 `recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `feat/smaa`.
 
-Status (2026-12-20): disc checked, project skeleton set up. **Nothing has been built or booted yet**, so the build
-recipe below is the Circuit Breakers one with this project's names, not yet proven here. Next steps: `plan.md` (local)
-and the newest entries in `scratchpad.md` (local).
+Status (2026-12-22): the game builds and runs natively on Windows. All 34 levels and the 18 training stages load
+and run from savestates (full playthrough test under way); the 30 code modules are compiled ahead of time. Merged features: Smooth Motion (60 fps),
+widescreen up to 21:9, full-width movies, analog pad by default, console-accurate XA resampling. Steady geometry
+(PGXP) is set aside: it halved the speed at 60 fps. No release yet: build kits for the three OSes and the owner's
+full playtest come first. Next steps: `plan.md` (local) and the newest entries in `scratchpad.md` (local).
 
 ## Disc facts
 
@@ -30,10 +32,12 @@ and the newest entries in `scratchpad.md` (local).
   `COMPILED.XA` (form 2 sectors) and the `.vab`/`.sfx` banks.
 - The boot EXE `SLUS_008.75` loads at 0x80010000 (KSEG0 addresses), entry 0x8008739C, text 0xB6800 bytes. Not packed.
 - **More game code is in `CD.WAD`**: its index `CD.HED` names 616 members, among them 30 `.bin` code modules, each with
-  a `.rel` of the same name (enemies, bosses, level scripts, training). How they load, and whether they move, is the
-  first open question (`plan.md`, phase 1).
+  a `.rel` of the same name (enemies, bosses, level scripts, training). The game reads `name.bin`, then relocates it
+  with `name.rel` (relocator 0x8001BF58) at a base that can change between loads. The framework compiles them ahead
+  of time with the `indexed_relocated_members` method (`aot/overlays.json`).
 - Movies: 24 `CINEMAS/*.STR` files (MDEC video with XA sound). The EXE also names `TTSLOGO.STR`, which is not on the disc.
-- The game supports the analog pad and vibration (guess: to be checked in its code before setting controller defaults).
+- Analog pad: the pad routine 0x8006B514 switches a digital DualShock to analog (unlocked) by itself, so
+  `[controller] default_mode = "analog"`. Vibration is supported by the game; its timers run on elapsed vblanks.
 
 ## Windows build (primary)
 
@@ -77,13 +81,21 @@ build-win/SpiderMan_Recompiled.exe
 - The run report (`psx_last_run_report.json` beside the exe) has `overlay_loader.disp_native` / `disp_interp`: the quick
   measure of how much game code ran interpreted. Read it from a default (HLE) boot: a full LLE boot counts mostly BIOS
   kernel code. `screenshot_file` (`path`) saves the native frame.
+- Test overrides for one run: `SM_RATE=30|60`, `SM_WIDESCREEN=4:3|16:9|21:9|fit`, `SM_MOVIE_FIT=full|original`,
+  `SM_SIDE_FILL=black|mirror|stretch|repeat`.
+- Savestates: `--memcard-dir <folder>` plus `PSX_LOAD_SLOT=<slot>` (12 slots per folder). A save from another
+  framework savestate layout or build flavour is refused and the game boots normally: check that the load succeeded
+  before trusting a measurement. The local library of every level, training stage and menu is in
+  `analysis/levelsaves/library` (slot map in its `README.md`).
+- Measure frame rate in a visible window only: hidden or headless runs are paced differently.
 - For headless runs add `internal_resolution = "1x"` under `[video]` in the `game.toml` of a copied run folder (the key is
   not there by default): about 5 times faster than the 4x default.
 
 ## Beetle PSX reference
 
 `psx-beetle` (Beetle PSX standalone with the framework's hook patches) runs the same disc with the same JSON debug
-protocol. Recipe from Circuit Breakers (not yet set up here): `libretro/beetle-psx-libretro` at 5759277b plus the
+protocol. Set up 2026-12-20 from the Circuit Breakers recipe, built in `psxrecomp/runtime/build-win-beetle`:
+`libretro/beetle-psx-libretro` at 5759277b plus the
 framework's 7 `psxrecomp/docs/beetle_*.patch` hooks, applied in the order of `psxrecomp/docs/beetle-linux.md`, in
 `analysis/oracle/beetle-psx-src` (gitignored), with `psxrecomp/beetle-psx` as a junction to it. Remove that junction
 with `rmdir` before deleting the checkout around it, or the delete goes through it. Beetle picks its BIOS by filename:
@@ -99,7 +111,11 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `CMakeLists.txt`: title config, scaffold-generated; edit by hand as evidence comes in.
 - `generated/` (gitignored): recompiled game C, produced locally from the player's own disc. Never committed, never
   hand-edited.
-- `mods/preloaded/packages/`: option packages, one per feature (none yet).
+- `src/`: this game's hooks. `sm_rate.c` (Smooth Motion: 60 fps logic rate) and `sm_widescreen.c` (widescreen, side
+  fill, movie fit). The functions and instructions they hook are listed in `game.toml`, with why.
+- `mods/preloaded/packages/`: option packages, one per feature (`sm.enhancement.smooth-motion`,
+  `sm.enhancement.widescreen`), shown on the launcher's Mods page.
+- `aot/overlays.json`: the ahead-of-time list for the `CD.WAD` code modules.
 - `packaging/`, `scripts/`: the scaffold's packaging recipe. The build kit tooling comes from Circuit Breakers when the
   first release is near.
 - `framework_pins.txt`: a record of the submodule commits. Refresh it after every bump
