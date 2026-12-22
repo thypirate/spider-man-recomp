@@ -111,6 +111,15 @@
  * the object at 0x800B5268 (vtable +0x24) every pass. Its step 0x800114BC is skipped then. The draws run every pass
  * from the element as it is: the beams' draw (0x8002F828) only rebuilds each point's direction (+0xC) from its
  * position, so a held pass draws the same picture.
+ * Scene skip: during an in-level scene (dialogue, the level 1 intro) the player code turns a press of X (in some scenes also Start,
+ * Square, Triangle or Circle) into the skip request 0x800B4F58 = 1 (0x8005349C, every pass). The scene's scripted
+ * objects read it to cut their waits (0x8003E638; the script interpreter 0x8003C3D0, 0x8003D6BC..0x8003DD5C), and at
+ * the end of the same pass the level loop ends the scene and clears it (0x80049D48). At rate 30 the scripts see the
+ * request before it is cleared. At rate 60 they run their handler only on one pass of each pair (above): a
+ * press that came on the other pass was cleared before they ran, so the scene ran on (camera route, dialogue) with
+ * Spider-Man already free, and in level 1 he walked off the roof. (O: write trace, same at both rates: the player's
+ * update sets it, the level loop ends the scene at the end of that pass, 0x8002BCE0 -> 0x80049BC0.) So at rate 60 an
+ * object whose movement-only pass saw the request set gets it shown again for its next handler call, and only that.
  * Test aid: the debug command "sm_rate" reports the setting and how many waits were skipped; "sm_rate 30" or
  * "sm_rate 60" switches it in a running game. SM_RATE=30 or 60 overrides the option for a test run. */
 #include <math.h>
@@ -277,7 +286,9 @@ static int odd_pass_axes(struct CPUState* cpu, uint32_t ra, int first) {
 }
 /* Module objects (see the top): the half of a dt-1 pair still owed to the handler, and what its last call did. */
 #define SPLIT_N 512
-static struct { uint32_t obj, a1; uint8_t owed, moved, drawn, slid, still, xfirst, h0_ok, left; int32_t h0[3]; } s_split[SPLIT_N];
+static struct { uint32_t obj, a1; uint8_t owed, moved, drawn, slid, still, xfirst, h0_ok, left, skip; int32_t h0[3]; } s_split[SPLIT_N];
+#define SKIP_REQUEST 0x800B4F58u    /* the scene skip request (see the top) */
+static uint64_t s_skip_holds;
 static unsigned s_split_next;
 static uint32_t s_skip_obj, s_run_obj;
 static int s_run_slot = -1, s_run_dt;
@@ -463,6 +474,7 @@ static int obj_update(struct CPUState* cpu, uint32_t address) {
     const int k = split_slot(obj);
     if (dt == 1 && !s_split[k].owed) {
         s_split[k].owed = 1;
+        s_split[k].skip = rd(SKIP_REQUEST) != 0u;   /* at rate 30 its handler would have run now and seen it */
         s_ai_skips++;
         const uint32_t a1 = s_split[k].a1;
         const int moved = s_split[k].moved, drawn = s_split[k].drawn;
@@ -494,10 +506,13 @@ static int obj_update(struct CPUState* cpu, uint32_t address) {
     int32_t old_pos[3];
     for (uint32_t i = 0; i < 3; i++) old_pos[i] = s_split[k].owed && s_split[k].left ? s_split[k].h0[i] : (int32_t)rd(obj + 4u + 4u * i);
     wr(obj + 0x80u, (uint32_t)(dt + s_split[k].owed)); /* the AI's dt: both vblanks of the pair */
-    s_split[k].owed = 0; s_split[k].moved = 0; s_split[k].drawn = 0; s_split[k].xfirst = 0;
+    const int shown = s_split[k].owed && s_split[k].skip && rd(SKIP_REQUEST) == 0u;
+    s_split[k].owed = 0; s_split[k].moved = 0; s_split[k].drawn = 0; s_split[k].xfirst = 0; s_split[k].skip = 0;
     s_run_obj = obj; s_run_slot = k; s_run_dt = dt;
     s_ai_runs++;
+    if (shown) { wr(SKIP_REQUEST, 1u); s_skip_holds++; }
     (void)psx_mod_call_guest(cpu, handler, ra, self, 0, 0, 0);
+    if (shown) wr(SKIP_REQUEST, 0u);
     if (s_split[k].obj == obj) {
         s_split[k].slid = 0;
         for (uint32_t i = 0; i < 3; i++) s_split[k].h0[i] = (int32_t)rd(obj + 4u + 4u * i);
@@ -804,14 +819,14 @@ static int command(const char* args, char* reply, int cap) {
     }
     return snprintf(reply, (size_t)cap,
                     "{\"rate\":%d,\"skipped\":%llu,\"halved\":%llu,\"steps\":%llu,\"vel_skipped\":%llu,"
-                    "\"ai_runs\":%llu,\"ai_skips\":%llu,\"move_cut\":%llu,\"slides\":%llu,\"slide_dt\":%llu,\"mids\":%llu,\"count_holds\":%llu,\"upd_runs\":%llu,\"upd_holds\":%llu,\"upd_kept\":%llu,\"arc_runs\":%llu,\"arc_skips\":%llu,\"feeler_skips\":%llu,\"ride_steps\":%llu,\"wall_steps\":%llu,\"jump_parts\":%llu,\"aim_ramps\":%llu,\"cam_steps\":%llu,\"cam_slerps\":%llu,\"locks\":%llu,\"pickup_holds\":%llu,\"pickup_mids\":%llu,\"shake_holds\":%llu,"
+                    "\"ai_runs\":%llu,\"ai_skips\":%llu,\"move_cut\":%llu,\"slides\":%llu,\"slide_dt\":%llu,\"mids\":%llu,\"count_holds\":%llu,\"upd_runs\":%llu,\"upd_holds\":%llu,\"upd_kept\":%llu,\"arc_runs\":%llu,\"arc_skips\":%llu,\"feeler_skips\":%llu,\"ride_steps\":%llu,\"wall_steps\":%llu,\"jump_parts\":%llu,\"aim_ramps\":%llu,\"cam_steps\":%llu,\"cam_slerps\":%llu,\"locks\":%llu,\"pickup_holds\":%llu,\"pickup_mids\":%llu,\"shake_holds\":%llu,\"skip_holds\":%llu,"
                     "\"cycle_scale\":%u}",
                     s_sixty ? 60 : 30, (unsigned long long)s_skipped, (unsigned long long)s_halved,
                     (unsigned long long)s_steps, (unsigned long long)s_vel_skipped, (unsigned long long)s_ai_runs,
                     (unsigned long long)s_ai_skips, (unsigned long long)s_move_cut, (unsigned long long)s_slides,
                     (unsigned long long)s_slide_dt, (unsigned long long)s_mids, (unsigned long long)s_count_holds, (unsigned long long)s_upd_runs, (unsigned long long)s_upd_holds, (unsigned long long)s_upd_kept,
                     (unsigned long long)s_arc_runs, (unsigned long long)s_arc_skips, (unsigned long long)s_feeler_skips, (unsigned long long)s_ride_steps, (unsigned long long)s_wall_steps,
-                    (unsigned long long)s_jump_parts, (unsigned long long)s_aim_ramps, (unsigned long long)s_cam_steps, (unsigned long long)s_cam_slerps, (unsigned long long)s_locks, (unsigned long long)s_pickup_holds, (unsigned long long)s_pickup_mids, (unsigned long long)s_shake_holds, psx_mod_guest_cycle_scale());
+                    (unsigned long long)s_jump_parts, (unsigned long long)s_aim_ramps, (unsigned long long)s_cam_steps, (unsigned long long)s_cam_slerps, (unsigned long long)s_locks, (unsigned long long)s_pickup_holds, (unsigned long long)s_pickup_mids, (unsigned long long)s_shake_holds, (unsigned long long)s_skip_holds, psx_mod_guest_cycle_scale());
 }
 
 PSX_MOD_CONSTRUCTOR(sm_register_rate) {
