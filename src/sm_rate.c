@@ -1,11 +1,11 @@
-/* Spider-Man: logic rate test (sm.enhancement.frame-rate).
+/* Spider-Man: Smooth Motion, the game's update at 60 fps (sm.enhancement.smooth-motion).
  *
  * The level loop (0x8002C1E0) runs one update per pass, then waits: if no vblank has passed yet it waits for one
  * (call at 0x8002C26C), then it always waits one more (call at 0x8002C28C, return address 0x8002C294), then until
  * drawing is done. So a pass takes at least 2 vblanks: 30 updates a second.
  * Every object measures its own elapsed vblanks (0x8005A440: dt = clock - last tick, capped at 6), so the game is
- * built for a variable step. Setting "60" skips the second wait: a pass then takes at least 1 vblank and the objects
- * see dt = 1. "30" (the default) leaves the game as it is.
+ * built for a variable step. "Smooth 60 fps" (the default) skips the second wait: a pass then takes at least 1 vblank
+ * and the objects see dt = 1. "Original 30 fps" leaves the game as it is.
  * The animation step (0x8005A2DC) assumes a pass of at least 2 vblanks: it adds speed (obj+0x148) once per pass and
  * scales it by dt/2 only when dt is 3 or more. At dt = 1 that plays animations twice as fast, so at rate 60 a hook
  * before 0x8005A308 halves the step when the object's dt (obj+0x80) is 1: speed * dt / 2, the game's own rule.
@@ -210,7 +210,7 @@ static void timing(void) {
 
 static void apply(void) {
     char v[16] = {0};
-    s_sixty = psx_mod_current_option_value("rate", v, sizeof v) && !strcmp(v, "60");
+    s_sixty = psx_mod_current_option_value("frame_rate", v, sizeof v) && !strcmp(v, "smooth");
     const char* e = getenv("SM_RATE");
     if (e && *e) s_sixty = atoi(e) == 60;
     timing();

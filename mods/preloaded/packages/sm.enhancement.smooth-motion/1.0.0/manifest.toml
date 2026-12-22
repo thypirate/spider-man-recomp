@@ -1,0 +1,39 @@
+format_version = 5
+id = "sm.enhancement.smooth-motion"
+version = "1.0.0"
+name = "Smooth Motion"
+author = "spider-man-recomp"
+description = "Runs the game's update every vblank (60 fps) instead of every other one (30 fps) in the levels. Spider-Man, enemies, effects and the camera keep their original speed; menus and movies run as on the PS1. SM_RATE=30 or 60 overrides the choice for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "smooth-motion"
+name = "Smooth Motion"
+description = "60 fps: the levels update every vblank while everything keeps its original speed."
+group = "Video"
+default_enabled = true
+
+[[option]]
+feature = "smooth-motion"
+id = "frame_rate"
+label = "Frame rate"
+description = "Original runs the PS1's 30 fps. Smooth 60 fps updates the levels every vblank, at the same game speed."
+group = "Video"
+type = "choice"
+default = "smooth"
+
+[[option.choice]]
+value = "original"
+label = "Original 30 fps"
+
+[[option.choice]]
+value = "smooth"
+label = "Smooth 60 fps (default)"
+
+[[plugin]]
+feature = "smooth-motion"
+id = "sm.rate"
