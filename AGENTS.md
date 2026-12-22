@@ -13,7 +13,12 @@ Challenge and Syphon Filter ports are the reference for framework, feature and p
 engines: none of their addresses or byte patterns apply here.
 
 The boot EXE loads at 0x80010000. More game code comes as 30 modules (`.bin` with a `.rel` beside each) inside the
-`CD.WAD` archive. Music and speech are XA audio in `COMPILED.XA`; there is no CD audio.
+`CD.WAD` archive; the game relocates them at load, and the framework compiles them ahead of time (`aot/overlays.json`).
+Music and speech are XA audio in `COMPILED.XA`; there is no CD audio.
+
+The game builds and runs; all levels and training stages load and run. This game's hooks are in `src/` (`sm_rate.c`: 60 fps,
+`sm_widescreen.c`: widescreen and movie fit), their options in `mods/preloaded/packages/`. `CLAUDE.md` has the status,
+the test overrides and the local savestate library.
 
 `psxrecomp/AGENTS.md` belongs to the upstream framework author; its Beads database, `F:/` paths and build rules do
 not apply here. The engineering rules in `psxrecomp/CLAUDE.md` do apply.
