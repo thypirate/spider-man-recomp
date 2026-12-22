@@ -44,7 +44,13 @@ renderer = "opengl"
 aspect_ratio = "4:3"
 
 [controller]
-default_mode = "digital"
+# Analog, not locked: the game switches a DualShock to analog itself (pad routine 0x8006B514 calls libpad's
+# set-main-mode 0x8008AF20 with analog, unlocked, once it finds a digital pad) and reads the left stick for movement
+# (pad type 0x73; full tilt runs, half tilt walks). Unlocked, the runtime's DualShock starts digital with either
+# value, like a real one, and accepts that switch, so play is the same; "analog" makes the launcher show the mode the
+# game uses. Not locked, because the game leaves the mode unlocked: the Analog button can turn it back to digital, as
+# on the console.
+default_mode = "analog"
 
 # Online mount gate: digests + track count + optional TOC fingerprint
 # (see docs/NETPLAY.md).
