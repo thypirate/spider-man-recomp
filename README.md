@@ -17,8 +17,13 @@ Static recompilation of **Spider-Man** (PlayStation, USA, SLUS-00875) built on
 
 # Features
 
-None yet. The plan: 60 fps, widescreen, high resolution with steady geometry and full-width movies, set in the game's
-launcher. The levels, characters and controls stay as they were.
+On by default, on the launcher's Mods page, where it can be switched back to the original. The levels, characters
+and controls stay as they were.
+
+- **Smooth 60 fps**: the levels update every vblank, 60 times a second instead of 30. Spider-Man, enemies, effects and
+  the camera keep their original speed. Menus and movies run as on the PS1.
+
+Planned: widescreen, high resolution with steady geometry, and full-width movies.
 
 |           |                              |
 | --------- | ---------------------------- |
