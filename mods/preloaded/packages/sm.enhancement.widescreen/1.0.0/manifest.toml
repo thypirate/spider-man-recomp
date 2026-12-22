@@ -3,7 +3,7 @@ id = "sm.enhancement.widescreen"
 version = "1.0.0"
 name = "Widescreen"
 author = "spider-man-recomp"
-description = "Wider levels, up to 21:9. Menus, movies and loading screens stay 4:3. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror, stretch or repeat overrides the side bars."
+description = "Wider levels, up to 21:9. Menus, movies and loading screens stay 4:3. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror, stretch or repeat overrides the side bars; SM_MOVIE_FIT=full or original overrides the movie size."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -63,6 +63,23 @@ label = "Stretch edges"
 [[option.choice]]
 value = "repeat"
 label = "Repeat"
+
+[[option]]
+feature = "widescreen"
+id = "movie_fit"
+label = "Movies in widescreen"
+description = "Full width enlarges the letterboxed movies to the width of the screen, uncropped. Movies that fill the 4:3 screen keep their size."
+group = "Video"
+type = "choice"
+default = "full"
+
+[[option.choice]]
+value = "full"
+label = "Full width (default)"
+
+[[option.choice]]
+value = "original"
+label = "Original size"
 
 [[plugin]]
 feature = "widescreen"
