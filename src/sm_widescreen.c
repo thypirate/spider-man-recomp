@@ -4,8 +4,8 @@
  * loading screens stay 4:3 with side bars. The game's own assumptions that the screen is 4:3 (culling at the screen
  * edges, full-screen quads) are moved out by the same margin here, only while a wide view is active; at 4:3 the
  * margin is 0 and every hook leaves the original values.
- * Test aid: SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option; SM_SIDE_FILL the side bars; the debug command
- * "sm_widescreen" reports the margin. */
+ * Test aid: SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option; SM_SIDE_FILL the side bars; SM_MOVIE_FIT the
+ * movie size; the debug command "sm_widescreen" reports the margin. */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -195,6 +195,18 @@ static void side_fill_activate(void) {
     for (size_t i = 0; i < sizeof modes / sizeof modes[0]; i++)
         if (strcmp(fill, modes[i].name) == 0) { (void)psx_mod_set_side_fill(modes[i].mode); return; }
 }
+/* Movies whose picture covers only part of the 4:3 screen's height (black rows above and below) get bars on all four
+ * sides of a wide view. "full" enlarges them, uncropped, until they touch the sides; movies close to 4:3 keep their
+ * size. SM_MOVIE_FIT=full or original overrides the option for a test run. */
+static void movie_fit_activate(void) {
+    char choice[16];
+    const char* fit = getenv("SM_MOVIE_FIT");
+    if (!fit || !*fit) {
+        if (!psx_mod_current_option_value("movie_fit", choice, sizeof choice)) return;
+        fit = choice;
+    }
+    if (strcmp(fit, "full") == 0) (void)psx_mod_set_movie_fit(PSX_MOD_MOVIE_FIT_FILL);
+}
 static void activate(void) {
     const char* aspect = getenv("SM_WIDESCREEN");
     char choice[16];
@@ -210,6 +222,7 @@ static void activate(void) {
     if (!psx_mod_set_fixed_display_aspect(num, den)) return;
     if (fit) (void)psx_mod_set_adaptive_display_aspect(21u, 9u);
     side_fill_activate();
+    movie_fit_activate();
 }
 
 PSX_MOD_CONSTRUCTOR(sm_register_widescreen) {

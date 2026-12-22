@@ -65,6 +65,10 @@ guest_cycle_scale_batch = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The movies, logos and title picture fill their last 8 columns with picture. The runtime blanks them by default (a guard
+# for other games' movies), which left a black strip at the right edge of every movie and of the title, also at
+# 4:3 (CGI intro: picture to x 1096 of 1120 at 1280x720; with 0, to 1119).
+depth24_trailing_margin = 0
 
 # Widescreen (sm.enhancement.widescreen picks the aspect): the levels are 3D gameplay drawn through the GTE.
 [widescreen]
