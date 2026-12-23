@@ -44,10 +44,12 @@ mod_function_entry_funcs = ["0x8005E748", "0x80065AC0", "0x80065C50", "0x80065A6
 # blend and distance eases, the pickups' lifetime and fade-in, and the camera shake's decay. sm.enhancement.widescreen: the
 # world frustum's side planes, the mesh transforms' object and polygon cull folds, the vertex clip boxes, the
 # subdivision grid's screen words, the cutscene letterbox bars and the screen wipe.
+# sm.enhancement.geometry: the exact place of each subdivision grid point.
 mod_instruction_sites = ["0x8005A308", "0x800359A0", "0x80036104", "0x80036338", "0x80036598", "0x8003C0C8", "0x80039548", "0x8002BBE4", "0x80036138", "0x800369FC", "0x800457BC", "0x8004AD8C", "0x8004FAFC", "0x8007148C", "0x80070C78", "0x80070B08", "0x8001E390", "0x8001E92C", "0x80071BE0", "0x80071C0C", "0x80071C38",
   "0x8007BCC0", "0x8007BDC4", "0x8007F368",
   "0x8007B67C", "0x8007B7E8", "0x8007BA1C", "0x8007BEEC", "0x8007C308", "0x8007F474",
-  "0x80075ECC", "0x80075F64", "0x80076058", "0x8007D454", "0x80076434", "0x80060E38", "0x800743BC", "0x80010930", "0x80010B14", "0x800106BC", "0x80010B24"]
+  "0x80075ECC", "0x80075F64", "0x80076058", "0x8007D454", "0x80076434", "0x80060E38", "0x800743BC", "0x80010930", "0x80010B14", "0x800106BC", "0x80010B24",
+  "0x8007D458"]
 
 [runtime]
 window_title = "SpiderMan Recompiled"
@@ -74,6 +76,10 @@ aspect_ratio = "4:3"
 # for other games' movies), which left a black strip at the right edge of every movie and of the title, also at
 # 4:3 (CGI intro: picture to x 1096 of 1120 at 1280x720; with 0, to 1119).
 depth24_trailing_margin = 0
+# Steady geometry (PGXP) and perspective-correct textures. Needs the PGXP build flavour (CMakeLists.txt). The mod
+# sm.enhancement.geometry (src/sm_geometry.c) is the switch, so no [video] geometry keys here.
+pgxp_mod_only = true
+pgxp_depth_buffer = false
 
 # Widescreen (sm.enhancement.widescreen picks the aspect): the levels are 3D gameplay drawn through the GTE.
 [widescreen]

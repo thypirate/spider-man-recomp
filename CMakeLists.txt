@@ -47,6 +47,8 @@ endif()
 
 psxrecomp_add_game_runtime(psx-runtime
     PRELOADED_MODS_DIR "${PSX_PRELOADED_MODS}"
+    # PGXP build flavour: keeps the exact projection of a vertex through stores, reloads and copies.
+    PGXP
     # ENABLE_NETPLAY_IF_PRESENT
     # NETPLAY_LOBBY_URL "ws://netplay.retcomm.net:8765"
     # ENABLE_SETUP_WIZARD
@@ -63,7 +65,7 @@ psxrecomp_add_game_runtime(psx-runtime
     # Native code for the code modules in CD.WAD at their observed heap placements (aot/overlays.json).
     GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/overlays_static.c"
     # Our own feature code, one file per package in mods/preloaded/packages/.
-    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_rate.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_widescreen.c"
+    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_rate.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_widescreen.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_geometry.c"
     # CODEGEN_SETUP_SOURCES — add with recomp-ui / wizard later
 )
 
