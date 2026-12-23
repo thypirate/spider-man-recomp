@@ -850,11 +850,19 @@ static int rand_seen(struct CPUState* cpu, uint32_t address) {
     return 0;
 }
 static void activate(void) { apply(); }
+/* Host-side records of guest objects. After a savestate load they describe the old session, so all go: a pose mix
+ * still open would write the old frame's bytes back into the loaded RAM, a cached pose fraction could keep a pose built
+ * at another fraction, and a nested update cut short by the load would leave the update list held for good. */
 static void forget(void) {
-    memset(s_track, 0, sizeof s_track);
-    memset(s_split, 0, sizeof s_split);
-    s_move_obj = 0; s_skip_obj = 0; s_run_obj = 0; s_run_slot = -1; s_count_held = 0; s_count_clock = 0;
-    memset(s_arc, 0, sizeof s_arc);
+    memset(s_track, 0, sizeof s_track); s_track_next = 0;
+    memset(s_split, 0, sizeof s_split); s_split_next = 0;
+    s_move_obj = 0; memset(s_move_v, 0, sizeof s_move_v); memset(s_move_step, 0, sizeof s_move_step);
+    s_skip_obj = 0; s_run_obj = 0; s_run_slot = -1; s_run_dt = 0; s_count_held = 0; s_count_clock = 0;
+    memset(s_arc, 0, sizeof s_arc); s_arc_next = 0;
+    memset(s_seen, 0, sizeof s_seen); s_seen_next = 0;
+    s_upd_inner = 0;
+    s_mix_len = 0; s_mix_at = 0; s_stored_obj = 0;   /* the loaded RAM holds its own frame: nothing to put back */
+    memset(s_built, 0, sizeof s_built);
 }
 static void vblank(void) {
     if (s_play_age < PLAY_GRACE && ++s_play_age == PLAY_GRACE) timing();
