@@ -53,6 +53,11 @@ mod_instruction_sites = ["0x8005A308", "0x800359A0", "0x80036104", "0x80036338",
 window_title = "SpiderMan Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# The game waits for each vblank in a loop with no stores (0x8005E748, back edge 0x8005E760: reload the vblank count
+# gp+0xC74, compare, branch). At Smooth 60 fps the 4x CPU gate makes every vblank a long wait, which the host ran pass
+# by pass: about a quarter of the game thread. Idle skip jumps the clock over whole passes of it, stopping before the
+# next device event, so the guest sees the same cycles (per-vblank state equal with it on and off, level 1 run/fight).
+idle_skip = true
 
 # Rate 60 of sm.enhancement.smooth-motion needs an update and a picture in one vblank, more CPU time than the console had.
 # The plugin opens this gate only at rate 60, while the level loop runs (movies and loading screens busy-wait and
