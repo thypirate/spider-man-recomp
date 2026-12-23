@@ -538,6 +538,24 @@
             {
               "load_addr": "0x801C1ED0",
               "note": "Level Select (EEL NATS cheat), Normal: l1a2."
+            },
+            {
+              "load_addr": "0x801C35F4",
+              "note": "Level l1a2a (the second area of Bank Approach, reached from l1a1), loaded by pointing Level Select entry 1 at l1a2a_t."
+            }
+          ]
+        },
+        {
+          "name": "torch",
+          "image_size": 6420,
+          "relocation_count": 96,
+          "entry_offsets": [
+            0
+          ],
+          "placements": [
+            {
+              "load_addr": "0x801CEDFC",
+              "note": "Level l1a2a (the second area of Bank Approach, reached from l1a1), loaded by pointing Level Select entry 1 at l1a2a_t."
             }
           ]
         },
@@ -671,17 +689,12 @@
             }
           ]
         }
-      ],
-      "excluded_members": [
-        {
-          "name": "torch",
-          "reason": "Named only by the trigger file of l1a2a, a sub-area outside Level Select and Training; not seen loaded yet, so no placement is established. Runs interpreted."
-        }
       ]
     }
   ],
   "notes": [
-    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), Training stages (analysis/tools/trsurvey.py, local; Standard and Kid Mode load alike) and the attract demos (analysis/tools/demosurvey.py, local), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Target Practice picks one of lfa10-18 at random; all six seen load training at the same base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added."
+    "Placements observed 2026-12-21 with the port: Level Select survey (analysis/tools/survey.py, local), Training stages (analysis/tools/trsurvey.py, local; Standard and Kid Mode load alike) and the attract demos (analysis/tools/demosurvey.py, local), each image identified by the game's name hash (CRC-32 without the final XOR) and checked against the disc image relocated at that base. Target Practice picks one of lfa10-18 at random; all six seen load training at the same base. Modules a level loads later than its first 5,000 frames, or only on another route, run interpreted until their placement is added.",
+    "Placements in l1a2a (thug, torch) observed 2026-12-23 with the Level Select survey after its level file name entry 1 (0x800B4878, l1a2_t) was set to l1a2a_t in RAM."
   ],
-  "expected_records": 91
+  "expected_records": 93
 }
