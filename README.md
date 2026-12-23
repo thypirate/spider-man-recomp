@@ -36,7 +36,10 @@ Always on:
   several pads connected, the one you press a button on takes over.
 - **Console-accurate XA audio**: music and speech are resampled the way the PlayStation does it.
 
-Steady geometry (PGXP) is on hold: at 60 fps it costs too much speed.
+Off by default:
+
+- **Steady Geometry** (PGXP): walls, floors and characters no longer wobble and textures no longer bend. It is heavy:
+  at Original 30 fps it runs at full speed, at Smooth 60 fps it needs a fast CPU to hold 60.
 
 |           |                              |
 | --------- | ---------------------------- |
@@ -90,7 +93,8 @@ spider-man-recomp/
 ├── symbols.toml, psx_symbols.h    names of identified game routines and addresses
 ├── seeds/, codegen_setup.*        recompiler inputs (function entry points)
 ├── catalog_identity.json, disc_probe.json, .recomp.json   disc identity from the scaffold's probe
-├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c)
+├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
+│                                  steady geometry (sm_geometry.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon

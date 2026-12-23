@@ -20,10 +20,11 @@ their hook sites, byte patterns and addresses do not. The layout is PSXRecomp's 
 config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `main`, and
 `recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `feat/smaa`.
 
-Status (2026-12-22): the game builds and runs natively on Windows. All 34 levels and the 18 training stages load
+Status (2026-12-23): the game builds and runs natively on Windows. All 34 levels and the 18 training stages load
 and run from savestates (full playthrough test under way); the 30 code modules are compiled ahead of time. Merged features: Smooth Motion (60 fps),
-widescreen up to 21:9, full-width movies, analog pad by default, console-accurate XA resampling. Steady geometry
-(PGXP) is set aside: it halved the speed at 60 fps. No release yet: build kits for the three OSes and the owner's
+widescreen up to 21:9, full-width movies, analog pad by default, console-accurate XA resampling, and Steady Geometry
+(PGXP) as an option, off by default (the build uses the PGXP flavour; with the option on, 60 fps needs a fast CPU).
+No release yet: build kits for the three OSes and the owner's
 full playtest come first. Next steps: `plan.md` (local) and the newest entries in `scratchpad.md` (local).
 
 ## Disc facts
@@ -82,7 +83,7 @@ build-win/SpiderMan_Recompiled.exe
   measure of how much game code ran interpreted. Read it from a default (HLE) boot: a full LLE boot counts mostly BIOS
   kernel code. `screenshot_file` (`path`) saves the native frame.
 - Test overrides for one run: `SM_RATE=30|60`, `SM_WIDESCREEN=4:3|16:9|21:9|fit`, `SM_MOVIE_FIT=full|original`,
-  `SM_SIDE_FILL=black|mirror|stretch|repeat`.
+  `SM_SIDE_FILL=black|mirror|stretch|repeat`, `SM_GEOMETRY=0` (Steady Geometry off).
 - Savestates: `--memcard-dir <folder>` plus `PSX_LOAD_SLOT=<slot>` (12 slots per folder). A save from another
   framework savestate layout or build flavour is refused and the game boots normally: check that the load succeeded
   before trusting a measurement. The local library of every level, training stage and menu is in
@@ -111,10 +112,11 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `CMakeLists.txt`: title config, scaffold-generated; edit by hand as evidence comes in.
 - `generated/` (gitignored): recompiled game C, produced locally from the player's own disc. Never committed, never
   hand-edited.
-- `src/`: this game's hooks. `sm_rate.c` (Smooth Motion: 60 fps logic rate) and `sm_widescreen.c` (widescreen, side
-  fill, movie fit). The functions and instructions they hook are listed in `game.toml`, with why.
+- `src/`: this game's hooks. `sm_rate.c` (Smooth Motion: 60 fps logic rate), `sm_widescreen.c` (widescreen, side
+  fill, movie fit) and `sm_geometry.c` (Steady Geometry: PGXP switch and the subdivision grid points). The functions
+  and instructions they hook are listed in `game.toml`, with why.
 - `mods/preloaded/packages/`: option packages, one per feature (`sm.enhancement.smooth-motion`,
-  `sm.enhancement.widescreen`), shown on the launcher's Mods page.
+  `sm.enhancement.widescreen`, `sm.enhancement.geometry`), shown on the launcher's Mods page.
 - `aot/overlays.json`: the ahead-of-time list for the `CD.WAD` code modules.
 - `packaging/`, `scripts/`: the scaffold's packaging recipe. The build kit tooling comes from Circuit Breakers when the
   first release is near.
