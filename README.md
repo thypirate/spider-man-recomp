@@ -150,6 +150,8 @@ derived from one may be committed; releases run on the bundled MIT OpenBIOS.
   recompiled game is tested against.
 - **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)** and **[REA](https://github.com/morluto/rea)**:
   reverse engineering of the game's code.
+- **[spider-man-decomp](https://github.com/SomeoneIsWorking/spider-man-decomp)** by Barış Hamil (MIT): its symbol map
+  and notes on the game are a reference for our own analysis.
 - **[SDL3](https://github.com/libsdl-org/SDL)**, libchdr, zlib, libwebp, toml11, stb_image, xxHash, json11,
   TinyCC and the other libraries listed in
   [psxrecomp/THIRD_PARTY_ATTRIBUTION.md](psxrecomp/THIRD_PARTY_ATTRIBUTION.md).
