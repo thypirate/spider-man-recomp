@@ -33,8 +33,9 @@ and controls stay as they were.
 - **Full models at a distance**: characters far from the camera keep the model they have up close; on the PS1 they
   switched to simpler models and changed shape as they came closer. What the original leaves out at a distance stays
   out.
-- **Right-stick camera**: the right stick, which the game never used, turns the camera around Spider-Man; let go and
-  the game's own follow camera carries on. Boss fights and scripted cameras keep the game's camera.
+- **Right-stick camera**: the right stick, which the game never used, turns the camera around Spider-Man and
+  looks up and down (up and down can be inverted or switched off); let go and the game's own follow camera carries
+  on. Boss fights and scripted cameras keep the game's camera.
 
 Always on:
 
