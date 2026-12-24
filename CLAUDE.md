@@ -118,8 +118,20 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
 - `mods/preloaded/packages/`: option packages, one per feature (`sm.enhancement.smooth-motion`,
   `sm.enhancement.widescreen`, `sm.enhancement.geometry`), shown on the launcher's Mods page.
 - `aot/overlays.json`: the ahead-of-time list for the `CD.WAD` code modules.
-- `packaging/`, `scripts/`: the scaffold's packaging recipe. The build kit tooling comes from Circuit Breakers when the
-  first release is near.
+- `VERSION`, `CHANGELOG.md`, `docs/RELEASING.md`: versions, kit build and release steps (ported from Circuit Breakers).
+  `VERSION` is the only version source; a release is a `chore: release X.Y.Z` commit. `packaging/kit/`,
+  `packaging/windows/`, `recomplauncher.json`: what a player gets. `scripts/`: `build_setup_host.sh`,
+  `package_source_kit.sh`, `build_kit_cache.sh` and `check_release_assets.sh` (the kits), `smoke_boot.py` (boot test;
+  the test itself is `port-common/tools/smoke_boot.py`), `port-common/tools/audit_exe.py` (no disc bytes in the exe).
+  `.github/workflows/`: `release.yml`, `check-release.yml`. The scaffold's `package_release.sh`,
+  `package_prebuilt_release.sh`, `packaging/release*` and `packaging/linux/` make prebuilt packages: not used.
+- The kit's build flavor (the cmake options of every player build) is in one file, `packaging/kit/cmake_options.txt`:
+  the development build's values, so a kit plays like `build-win/`. `Build_From_Disc.cmd`, `build_from_disc.sh`,
+  `scripts/build_kit_cache.sh`, the CI compile check in `release.yml` and the setup launcher's wizard
+  (`codegen_setup.c`'s `rebuild_cmake_options_file`) all pass it to `psxrecomp_cli.py rebuild --cmake-options-file`.
+  `scripts/check_kit_options.py` fails when a path's effective options drift; run it after touching any of them.
+- `port-common/` (submodule, `thypirate/psx-port-common`, MIT, branch `main`): tools shared by the ports, here the
+  boot smoke test and the exe audit.
 - `framework_pins.txt`: a record of the submodule commits. Refresh it after every bump
   (`psxrecomp/tools/ci/record_pins.sh`).
 

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Spider-Man Recompiled",
+  "repo": "thypirate/spider-man-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your Spider-Man disc (USA, SLUS-00875): pick the .cue file, with its .bin file beside it, or a .chd.",
+      "help": "The build checks the dump's checksum and refuses other versions.",
+      "formats": [{ "type": "file", "extensions": ["cue", "chd"] }],
+      "check": { "ids": ["SLUS-00875"] },
+      "dumps": [{ "name": "USA", "size": 729736224, "crc32": "bf1c7eff" }]
+    }
+  ],
+  "start": {
+    "program": ["SpiderMan.exe", "play.sh"],
+    "args": ["--disc", "{input:game}"]
+  },
+  "saves": ["{install}/saves/*.mcd"]
+}
