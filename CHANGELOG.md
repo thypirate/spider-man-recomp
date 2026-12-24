@@ -42,6 +42,8 @@ The first release.
   game's own camera carries on. Up and down can be inverted or switched off. `SM_CAMERA=0` gives the original.
 - **Smooth animation changes.** At Smooth 60 fps, Spider-Man and most characters move from one animation into the next
   over a tenth of a second instead of snapping to it. Only the picture changes. `SM_BLEND=0` gives the original.
+- **No control during cutscenes.** Spider-Man can be moved again when an in-game cutscene is over or skipped (X). The
+  PS1 game gives control back a moment early in some cutscenes. `SM_CUTSCENE_LOCK=0` gives the original.
 - **RecompLauncher profile.** Each kit has a `recomplauncher.json`, so RecompLauncher can ask for your disc, start
   the game and find your memory card saves.
 
