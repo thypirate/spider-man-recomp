@@ -29,6 +29,9 @@ and controls stay as they were.
   Menus and loading screens stay 4:3, with black or filled side bars.
 - **Full-width movies**: the letterboxed movies are enlarged to the full height of a wide screen, uncropped. The
   logos keep their size.
+- **Full models at a distance**: characters far from the camera keep the model they have up close; on the PS1 they
+  switched to simpler models and changed shape as they came closer. What the original leaves out at a distance stays
+  out.
 
 Always on:
 
@@ -40,6 +43,8 @@ Off by default:
 
 - **Steady Geometry** (PGXP): walls, floors and characters no longer wobble and textures no longer bend. It is heavy:
   at Original 30 fps it runs at full speed, at Smooth 60 fps it needs a fast CPU to hold 60.
+- **View distance** (Farther, 1.5x): the fog starts farther away, so the levels show more far buildings; the fog
+  keeps its colour and fade. It costs a little speed in the busiest roof levels.
 
 |           |                              |
 | --------- | ---------------------------- |
@@ -94,7 +99,8 @@ spider-man-recomp/
 ├── seeds/, codegen_setup.*        recompiler inputs (function entry points)
 ├── catalog_identity.json, disc_probe.json, .recomp.json   disc identity from the scaffold's probe
 ├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
-│                                  steady geometry (sm_geometry.c)
+│                                  steady geometry (sm_geometry.c), full distant models (sm_detail.c),
+│                                  view distance (sm_distance.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon
