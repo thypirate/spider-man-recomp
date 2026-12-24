@@ -1,0 +1,39 @@
+format_version = 5
+id = "sm.enhancement.draw-distance"
+version = "1.0.0"
+name = "View Distance"
+author = "spider-man-recomp"
+description = "Moves the fog farther away so the levels show more. The fog keeps its colour and fade; the original distance is the default. SM_VIEW_DISTANCE=original or 1_5 overrides the option for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "draw-distance"
+name = "View Distance"
+description = "How far away the fog starts. Original keeps the PS1 view."
+group = "Video"
+default_enabled = true
+
+[[option]]
+feature = "draw-distance"
+id = "view_distance"
+label = "View distance"
+description = "Farther views show buildings and rooms the PS1 hid in its fog, and cost speed. Dark places such as the sewers lose some of their gloom."
+group = "Video"
+type = "choice"
+default = "original"
+
+[[option.choice]]
+value = "original"
+label = "Original"
+
+[[option.choice]]
+value = "1_5"
+label = "Farther (1.5x)"
+
+[[plugin]]
+feature = "draw-distance"
+id = "sm.draw-distance"
