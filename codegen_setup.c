@@ -1,12 +1,12 @@
 /* Title config for psxrecomp/host/psxrecomp_codegen_host.
- * Wired only when the build opts into -DPSX_SETUP_WIZARD=ON. */
+ * Wired only when the build opts into -DPSX_SETUP_WIZARD=ON (the setup launcher, -DSM_SETUP_HOST=ON). */
 
 #include "codegen_setup.h"
 
 #include "psxrecomp_codegen_host.h"
 
 static const PsxrecompCodegenHostConfig kCodegenConfig = {
-    .display_name = "SpiderMan",
+    .display_name = "Spider-Man",
     .project_root_env = "SPIDERMAN_PROJECT_ROOT",
     .build_dir_env = "SPIDERMAN_BUILD_DIR",
     .force_setup_env = "SPIDERMAN_FORCE_SETUP",
@@ -16,7 +16,7 @@ static const PsxrecompCodegenHostConfig kCodegenConfig = {
     .gen_marker_relpath = "generated/SLUS_008.75_dispatch.c",
     .build_dir_name = "build-release",
     .cmake_target = "psx-runtime",
-    .exe_basename = "SpiderMan",
+    .exe_basename = "SpiderMan_Recompiled",
     .prepare_note =
         "Uses your legal disc with the local psxrecomp SDK to generate "
         "BIOS + game C, then cmake --build. The product lives under "
@@ -29,6 +29,8 @@ static const PsxrecompCodegenHostConfig kCodegenConfig = {
         "Uses your legal disc with the local psxrecomp SDK to generate "
         "BIOS + game C. Rebuild into build-release/, then relaunch this "
         "setup exe (it forwards to the product build).",
+    /* The flavor every player build gets: the kit's options file, read by `rebuild` (its windows: lines on Windows). */
+    .rebuild_cmake_options_file = "packaging/kit/cmake_options.txt",
 };
 
 void psx_game_codegen_setup_apply(RecompLauncherCGameInfo* gi) {
