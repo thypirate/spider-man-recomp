@@ -36,6 +36,9 @@ and controls stay as they were.
 - **Right-stick camera**: the right stick, which the game never used, turns the camera around Spider-Man and
   looks up and down (up and down can be inverted or switched off); let go and the game's own follow camera carries
   on. Boss fights and scripted cameras keep the game's camera.
+- **Smooth animation changes**: with Smooth 60 fps, Spider-Man and most characters move from one animation into the
+  next (idle, walk, fight, crawl, swing) over a tenth of a second instead of snapping to it. Only the picture changes;
+  speed, timing and hits stay the game's.
 
 Always on:
 

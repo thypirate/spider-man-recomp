@@ -40,6 +40,8 @@ The first release.
   keeps its colour and fade.
 - **Right-stick camera.** The right stick turns the camera around Spider-Man and looks up and down; let go and the
   game's own camera carries on. Up and down can be inverted or switched off. `SM_CAMERA=0` gives the original.
+- **Smooth animation changes.** At Smooth 60 fps, Spider-Man and most characters move from one animation into the next
+  over a tenth of a second instead of snapping to it. Only the picture changes. `SM_BLEND=0` gives the original.
 - **RecompLauncher profile.** Each kit has a `recomplauncher.json`, so RecompLauncher can ask for your disc, start
   the game and find your memory card saves.
 

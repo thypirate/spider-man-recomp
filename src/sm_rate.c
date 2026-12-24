@@ -137,6 +137,7 @@
 
 #include "cpu_state.h"
 #include "mod_plugins.h"
+#include "sm_rate.h"
 
 #define ID "sm.rate"
 #define WAIT_VBLANKS 0x8005E748u    /* busy-waits until the vblank count (gp+0xC74) has gone up by a0 */
@@ -225,6 +226,7 @@ static unsigned s_play_age = PLAY_GRACE;
  * title, movies) no wait is skipped, so the game runs as at 30 and the hooks must leave it alone: in the main menu
  * the animation hook zeroed the step of the Spider-Man model (dt 0 there), and it stood still. */
 static int rate60(void) { return s_sixty && s_play_age < PLAY_GRACE; }
+int sm_rate_is_60(void) { return rate60(); }
 static void timing(void) {
     psx_mod_set_guest_cycle_scale_gate(s_sixty && s_play_age < PLAY_GRACE);
     psx_mod_set_gpu_time_scale(s_sixty ? GPU_TIME_SCALE : 1u);
