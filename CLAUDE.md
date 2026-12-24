@@ -18,7 +18,7 @@ It uses another engine than the earlier ports: Syphon Filter 1-3 (`thypirate/syp
 (`thypirate/circuit-breakers-recomp`). Their framework work, build recipe, launcher and release process carry over;
 their hook sites, byte patterns and addresses do not. The layout is PSXRecomp's New Project Layout: game code and
 config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `main`, and
-`recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `feat/smaa`.
+`recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `master`.
 
 Status (2026-12-24): the game builds and runs natively on Windows. All 34 levels and the 18 training stages load
 and run from savestates (full playthrough test under way); the 30 code modules are compiled ahead of time. Merged features: Smooth Motion (60 fps),
