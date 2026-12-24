@@ -18,7 +18,7 @@ Music and speech are XA audio in `COMPILED.XA`; there is no CD audio.
 
 The game builds and runs; all levels and training stages load and run. This game's hooks are in `src/` (`sm_rate.c`: 60 fps,
 `sm_widescreen.c`: widescreen and movie fit, `sm_geometry.c`: Steady Geometry, `sm_detail.c`: full distant models,
-`sm_distance.c`: View Distance), their options in `mods/preloaded/packages/`. `CLAUDE.md` has the status,
+`sm_distance.c`: View Distance, `sm_camera.c`: right-stick camera), their options in `mods/preloaded/packages/`. `CLAUDE.md` has the status,
 the test overrides and the local savestate library.
 
 `psxrecomp/AGENTS.md` belongs to the upstream framework author; its Beads database, `F:/` paths and build rules do

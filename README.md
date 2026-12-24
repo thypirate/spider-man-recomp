@@ -16,7 +16,8 @@ Static recompilation of **Spider-Man** (PlayStation, USA, SLUS-00875) built on
   scripts, training) are all recompiled to native code.
 - **Levels**: all 34 levels and the 18 training stages load and run on Windows; a full playthrough test is under
   way.
-- **Next**: a full playtest, then build kits for Windows, Linux and macOS for the first release.
+- **Next**: the build kits for Windows, Linux and macOS are ready for testing; a full playtest comes before the first
+  release.
 
 # Features
 
@@ -32,6 +33,8 @@ and controls stay as they were.
 - **Full models at a distance**: characters far from the camera keep the model they have up close; on the PS1 they
   switched to simpler models and changed shape as they came closer. What the original leaves out at a distance stays
   out.
+- **Right-stick camera**: the right stick, which the game never used, turns the camera around Spider-Man; let go and
+  the game's own follow camera carries on. Boss fights and scripted cameras keep the game's camera.
 
 Always on:
 
@@ -100,7 +103,7 @@ spider-man-recomp/
 ├── catalog_identity.json, disc_probe.json, .recomp.json   disc identity from the scaffold's probe
 ├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
 │                                  steady geometry (sm_geometry.c), full distant models (sm_detail.c),
-│                                  view distance (sm_distance.c)
+│                                  view distance (sm_distance.c), right-stick camera (sm_camera.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon
