@@ -1,0 +1,31 @@
+format_version = 5
+id = "sm.enhancement.camera"
+version = "1.0.0"
+name = "Right-Stick Camera"
+author = "spider-man-recomp"
+description = "Lets the right stick of an analog pad turn the camera around Spider-Man. Let go and the game's own camera carries on from there. SM_CAMERA=0 or 1 overrides the option for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "camera"
+name = "Right-Stick Camera"
+description = "The right stick turns the camera; the PS1 game left it unused."
+group = "Gameplay"
+default_enabled = true
+
+[[option]]
+feature = "camera"
+id = "right_stick"
+label = "Right stick turns the camera"
+description = "Push the right stick left or right to turn the camera around Spider-Man, at the same speed at 30 and 60 fps. Let go and the game's own camera takes over again. Off gives the original."
+group = "Gameplay"
+type = "boolean"
+default = "true"
+
+[[plugin]]
+feature = "camera"
+id = "sm.camera"
