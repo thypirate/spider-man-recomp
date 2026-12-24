@@ -13,8 +13,7 @@
 #
 # The game-facing values are those of the development build in CLAUDE.md (a plain `rebuild`, framework defaults):
 # the ENHANCED execution profile, SDL3, no PGXP variant switch. The PGXP hook flavor (Steady Geometry) is always on in
-# CMakeLists.txt, so it needs no option here. Link-time optimisation (PSX_RUNTIME_IPO) stays off as in the development
-# build: no Spider-Man build with it has been tested or measured yet.
+# CMakeLists.txt, so it needs no option here.
 -DPSX_EXECUTION_PROFILE=ENHANCED
 -DPSX_SDL_BACKEND=SDL3
 -DPSX_PGXP_VARIANT=OFF
@@ -23,3 +22,10 @@
 # outside CI, so on a player's PC. Release builds are meant not to carry it (psxrecomp 4cc04be3), and no package of
 # this port uses it.
 -DPSX_MOD_DEVELOPER_CHANNEL=OFF
+# Link-time optimisation with the Windows kit's own clang: 14-18 % more frames per second where the CPU limits the
+# game (Steady Geometry on in l6a4 and l1a1), and the 1.5x View Distance roofs back at 60 (2026-12-24). Not on Linux
+# or macOS: there the player's system compiler may build the game, and no test builds the game C there.
+windows: -DPSX_RUNTIME_IPO=ON
+# The framework keeps a ThinLTO cache next to the build (PSX_THINLTO_CACHE, on by default) so that relinks reuse
+# unchanged modules. A player links once, so it would only take disk space; the exe is the same.
+windows: -DPSX_THINLTO_CACHE=OFF
