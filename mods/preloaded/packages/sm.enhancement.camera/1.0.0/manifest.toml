@@ -3,7 +3,7 @@ id = "sm.enhancement.camera"
 version = "1.0.0"
 name = "Right-Stick Camera"
 author = "spider-man-recomp"
-description = "Lets the right stick of an analog pad turn the camera around Spider-Man. Let go and the game's own camera carries on from there. SM_CAMERA=0 or 1 overrides the option for a test run."
+description = "Lets the right stick of an analog pad turn the camera around Spider-Man. Let go and the game's own camera carries on from there. SM_CAMERA=0 or 1 and SM_CAMERA_Y=normal, inverted or off override the options for a test run."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -25,6 +25,27 @@ description = "Push the right stick left or right to turn the camera around Spid
 group = "Gameplay"
 type = "boolean"
 default = "true"
+
+[[option]]
+feature = "camera"
+id = "up_down"
+label = "Look up and down"
+description = "Push the right stick up or down to look up or down; let go and the view returns to the game's own height. Inverted swaps the two directions. Off keeps the stick to left and right. Needs the option above."
+group = "Gameplay"
+type = "choice"
+default = "normal"
+
+[[option.choice]]
+value = "normal"
+label = "Normal (up looks up)"
+
+[[option.choice]]
+value = "inverted"
+label = "Inverted (up looks down)"
+
+[[option.choice]]
+value = "off"
+label = "Off"
 
 [[plugin]]
 feature = "camera"

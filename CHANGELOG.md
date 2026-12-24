@@ -38,6 +38,8 @@ The first release.
   is heavy: at Original 30 fps it runs at full speed, at Smooth 60 fps it needs a fast CPU to hold 60.
 - **View Distance**, off by default: "Farther (1.5x)" moves the fog farther away so the levels show more. The fog
   keeps its colour and fade.
+- **Right-stick camera.** The right stick turns the camera around Spider-Man and looks up and down; let go and the
+  game's own camera carries on. Up and down can be inverted or switched off. `SM_CAMERA=0` gives the original.
 - **RecompLauncher profile.** Each kit has a `recomplauncher.json`, so RecompLauncher can ask for your disc, start
   the game and find your memory card saves.
 
