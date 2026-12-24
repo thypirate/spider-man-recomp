@@ -1,0 +1,31 @@
+format_version = 5
+id = "sm.enhancement.animation-blend"
+version = "1.0.0"
+name = "Smooth Animation Changes"
+author = "spider-man-recomp"
+description = "Blends each character from one animation into the next instead of snapping between them. Works with Smooth 60 fps. SM_BLEND=0 or 1 overrides the option for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "animation-blend"
+name = "Smooth Animation Changes"
+description = "How characters change from one animation to another."
+group = "Video"
+default_enabled = true
+
+[[option]]
+feature = "animation-blend"
+id = "blend"
+label = "Smooth animation changes"
+description = "Characters move from one animation into the next over a tenth of a second instead of snapping to it. Only the picture changes: speed, timing and hits stay the game's. Needs Smooth 60 fps. Off gives the original."
+group = "Video"
+type = "boolean"
+default = "true"
+
+[[plugin]]
+feature = "animation-blend"
+id = "sm.animation-blend"
