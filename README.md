@@ -39,6 +39,8 @@ and controls stay as they were.
 - **Smooth animation changes**: with Smooth 60 fps, Spider-Man and most characters move from one animation into the
   next (idle, walk, fight, crawl, swing) over a tenth of a second instead of snapping to it. Only the picture changes;
   speed, timing and hits stay the game's.
+- **No control during cutscenes**: you get control of Spider-Man when an in-game cutscene is over or you skip it (X).
+  The PS1 game gives it back a moment early in some cutscenes.
 
 Always on:
 
@@ -107,7 +109,8 @@ spider-man-recomp/
 ├── catalog_identity.json, disc_probe.json, .recomp.json   disc identity from the scaffold's probe
 ├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
 │                                  steady geometry (sm_geometry.c), full distant models (sm_detail.c),
-│                                  view distance (sm_distance.c), right-stick camera (sm_camera.c)
+│                                  view distance (sm_distance.c), right-stick camera (sm_camera.c),
+│                                  no control during cutscenes (sm_cutscene.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon

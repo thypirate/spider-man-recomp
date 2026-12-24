@@ -88,7 +88,7 @@ build-win/SpiderMan_Recompiled.exe
   `SM_SIDE_FILL=black|mirror|stretch|repeat`, `SM_GEOMETRY=0` (Steady Geometry off), `SM_FULL_MODELS=0|1`,
   `SM_VIEW_DISTANCE=original|1_5`, `SM_CAMERA=0|1` (right-stick camera),
   `SM_CAMERA_Y=normal|inverted|off` (its up and down), `SM_BLEND=0|1` (smooth animation changes; 2 to 30 also sets the
-  length in vblanks).
+  length in vblanks), `SM_CUTSCENE_LOCK=0|1` (no control during cutscenes).
 - Savestates: `--memcard-dir <folder>` plus `PSX_LOAD_SLOT=<slot>` (12 slots per folder). A save from another
   framework savestate layout or build flavour is refused and the game boots normally: check that the load succeeded
   before trusting a measurement. The local library of every level, training stage and menu is in
@@ -119,13 +119,15 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   hand-edited.
 - `src/`: this game's hooks. `sm_rate.c` (Smooth Motion: 60 fps logic rate), `sm_widescreen.c` (widescreen, side
   fill, movie fit), `sm_geometry.c` (Steady Geometry: PGXP switch and the subdivision grid points), `sm_detail.c`
-  (full models for distant characters), `sm_distance.c` (View Distance: fog start and far plane reads) and
-  `sm_camera.c` (right-stick camera: turns the follow camera's stored yaw and pitch) and `sm_blend.c` (smooth
-  animation changes: blends the drawn pose when a character's animation changes). The functions
+  (full models for distant characters), `sm_distance.c` (View Distance: fog start and far plane reads),
+  `sm_camera.c` (right-stick camera: turns the follow camera's stored yaw and pitch), `sm_blend.c` (smooth
+  animation changes: blends the drawn pose when a character's animation changes) and `sm_cutscene.c`
+  (renews the game's input lock while the cutscene bars are up). The functions
   and instructions they hook are listed in `game.toml`, with why.
 - `mods/preloaded/packages/`: option packages, one per feature (`sm.enhancement.smooth-motion`,
   `sm.enhancement.widescreen`, `sm.enhancement.geometry`, `sm.enhancement.distant-detail`,
-  `sm.enhancement.draw-distance`, `sm.enhancement.camera`, `sm.enhancement.animation-blend`), shown on the launcher's Mods page.
+  `sm.enhancement.draw-distance`, `sm.enhancement.camera`, `sm.enhancement.animation-blend`,
+  `sm.enhancement.cutscene-control`), shown on the launcher's Mods page.
 - `aot/overlays.json`: the ahead-of-time list for the `CD.WAD` code modules.
 - `VERSION`, `CHANGELOG.md`, `docs/RELEASING.md`: versions, kit build and release steps (ported from Circuit Breakers).
   `VERSION` is the only version source; a release is a `chore: release X.Y.Z` commit. `packaging/kit/`,

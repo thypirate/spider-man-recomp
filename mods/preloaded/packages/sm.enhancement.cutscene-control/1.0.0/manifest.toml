@@ -1,0 +1,31 @@
+format_version = 5
+id = "sm.enhancement.cutscene-control"
+version = "1.0.0"
+name = "Cutscene Control"
+author = "spider-man-recomp"
+description = "Spider-Man can not be moved while an in-game cutscene runs. The original gives control back a moment early in some cutscenes. SM_CUTSCENE_LOCK=0 or 1 overrides the option for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "cutscene-control"
+name = "Cutscene Control"
+description = "Who controls Spider-Man during in-game cutscenes."
+group = "Gameplay"
+default_enabled = true
+
+[[option]]
+feature = "cutscene-control"
+id = "hold"
+label = "No control during cutscenes"
+description = "The original game gives control back a moment before some cutscenes are over. Now you get control when the cutscene is over or skipped (X). Off gives the original."
+group = "Gameplay"
+type = "boolean"
+default = "true"
+
+[[plugin]]
+feature = "cutscene-control"
+id = "sm.cutscene-control"
