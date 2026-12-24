@@ -1,0 +1,31 @@
+format_version = 5
+id = "sm.enhancement.distant-detail"
+version = "1.0.0"
+name = "Distant Characters"
+author = "spider-man-recomp"
+description = "Draws distant characters with their full model, so they no longer change shape as they come closer. Parts the original leaves out at a distance stay left out. SM_FULL_MODELS=0 or 1 overrides the option for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "distant-detail"
+name = "Distant Characters"
+description = "Which model distant characters use. The draw distance stays the original."
+group = "Video"
+default_enabled = true
+
+[[option]]
+feature = "distant-detail"
+id = "full_models"
+label = "Distant characters: full model"
+description = "Draws characters far from the camera with the same model as up close. The PS1 switched them to simpler models past set distances, so they changed shape as they came closer. Off gives the original."
+group = "Video"
+type = "boolean"
+default = "true"
+
+[[plugin]]
+feature = "distant-detail"
+id = "sm.distant-detail"
