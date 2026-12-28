@@ -92,6 +92,7 @@ psxrecomp_add_game_runtime(psx-runtime
     GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/overlays_static.c"
     # Our own feature code, one file per package in mods/preloaded/packages/.
     EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_rate.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_widescreen.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_geometry.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_detail.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_distance.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_camera.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_blend.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_cutscene.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_game_menu.c"
 )
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy
@@ -106,3 +107,8 @@ foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)
             VERBATIM)
     endif()
 endforeach()
+
+# The in-game menu's drawing, kept in the shared code (port-common/menu, MIT; the fonts are Krona One and Selawik, SIL OFL).
+# src/sm_game_menu.c hands it to recomp-ui, which keeps the rows, the input and the settings.
+include("${CMAKE_CURRENT_SOURCE_DIR}/port-common/cmake/menu.cmake")
+psx_port_add_menu_look(psx-runtime spider_man kronaone selawik_semibold)

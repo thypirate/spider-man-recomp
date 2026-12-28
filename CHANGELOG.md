@@ -44,6 +44,17 @@ The first release.
   over a tenth of a second instead of snapping to it. Only the picture changes. `SM_BLEND=0` gives the original.
 - **No control during cutscenes.** Spider-Man can be moved again when an in-game cutscene is over or skipped (X). The
   PS1 game gives control back a moment early in some cutscenes. `SM_CUTSCENE_LOCK=0` gives the original.
+- **In-game menu.** F10, Ctrl+L, or Select + L3 on a controller opens a full menu
+  in the game's own style: a wheel with hooked arms on purple scanlines, drawn for this port in coarse pixels.
+  Five pages: Display (fullscreen, window size, scanlines, smoothing, dithering), Graphics (renderer, internal
+  resolution, PGXP, antialiasing, CRT filter), Audio (volume), Game (camera stick, view distance and steady walls)
+  and System (pause, restart, return to the launcher, quit). L1 and R1 change page, and the mouse works too. Changes are
+  saved and show in the launcher. Some settings restart the game when the menu closes, and the menu says so: save first.
+  The menu needs the OpenGL renderer; the others keep the small one.
+- **Save states screen in the same style.** F7 shows the slots on the wheel's arms, with the selected slot's picture in
+  its middle.
+- **Launcher in the same style.** The launcher, its settings and the first-start setup that builds the game from your
+  disc use the menu's scanlines, webs, colours and font.
 - **RecompLauncher profile.** Each kit has a `recomplauncher.json`, so RecompLauncher can ask for your disc, start
   the game and find your memory card saves.
 
