@@ -66,8 +66,7 @@ if exist "packaging\windows\HOW_TO_RUN.txt" copy /y "packaging\windows\HOW_TO_RU
 
 echo.
 echo Done. The game is in "%CD%\build-release". See HOW_TO_RUN.txt there.
-echo Start it with SpiderMan_Recompiled.exe in that folder (it opens now).
-explorer /select,"%CD%\build-release\SpiderMan_Recompiled.exe"
+echo Start it with SpiderMan_Recompiled.exe in that folder.
 pause
 exit /b 0
 
