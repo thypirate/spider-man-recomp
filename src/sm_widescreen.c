@@ -303,7 +303,7 @@ static int command(const char* args, char* reply, int cap) {
 static void side_fill_activate(void) {
     static const struct { const char* name; int mode; } modes[] = {
         { "black", PSX_MOD_SIDE_FILL_BLACK }, { "mirror", PSX_MOD_SIDE_FILL_MIRROR },
-        { "stretch", PSX_MOD_SIDE_FILL_STRETCH }, { "repeat", PSX_MOD_SIDE_FILL_REPEAT },
+        { "repeat", PSX_MOD_SIDE_FILL_REPEAT },
     };
     char choice[16];
     const char* fill = getenv("SM_SIDE_FILL");
@@ -315,8 +315,8 @@ static void side_fill_activate(void) {
         if (strcmp(fill, modes[i].name) == 0) { (void)psx_mod_set_side_fill(modes[i].mode); return; }
 }
 /* Movies whose picture covers only part of the 4:3 screen's height (black rows above and below) get bars on all four
- * sides of a wide view. "full" enlarges them, uncropped, until they touch the sides; movies close to 4:3 keep their
- * size. SM_MOVIE_FIT=full or original overrides the option for a test run. */
+ * sides of a wide view. "full" enlarges them to the sides and can lose a thin strip at the top and bottom; movies
+ * close to 4:3 keep their size. SM_MOVIE_FIT=full or original overrides the option for a test run. */
 static void movie_fit_activate(void) {
     char choice[16];
     const char* fit = getenv("SM_MOVIE_FIT");
@@ -324,7 +324,7 @@ static void movie_fit_activate(void) {
         if (!psx_mod_current_option_value("movie_fit", choice, sizeof choice)) return;
         fit = choice;
     }
-    if (strcmp(fit, "full") == 0) (void)psx_mod_set_movie_fit(PSX_MOD_MOVIE_FIT_FILL);
+    if (strcmp(fit, "full") == 0) (void)psx_mod_set_movie_fit(PSX_MOD_MOVIE_FIT_COVER);
 }
 static void activate(void) {
     const char* aspect = getenv("SM_WIDESCREEN");

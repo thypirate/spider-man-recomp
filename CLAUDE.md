@@ -85,7 +85,7 @@ build-win/SpiderMan_Recompiled.exe
   measure of how much game code ran interpreted. Read it from a default (HLE) boot: a full LLE boot counts mostly BIOS
   kernel code. `screenshot_file` (`path`) saves the native frame.
 - Test overrides for one run: `SM_RATE=30|60`, `SM_WIDESCREEN=4:3|16:9|21:9|24:10|32:9|fit`, `SM_MOVIE_FIT=full|original`,
-  `SM_SIDE_FILL=black|mirror|stretch|repeat`, `SM_GEOMETRY=0|light|full` (Steady Geometry), `SM_FULL_MODELS=0|1`,
+  `SM_SIDE_FILL=black|mirror|repeat`, `SM_GEOMETRY=0|light|full` (Steady Geometry), `SM_FULL_MODELS=0|1`,
   `SM_VIEW_DISTANCE=original|1_5`, `SM_CAMERA=0|1` (right-stick camera),
   `SM_CAMERA_Y=normal|inverted|off` (its up and down), `SM_BLEND=0|1` (smooth animation changes; 2 to 30 also sets the
   length in vblanks), `SM_CUTSCENE_LOCK=0|1` (test aid for cutscene control; the lock is always on),

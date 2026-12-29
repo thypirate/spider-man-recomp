@@ -27,8 +27,9 @@ The first release.
 - **Widescreen**, fit to the screen by default, up to ultrawide (21:9) monitors. The levels show more at the sides and
   the HUD stays in place. The pause and game-over screens cover the full width too. Other menus and loading screens
   stay 4:3, with black or filled side bars. `SM_WIDESCREEN=4:3` gives the original picture.
-- **Full-width movies.** The letterboxed movies are enlarged to the full height of a wide screen, uncropped. The logos
-  keep their size. `SM_MOVIE_FIT=original` keeps the original size.
+- **Full-width movies.** The letterboxed movies are enlarged to the sides of a wide screen and can lose a thin
+  strip at the top and bottom. Pictures that fill the 4:3 screen, like the Activision logo, keep their size.
+  `SM_MOVIE_FIT=original` keeps the original size.
 - **Full models for distant characters.** Characters far from the camera keep their full model, so they no longer
   change shape as they come closer. `SM_FULL_MODELS=0` gives the original.
 - **Analog pad.** The game switches the pad to analog itself, as on the console; the Analog button still works. With

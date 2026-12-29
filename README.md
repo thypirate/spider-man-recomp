@@ -30,8 +30,8 @@ and controls stay as they were.
   more at the sides and the HUD stays in place. Menus and loading screens stay 4:3, with black or filled side bars.
 - **Cutscene bars**: "Filled" keeps the original framing and fills widescreen cutscenes. "Black bars (original)" keeps
   the PS1 bars.
-- **Full-width movies**: the letterboxed movies are enlarged to the full height of a wide screen, uncropped. The
-  logos keep their size.
+- **Full-width movies**: the letterboxed movies are enlarged to the sides of a wide screen and can lose a thin
+  strip at the top and bottom. Pictures that fill the 4:3 screen, like the Activision logo, keep their size.
 - **Full models at a distance**: characters far from the camera keep the model they have up close; on the PS1 they
   switched to simpler models and changed shape as they came closer. What the original leaves out at a distance stays
   out.
