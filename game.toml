@@ -44,7 +44,7 @@ mod_function_entry_funcs = ["0x8005E748", "0x80065AC0", "0x80065C50", "0x80065A6
 # blend and distance eases, the pickups' lifetime and fade-in, and the camera shake's decay. sm.enhancement.widescreen: the
 # world frustum's side planes, the mesh transforms' object and polygon cull folds, the vertex clip boxes, the
 # subdivision grid's screen words, the cutscene letterbox bars and the screen wipe.
-# sm.enhancement.geometry: the exact place of each subdivision grid point.
+# sm.enhancement.geometry: Light steadies characters, walls and floors. Full also corrects how textures look at an angle.
 # sm.enhancement.distant-detail: the character draw's first distance compare (which mesh of each body part).
 # sm.enhancement.draw-distance: the reads of the fog end (far plane) and the fog start (fog shading).
 # sm.enhancement.camera: the follow camera's mode routine entry (turns its stored yaw and pitch by the right stick).
@@ -55,6 +55,12 @@ mod_instruction_sites = ["0x8005A308", "0x800359A0", "0x80036104", "0x80036338",
   "0x8007B67C", "0x8007B7E8", "0x8007BA1C", "0x8007BEEC", "0x8007C308", "0x8007F474",
   "0x80075ECC", "0x80075F64", "0x80076058", "0x8007D454", "0x80076434", "0x80060E38", "0x800743BC", "0x80010930", "0x80010B14", "0x800106BC", "0x80010B24",
   "0x8007D458", "0x800775E8",
+  "0x80077198", "0x80077C08", "0x80077CA8", "0x80077CC4", "0x80077D4C", "0x8007F770",
+  "0x8007B910", "0x8007BB20", "0x8007B998", "0x8007BBA0", "0x8007CB1C", "0x8007CDD4", "0x8007D33C",
+  "0x8007B6E4", "0x8007BF34", "0x8007C3D0", "0x8007C230", "0x8007F0BC", "0x8007F360",
+  "0x8007D170", "0x8007D65C", "0x8007D704", "0x8007D7F8", "0x8007D8C0",
+  "0x8007D9D0", "0x8007DBDC", "0x8007DE34", "0x8007E04C",
+  "0x8007C640", "0x8007F4B8", "0x8007F4D0",
   "0x80075D94", "0x8007659C", "0x80076F68", "0x8007716C", "0x80072428", "0x80077418", "0x800535CC"]
 
 [runtime]

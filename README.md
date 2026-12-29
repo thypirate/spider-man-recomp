@@ -50,8 +50,8 @@ Always on:
 
 Off by default:
 
-- **Steady Geometry** (PGXP): walls, floors and characters no longer wobble and textures no longer bend. It is heavy:
-  at Original 30 fps it runs at full speed, at Smooth 60 fps it needs a fast CPU to hold 60.
+- **Steady Geometry** (PGXP): walls, floors and characters no longer wobble. "Light" does that at a small cost in
+  speed. "Full" also keeps textures from bending; it is heavy and needs a fast CPU to hold Smooth 60 fps.
 - **View distance** (Farther, 1.5x): the fog starts farther away, so the levels show more far buildings; the fog
   keeps its colour and fade. It costs a little speed in the busiest roof levels.
 

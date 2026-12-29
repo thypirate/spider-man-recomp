@@ -45,9 +45,9 @@ Settings (in the launcher)
                          (1.5x) shows more of the levels, costs speed, and
                          dark places such as the sewers lose some gloom.
     Steady Geometry      Off by default. On: walls, floors and characters do
-                         not wobble and textures stay straight. It is heavy:
-                         at Smooth 60 fps it needs a fast CPU to hold 60; at
-                         Original 30 fps it runs at full speed.
+                         not wobble. Light costs little speed. Full also
+                         keeps textures straight, but it is heavy: at
+                         Smooth 60 fps it needs a fast CPU to hold 60.
 
   To go back to the defaults, delete settings.toml and mods\state.toml next to
   the exe.
