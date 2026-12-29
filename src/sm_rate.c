@@ -235,6 +235,16 @@ static void timing(void) {
     psx_mod_set_gpu_time_scale(s_sixty ? GPU_TIME_SCALE : 1u);
 }
 
+/* A level ends in Screen_exitTint (0x800604CC), which reads the picture back a row at a time and recolours each row in
+ * memory without waiting for the transfer. With the gate still open the faster CPU passed the transfer, and the first
+ * 16 columns stayed untinted. The level loop has ended by then, so the gate shuts here and not after PLAY_GRACE. */
+#define EXIT_TINT 0x800604CCu
+#define ADDIU_SP_SP_M72 0x27BDFFB8u
+static void level_ended(struct CPUState* cpu, uint32_t address) {
+    (void)cpu; (void)address;
+    if (s_play_age < PLAY_GRACE) { s_play_age = PLAY_GRACE; timing(); }
+}
+
 static void apply(void) {
     char v[16] = {0};
     s_sixty = psx_mod_current_option_value("frame_rate", v, sizeof v) && !strcmp(v, "smooth");
@@ -955,6 +965,7 @@ PSX_MOD_CONSTRUCTOR(sm_register_rate) {
     (void)psx_mod_register_savestate_plugin(ID, restored);
     (void)psx_mod_register_vblank_plugin(ID, vblank);
     (void)psx_mod_register_function_filter_plugin(ID, WAIT_VBLANKS, wait_vblanks);
+    (void)psx_mod_register_instruction_plugin(ID, EXIT_TINT, ADDIU_SP_SP_M72, level_ended);
     (void)psx_mod_register_instruction_plugin(ID, ANIM_STEP_ADD, 0x84820124u, anim_step);
     (void)psx_mod_register_function_filter_plugin(ID, VEC_ADD, vec_add);
     (void)psx_mod_register_function_filter_plugin(ID, VEC_FRICTION, vec_friction);
