@@ -11,7 +11,9 @@
  * Bones differ relative to their parent, so limbs keep their length. The root bone differs in the world, because some
  * changes move the object and the root together (the end of a swing).
  *
- * Only the drawing sees the result: it goes to the shared pose buffer 0x800A58E4 and $s3 is pointed at it. The
+ * Only the drawing sees the result: it goes to the shared pose buffer 0x800A58E4 and $s3 is pointed at it. The game
+ * reads bone positions from that buffer between draws, so its old content goes back at the end of the draw. Left
+ * there, the drawn pose reached the game: in l8a4 Doctor Octopus dropped Spider-Man through the floor. The
  * object's own pose, frame, timing, position and hit checks are the game's. Models of type 0x2C only (Spider-Man and
  * most people); Original 30 fps stays as it is.
  *
@@ -33,6 +35,8 @@
 #define ID "sm.animation-blend"
 #define DRAW_POSE 0x80077418u /* lw $t3,0x38($s2) */
 #define LW_T3_38_S2 0x8E4B0038u
+#define DRAW_END 0x80077A18u  /* lw $ra,220($sp): the draw's only exit */
+#define LW_RA_220_SP 0x8FBF00DCu
 #define MODEL_BANKS 0x800A0904u
 #define POSE_SHARED 0x800A58E4u /* room for 56 bones */
 #define GAME_CLOCK 0x800B546Cu  /* vblanks */
@@ -61,6 +65,8 @@ typedef struct {
 static Slot s_slot[SLOTS];
 static int s_on, s_env = -1, s_len = BLEND_VBLANKS;
 static uint64_t s_started, s_drawn, s_skipped;
+static uint32_t s_kept[MAX_BONES * 6]; /* the shared buffer's content during a draw */
+static uint32_t s_kept_words;
 
 static int in_ram(uint32_t a) { return a >= 0x80010000u && a < 0x80200000u; }
 
@@ -228,6 +234,8 @@ static void draw_pose(struct CPUState* cpu, uint32_t address) {
             q_to(q_unit(b.q), pose[i]);
             pose[i][9] = fix(b.t.x); pose[i][10] = fix(b.t.y); pose[i][11] = fix(b.t.z);
         }
+        s_kept_words = bones * 6u;
+        for (uint32_t i = 0; i < s_kept_words; i++) s_kept[i] = psx_mod_read_word(POSE_SHARED + i * 4u);
         for (uint32_t i = 0; i < bones * 12u; i++)
             psx_mod_write_half(POSE_SHARED + i * 2u, (uint16_t)pose[i / 12u][i % 12u]);
         cpu->gpr[19] = POSE_SHARED;
@@ -236,7 +244,16 @@ static void draw_pose(struct CPUState* cpu, uint32_t address) {
     memcpy(s->drawn, pose, bones * sizeof pose[0]);
 }
 
-static void forget(void) { memset(s_slot, 0, sizeof s_slot); } /* the records describe the session before the load */
+static void draw_end(struct CPUState* cpu, uint32_t address) {
+    (void)cpu; (void)address;
+    for (uint32_t i = 0; i < s_kept_words; i++) psx_mod_write_word(POSE_SHARED + i * 4u, s_kept[i]);
+    s_kept_words = 0;
+}
+
+static void forget(void) { /* the records describe the session before the load */
+    memset(s_slot, 0, sizeof s_slot);
+    s_kept_words = 0;
+}
 
 static void activate(void) {
     char v[8];
@@ -280,4 +297,5 @@ PSX_MOD_CONSTRUCTOR(sm_register_blend) {
     (void)psx_mod_register_savestate_plugin(ID, forget);
     (void)psx_mod_register_command("sm_blend", command);
     (void)psx_mod_register_instruction_plugin(ID, DRAW_POSE, LW_T3_38_S2, draw_pose);
+    (void)psx_mod_register_instruction_plugin(ID, DRAW_END, LW_RA_220_SP, draw_end);
 }
