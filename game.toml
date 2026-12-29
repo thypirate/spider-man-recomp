@@ -49,7 +49,7 @@ mod_function_entry_funcs = ["0x8005E748", "0x80065AC0", "0x80065C50", "0x80065A6
 # sm.enhancement.distant-detail: the character draw's first distance compare (which mesh of each body part).
 # sm.enhancement.draw-distance: the reads of the fog end (far plane) and the fog start (fog shading).
 # sm.enhancement.camera: the follow camera's mode routine entry (turns its stored yaw and pitch by the right stick).
-# sm.enhancement.animation-blend: the character draw, where its pose and position are final.
+# sm.enhancement.animation-blend: the character draw, where its pose and position are final, and its end.
 # sm.enhancement.cutscene-control: the read of the player's input lock.
 # sm.enhancement.cutscene-bars: the step after each letterbox bar (0x80076434, shared with the widescreen package), and
 # the stored cutscene camera angle (0x8002BDE4) that zooms the filled widescreen view.
@@ -64,7 +64,7 @@ mod_instruction_sites = ["0x8005A308", "0x800359A0", "0x80036104", "0x80036338",
   "0x8007D170", "0x8007D65C", "0x8007D704", "0x8007D7F8", "0x8007D8C0",
   "0x8007D9D0", "0x8007DBDC", "0x8007DE34", "0x8007E04C",
   "0x8007C640", "0x8007F4B8", "0x8007F4D0",
-  "0x80075D94", "0x8007659C", "0x80076F68", "0x8007716C", "0x80072428", "0x80077418", "0x800535CC",
+  "0x80075D94", "0x8007659C", "0x80076F68", "0x8007716C", "0x80072428", "0x80077418", "0x80077A18", "0x800535CC",
   "0x8006A650", "0x8006D7C4", "0x8006D34C", "0x80016208",
   "0x80060544", "0x800606EC", "0x80016178", "0x800604CC",
   "0x8002BDE4"]
