@@ -34,8 +34,9 @@ The first release.
 - **Analog pad.** The game switches the pad to analog itself, as on the console; the Analog button still works. With
   several pads connected, the one you press a button on takes over.
 - **Console-accurate XA audio.** Music and speech are resampled the way the PlayStation does it.
-- **Steady Geometry**, off by default: walls, floors and characters no longer wobble and textures no longer bend. It
-  is heavy: at Original 30 fps it runs at full speed, at Smooth 60 fps it needs a fast CPU to hold 60.
+- **Steady Geometry**, off by default: walls, floors and characters no longer wobble. "Light", its default mode,
+  does that at a small cost in speed. "Full" also keeps textures from bending; it is heavy and needs a fast CPU to
+  hold Smooth 60 fps. `SM_GEOMETRY=0|light|full` sets it for a test run.
 - **View Distance**, off by default: "Farther (1.5x)" moves the fog farther away so the levels show more. The fog
   keeps its colour and fade.
 - **Right-stick camera.** The right stick turns the camera around Spider-Man and looks up and down; let go and the

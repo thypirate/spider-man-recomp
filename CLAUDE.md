@@ -85,7 +85,7 @@ build-win/SpiderMan_Recompiled.exe
   measure of how much game code ran interpreted. Read it from a default (HLE) boot: a full LLE boot counts mostly BIOS
   kernel code. `screenshot_file` (`path`) saves the native frame.
 - Test overrides for one run: `SM_RATE=30|60`, `SM_WIDESCREEN=4:3|16:9|21:9|fit`, `SM_MOVIE_FIT=full|original`,
-  `SM_SIDE_FILL=black|mirror|stretch|repeat`, `SM_GEOMETRY=0` (Steady Geometry off), `SM_FULL_MODELS=0|1`,
+  `SM_SIDE_FILL=black|mirror|stretch|repeat`, `SM_GEOMETRY=0|light|full` (Steady Geometry), `SM_FULL_MODELS=0|1`,
   `SM_VIEW_DISTANCE=original|1_5`, `SM_CAMERA=0|1` (right-stick camera),
   `SM_CAMERA_Y=normal|inverted|off` (its up and down), `SM_BLEND=0|1` (smooth animation changes; 2 to 30 also sets the
   length in vblanks), `SM_CUTSCENE_LOCK=0|1` (no control during cutscenes).
@@ -118,7 +118,8 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
 - `generated/` (gitignored): recompiled game C, produced locally from the player's own disc. Never committed, never
   hand-edited.
 - `src/`: this game's hooks. `sm_rate.c` (Smooth Motion: 60 fps logic rate), `sm_widescreen.c` (widescreen, side
-  fill, movie fit), `sm_geometry.c` (Steady Geometry: PGXP switch and the subdivision grid points), `sm_detail.c`
+  fill, movie fit), `sm_geometry.c` (Steady Geometry: Full = the PGXP switch and the subdivision grid
+  points; Light = exact corners published by hooks in the game's own draw loops), `sm_detail.c`
   (full models for distant characters), `sm_distance.c` (View Distance: fog start and far plane reads),
   `sm_camera.c` (right-stick camera: turns the follow camera's stored yaw and pitch), `sm_blend.c` (smooth
   animation changes: blends the drawn pose when a character's animation changes) and `sm_cutscene.c`

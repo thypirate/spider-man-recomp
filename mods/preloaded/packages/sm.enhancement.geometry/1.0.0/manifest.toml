@@ -3,7 +3,7 @@ id = "sm.enhancement.geometry"
 version = "1.0.0"
 name = "Steady Geometry"
 author = "spider-man-recomp"
-description = "Keeps the exact place and depth of every point, so buildings, rooms and characters do not wobble and textures stay straight. It needs a fast CPU at 60 fps (at 30 fps it runs at full speed), so it is off by default. SM_GEOMETRY=0 keeps it off for a test run."
+description = "Light steadies characters, walls and floors. Full also corrects how textures look at an angle. Turn this off for the original picture."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -13,9 +13,26 @@ game_id = "SLUS-00875"
 [[feature]]
 id = "geometry"
 name = "Steady Geometry"
-description = "No wobbling walls, floors and characters, and no bending textures. Heavy: at Smooth 60 fps it needs a fast CPU to hold 60; at Original 30 fps it runs at full speed. Off gives the original look."
+description = "Light steadies characters, walls and floors. Full also corrects how textures look at an angle. Turn this off for the original picture."
 group = "Video"
 default_enabled = false
+
+[[option]]
+feature = "geometry"
+id = "mode"
+label = "Correction"
+description = "Light steadies characters, walls and floors. Full tracks the entire scene and corrects how textures look at an angle."
+group = "Video"
+type = "choice"
+default = "light"
+
+[[option.choice]]
+value = "light"
+label = "Light (default)"
+
+[[option.choice]]
+value = "full"
+label = "Full"
 
 [[plugin]]
 feature = "geometry"
