@@ -39,7 +39,8 @@ The first release.
 - **View Distance**, off by default: "Farther (1.5x)" moves the fog farther away so the levels show more. The fog
   keeps its colour and fade.
 - **Right-stick camera.** The right stick turns the camera around Spider-Man and looks up and down; let go and the
-  game's own camera carries on. Up and down can be inverted or switched off. `SM_CAMERA=0` gives the original.
+  game's own camera carries on. Up and down can be inverted or switched off. While he hangs on a
+  ceiling, the camera stays in the room. `SM_CAMERA=0` gives the original.
 - **Smooth animation changes.** At Smooth 60 fps, Spider-Man and most characters move from one animation into the next
   over a tenth of a second instead of snapping to it. Only the picture changes. `SM_BLEND=0` gives the original.
 - **No control during cutscenes.** Spider-Man can be moved again when an in-game cutscene is over or skipped (X). The
