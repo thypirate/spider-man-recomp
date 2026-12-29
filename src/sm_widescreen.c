@@ -150,6 +150,119 @@ static void wipe_quad(struct CPUState* cpu, uint32_t address) {
     s_wipe_widened++;
 }
 
+/* Pause and game-over screens. Both are drawn for the 512-wide screen over a picture that is wider here, so the blue
+ * tint, the menu's white frame and the light strip behind the button line stopped at the 4:3 edges. Only what already
+ * touches a side of the screen moves out; the emblem, the texts and the HUD keep their place and size. The routines
+ * are named after the notes of the spider-man-decomp project (SomeoneIsWorking, MIT). OVERLAY_MARGIN adds 2 pixels
+ * because the margin is rounded down.
+ *
+ * Tint: Pause_drawEmblem (0x8006A21C) draws a mirrored mesh of blended triangles and quads, red for the emblem and blue
+ * around it. Only corners of blue quads lie on X 0 and 512. Before "sw $v1,0($t0)" links a finished face, those move
+ * out; neighbouring faces share them, so no gap or overlap appears.
+ * Frame: the menu box (0x8006D7C4: X in $a0, width in $a2) grows at its entry when it spans the whole screen; smaller
+ * boxes stay.
+ * Strip: Bar_draw (0x8006D34C: X in $a0, width in $a2) draws from X 512 to the left with a negative width; the start
+ * moves out and the inner end stays. */
+#define EMBLEM_FACE 0x8006A650u
+#define SW_V1_0_T0 0xAD030000u
+#define MENU_BOX 0x8006D7C4u
+#define ADDIU_SP_SP_M80 0x27BDFFB0u
+#define MENU_STRIP 0x8006D34Cu
+#define ADDIU_SP_SP_M40 0x27BDFFD8u
+#define FLAT_QUAD_BLENDED 0x2Au
+#define OVERLAY_MARGIN(m) ((m) + 2)
+static uint64_t s_tint_widened, s_box_opened, s_strip_widened;
+static void emblem_face(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    const int m = margin();
+    if (!m) return;
+    const uint32_t prim = cpu->gpr[8];
+    /* Triangles have no corner on a side, and a fourth corner's offset would be the next packet. */
+    if (psx_mod_read_word((prim + 4u) & 0x1FFFFFu) >> 24 != FLAT_QUAD_BLENDED) return;
+    quad_to_edges(prim, OVERLAY_MARGIN(m));
+    s_tint_widened++;
+}
+static void menu_box(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    const int m = margin();
+    const int32_t x = (int32_t)cpu->gpr[4], width = (int32_t)cpu->gpr[6];
+    if (!m || x > 0 || x + width < SCREEN_W) return;
+    cpu->gpr[4] = (uint32_t)(x - OVERLAY_MARGIN(m));
+    cpu->gpr[6] = (uint32_t)(width + 2 * OVERLAY_MARGIN(m));
+    s_box_opened++;
+}
+static void menu_strip(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    const int m = margin();
+    const int32_t x = (int32_t)cpu->gpr[4], width = (int32_t)cpu->gpr[6];
+    if (!m || x != SCREEN_W || width >= 0) return;
+    cpu->gpr[4] = (uint32_t)(x + OVERLAY_MARGIN(m));
+    cpu->gpr[6] = (uint32_t)(width - OVERLAY_MARGIN(m));
+    s_strip_widened++;
+}
+
+/* Stills. A level ends on its last picture: Screen_exitTint (0x800604CC) copies it to the other frame buffer, reads one
+ * buffer back row by row, makes it dark blue (red and green a sixth of r + g + b, blue a third) and writes it again.
+ * After a death the game-over loop (0x800160EC) copies that buffer once more and draws only its menu over it. All of it
+ * covers 512 columns, so the side margins kept the untinted level and differed between the two buffers. The hooks
+ * repeat each step in the margins once the game's own step is done; each reads the row range from the RECT the game
+ * passed (x, y, w, h halfwords on the stack).
+ * No 3D is drawn over a still, so after 45 vblanks the framework took it for a flat 4:3 screen. A stamp of the game's
+ * vblank count, renewed by every pass of the menu loop, keeps the view of the picture; UNTIL_FLIP then keeps it until
+ * another frame buffer is shown (after the menu the still stays up for 80 vblanks more), and does nothing without a
+ * hold before it. If the renderer cannot reach the margins, nothing is held and the still is 4:3. */
+#define TINT_COPIED 0x80060544u
+#define SB_ZR_144_S0 0xA2000090u
+#define TINT_DONE 0x800606ECu
+#define LW_A0_24_SP 0x8FA40018u
+#define OVER_COPIED 0x80016178u
+#define SB_ZR_24_S0 0xA2000018u
+#define OVER_LOOP 0x80016208u
+#define ADDU_A0_S1_ZR 0x02202021u
+#define VBLANK_COUNT 0x800B5468u
+#define STILL_FRESH 30u
+#define BUFFER_ROWS 256
+#define TINT_ROWS 240
+static int s_still_wide, s_still_stamped;
+static uint32_t s_still_vblank;
+static uint64_t s_stills, s_over_passes;
+static uint32_t stack_half(struct CPUState* cpu, uint32_t offset) {
+    return psx_mod_read_half((cpu->gpr[29] + offset) & 0x1FFFFFu);
+}
+static uint32_t vblanks(void) { return psx_mod_read_word(VBLANK_COUNT & 0x1FFFFFu); }
+static void still_stamp(void) {
+    if (!s_still_wide) return;
+    s_still_vblank = vblanks();
+    s_still_stamped = 1;
+}
+static void still_copied(struct CPUState* cpu, uint32_t rect) {
+    const int y = (int)stack_half(cpu, rect + 2u), h = (int)stack_half(cpu, rect + 6u);
+    s_still_wide = psx_mod_copy_widescreen_margins(0, y, y ^ BUFFER_ROWS, h, NULL);
+    s_stills += (uint64_t)s_still_wide;
+    still_stamp();
+}
+static void tint_copied(struct CPUState* cpu, uint32_t address) { (void)address; still_copied(cpu, 16u); }
+static void over_copied(struct CPUState* cpu, uint32_t address) { (void)address; still_copied(cpu, 32u); }
+static void tint_done(struct CPUState* cpu, uint32_t address) {
+    (void)address;
+    /* The factors of the game's own shifts, in 1/4096: 341/2048 and 1365/4096. */
+    static const int32_t dark_blue[9] = { 682, 682, 682, 682, 682, 682, 1365, 1365, 1365 };
+    const int y = (int)stack_half(cpu, 42u) - TINT_ROWS; /* the row RECT, one past the last row */
+    if (y < 0) return;
+    s_still_wide = psx_mod_copy_widescreen_margins(0, y, y, TINT_ROWS, dark_blue);
+    still_stamp();
+}
+static void game_over_pass(struct CPUState* cpu, uint32_t address) {
+    (void)cpu; (void)address;
+    s_over_passes++;
+    still_stamp();
+}
+static int retained_picture(void) {
+    if (s_still_stamped && vblanks() - s_still_vblank <= STILL_FRESH) return PSX_MOD_SCENE_HOLD;
+    s_still_stamped = 0;
+    return PSX_MOD_SCENE_UNTIL_FLIP;
+}
+
 /* Vertex clip codes. Five transforms (0x8007B630, 0x8007B7A0, 0x8007B9D4, 0x8007BEA4, 0x8007C2B4) read the view's
  * clip box (*0x800B5918: X max 512 at +0, X min 0 at +4) into $s0 and $s1 and give each projected vertex a bit for
  * X > $s0 and one for X < $s1 ("slt"); the polygon code drops a polygon whose vertices share a bit, which cuts the
@@ -174,11 +287,14 @@ static void clip_box(struct CPUState* cpu, uint32_t address) {
 static int command(const char* args, char* reply, int cap) {
     (void)args;
     return snprintf(reply, (size_t)cap, "{\"margin\":%d,\"planes\":%llu,\"fold_kept\":%llu,\"poly_kept\":%llu,"
-                    "\"grid_kept\":%llu,\"box_widened\":%llu,\"bars\":%llu,\"wipe\":%llu}", margin(),
+                    "\"grid_kept\":%llu,\"box_widened\":%llu,\"bars\":%llu,\"wipe\":%llu,"
+                    "\"tint\":%llu,\"box\":%llu,\"strip\":%llu,\"stills\":%llu,\"over\":%llu}", margin(),
                     (unsigned long long)s_planes_widened, (unsigned long long)s_fold_kept,
                     (unsigned long long)s_poly_kept, (unsigned long long)s_grid_kept,
                     (unsigned long long)s_box_widened, (unsigned long long)s_bars_widened,
-                    (unsigned long long)s_wipe_widened);
+                    (unsigned long long)s_wipe_widened, (unsigned long long)s_tint_widened,
+                    (unsigned long long)s_box_opened, (unsigned long long)s_strip_widened, (unsigned long long)s_stills,
+                    (unsigned long long)s_over_passes);
 }
 
 static void side_fill_activate(void) {
@@ -221,6 +337,7 @@ static void activate(void) {
     if ((uint64_t)num * 9u > (uint64_t)den * 21u) { num = 21u; den = 9u; }
     if (!psx_mod_set_fixed_display_aspect(num, den)) return;
     if (fit) (void)psx_mod_set_adaptive_display_aspect(21u, 9u);
+    psx_mod_set_retained_scene_predicate(retained_picture);
     side_fill_activate();
     movie_fit_activate();
 }
@@ -236,6 +353,13 @@ PSX_MOD_CONSTRUCTOR(sm_register_widescreen) {
     (void)psx_mod_register_instruction_plugin(ID, OBJ_FOLD_C, AND_V0_V0_T2, obj_fold);
     (void)psx_mod_register_instruction_plugin(ID, WIPE_JOIN, LUI_A2_800B, wipe_quad);
     (void)psx_mod_register_instruction_plugin(ID, BARS_STEP, ADDIU_A3_A3_1, letterbox_bar);
+    (void)psx_mod_register_instruction_plugin(ID, EMBLEM_FACE, SW_V1_0_T0, emblem_face);
+    (void)psx_mod_register_instruction_plugin(ID, MENU_BOX, ADDIU_SP_SP_M80, menu_box);
+    (void)psx_mod_register_instruction_plugin(ID, MENU_STRIP, ADDIU_SP_SP_M40, menu_strip);
+    (void)psx_mod_register_instruction_plugin(ID, TINT_COPIED, SB_ZR_144_S0, tint_copied);
+    (void)psx_mod_register_instruction_plugin(ID, TINT_DONE, LW_A0_24_SP, tint_done);
+    (void)psx_mod_register_instruction_plugin(ID, OVER_COPIED, SB_ZR_24_S0, over_copied);
+    (void)psx_mod_register_instruction_plugin(ID, OVER_LOOP, ADDU_A0_S1_ZR, game_over_pass);
     (void)psx_mod_register_instruction_plugin(ID, GRID_STORE, SW_S0_0_A1, grid_store);
     (void)psx_mod_register_instruction_plugin(ID, POLY_FOLD, AND_T7_T7_S3, poly_fold);
     (void)psx_mod_register_instruction_plugin(ID, CLIP_BOX_A, SRL_S5_S4_16, clip_box);

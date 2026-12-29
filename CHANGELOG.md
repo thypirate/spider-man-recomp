@@ -25,8 +25,8 @@ The first release.
   the camera keep their original speed. Menus and movies run as on the PS1. `SM_RATE=30` gives the original rate for
   a test run.
 - **Widescreen**, 16:9 by default, or fit the window up to 21:9. The levels show more at the sides and the HUD stays
-  in place. Menus and loading screens stay 4:3, with black or filled side bars. `SM_WIDESCREEN=4:3` gives the
-  original picture.
+  in place. The pause and game-over screens cover the full width too. Other menus and loading screens stay 4:3, with
+  black or filled side bars. `SM_WIDESCREEN=4:3` gives the original picture.
 - **Full-width movies.** The letterboxed movies are enlarged to the full height of a wide screen, uncropped. The logos
   keep their size. `SM_MOVIE_FIT=original` keeps the original size.
 - **Full models for distant characters.** Characters far from the camera keep their full model, so they no longer
