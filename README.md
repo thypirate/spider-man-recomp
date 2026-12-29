@@ -48,6 +48,7 @@ Always on:
   when the scene is over or skipped (X).
 - **Analog pad**: the game switches the pad to analog itself, as on the console; the Analog button still works. With
   several pads connected, the one you press a button on takes over.
+- **Left-stick menus**: the left stick moves through the menus like the D-pad.
 - **Console-accurate XA audio**: music and speech are resampled the way the PlayStation does it.
 
 Off by default:
@@ -112,7 +113,8 @@ spider-man-recomp/
 ├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
 │                                  steady geometry (sm_geometry.c), full distant models (sm_detail.c),
 │                                  view distance (sm_distance.c), right-stick camera (sm_camera.c),
-│                                  no control during cutscenes (sm_cutscene.c), cutscene bars (sm_bars.c)
+│                                  no control during cutscenes (sm_cutscene.c), cutscene bars (sm_bars.c),
+│                                  left-stick menus (sm_menu_stick.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon

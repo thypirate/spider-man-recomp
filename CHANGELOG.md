@@ -33,6 +33,8 @@ The first release.
   change shape as they come closer. `SM_FULL_MODELS=0` gives the original.
 - **Analog pad.** The game switches the pad to analog itself, as on the console; the Analog button still works. With
   several pads connected, the one you press a button on takes over.
+- **Left-stick menus.** The left stick moves through the game's menus like the D-pad; the port's own menu accepts it
+  too. `SM_MENU_STICK=0` switches the game hooks off for a test run.
 - **Console-accurate XA audio.** Music and speech are resampled the way the PlayStation does it.
 - **Steady Geometry**, off by default: walls, floors and characters no longer wobble. "Light", its default mode,
   does that at a small cost in speed. "Full" also keeps textures from bending; it is heavy and needs a fast CPU to
