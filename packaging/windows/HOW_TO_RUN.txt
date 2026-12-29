@@ -33,11 +33,12 @@ Settings (in the launcher)
                          and loading screens stay 4:3.
     Widescreen > Side bars on 4:3 screens
                          Black (original), or a dimmed copy of the picture's
-                         edges: Mirror, Stretch edges or Repeat.
+                         edges: Mirror or Repeat.
     Widescreen > Movies in widescreen
                          Full width (default) enlarges the letterboxed movies
-                         to the width of the screen, uncropped. Original size
-                         keeps them as on the PS1.
+                         to the width of the screen; they can lose a thin
+                         strip at the top and bottom. Original size keeps
+                         them as on the PS1.
     Distant Characters   On (default): characters far away keep their full
                          model, so they no longer change shape as they come
                          closer. Off gives the original.
