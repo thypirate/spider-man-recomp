@@ -37,7 +37,8 @@ strict = true
 # helpers the movement code calls for its velocity, rand (a test counter), the generic object update, the module
 # objects' movement and render transform (enemies at rate 60), the effect list update, the beam effect step, the
 # slerp the camera turns with and the pickups' spin and fall.
-mod_function_entry_funcs = ["0x8005E748", "0x80065AC0", "0x80065C50", "0x80065A64", "0x8005E7A0", "0x8005A4DC", "0x8003C028", "0x8007A648", "0x8003553C", "0x800114BC", "0x8006CB24", "0x8001EA24"]
+# sm.enhancement.menu-stick: the general menu object's updater and the pad routine (main-menu module only).
+mod_function_entry_funcs = ["0x8005E748", "0x80065AC0", "0x80065C50", "0x80065A64", "0x8005E7A0", "0x8005A4DC", "0x8003C028", "0x8007A648", "0x8003553C", "0x800114BC", "0x8006CB24", "0x8001EA24", "0x800174CC", "0x8006B514"]
 # Instructions a mod may hook: sm.enhancement.smooth-motion, the animation step, the movement step and the module
 # objects' movement dt, the slide controller's dt (attack lunges), the module pass counter, the player's wall feeler,
 # the wall movement's step, the jump's last rise pass, the stick ramp (target swing aim), the input lock, the pose blend weight, the angle-and-offset pose cache check and its end, the stored-matrix pose and the pose source's exit, the camera's target
