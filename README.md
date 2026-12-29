@@ -26,8 +26,10 @@ and controls stay as they were.
 
 - **Smooth 60 fps**: the levels update every vblank, 60 times a second instead of 30. Spider-Man, enemies, effects and
   the camera keep their original speed. Menus and movies run as on the PS1.
-- **Widescreen**: 16:9, or fit the window up to 21:9; the levels show more at the sides and the HUD stays in place.
-  Menus and loading screens stay 4:3, with black or filled side bars.
+- **Widescreen**: it fits your screen, from 4:3 up to ultrawide (21:9) monitors, or stays at 16:9. The levels show
+  more at the sides and the HUD stays in place. Menus and loading screens stay 4:3, with black or filled side bars.
+- **Cutscene bars**: "Filled" keeps the original framing and fills widescreen cutscenes. "Black bars (original)" keeps
+  the PS1 bars.
 - **Full-width movies**: the letterboxed movies are enlarged to the full height of a wide screen, uncropped. The
   logos keep their size.
 - **Full models at a distance**: characters far from the camera keep the model they have up close; on the PS1 they
@@ -39,11 +41,11 @@ and controls stay as they were.
 - **Smooth animation changes**: with Smooth 60 fps, Spider-Man and most characters move from one animation into the
   next (idle, walk, fight, crawl, swing) over a tenth of a second instead of snapping to it. Only the picture changes;
   speed, timing and hits stay the game's.
-- **No control during cutscenes**: Spider-Man cannot move while an in-game cutscene is running. You get control back
-  when the scene is over or skipped (X).
 
 Always on:
 
+- **No control during cutscenes**: Spider-Man cannot move while an in-game cutscene is running. You get control back
+  when the scene is over or skipped (X).
 - **Analog pad**: the game switches the pad to analog itself, as on the console; the Analog button still works. With
   several pads connected, the one you press a button on takes over.
 - **Console-accurate XA audio**: music and speech are resampled the way the PlayStation does it.
@@ -110,7 +112,7 @@ spider-man-recomp/
 ├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
 │                                  steady geometry (sm_geometry.c), full distant models (sm_detail.c),
 │                                  view distance (sm_distance.c), right-stick camera (sm_camera.c),
-│                                  no control during cutscenes (sm_cutscene.c)
+│                                  no control during cutscenes (sm_cutscene.c), cutscene bars (sm_bars.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon

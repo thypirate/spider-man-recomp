@@ -24,9 +24,9 @@ The first release.
 - **Smooth 60 fps.** The levels update every vblank, 60 times a second instead of 30. Spider-Man, enemies, effects and
   the camera keep their original speed. Menus and movies run as on the PS1. `SM_RATE=30` gives the original rate for
   a test run.
-- **Widescreen**, 16:9 by default, or fit the window up to 21:9. The levels show more at the sides and the HUD stays
-  in place. The pause and game-over screens cover the full width too. Other menus and loading screens stay 4:3, with
-  black or filled side bars. `SM_WIDESCREEN=4:3` gives the original picture.
+- **Widescreen**, fit to the screen by default, up to ultrawide (21:9) monitors. The levels show more at the sides and
+  the HUD stays in place. The pause and game-over screens cover the full width too. Other menus and loading screens
+  stay 4:3, with black or filled side bars. `SM_WIDESCREEN=4:3` gives the original picture.
 - **Full-width movies.** The letterboxed movies are enlarged to the full height of a wide screen, uncropped. The logos
   keep their size. `SM_MOVIE_FIT=original` keeps the original size.
 - **Full models for distant characters.** Characters far from the camera keep their full model, so they no longer
@@ -45,6 +45,9 @@ The first release.
 - **Smooth animation changes.** At Smooth 60 fps, Spider-Man and most characters move from one animation into the next
   over a tenth of a second instead of snapping to it. Only the picture changes. `SM_BLEND=0` gives the original.
 - **No control during cutscenes.** Spider-Man cannot move while an in-game cutscene is running. It always stays on.
+- **Cutscene bars**, filled by default: widescreen cutscenes fill the screen with the original framing. "Black bars
+  (original)" keeps the bars. The bars stay in the aiming view, at 4:3, and where they hide the
+  end of the set: in Scorpion's opening scene, and on screens narrower than 16:9 also in Venom's.
 - **In-game menu.** F10, Ctrl+L, or Select + L3 on a controller opens a full menu
   in the game's own style: a wheel with hooked arms on purple scanlines, drawn for this port in coarse pixels.
   Five pages: Display (fullscreen, window size, scanlines, smoothing, dithering), Graphics (renderer, internal

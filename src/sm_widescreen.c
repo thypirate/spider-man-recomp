@@ -3,7 +3,8 @@
  * The framework shows more to the left and right of the original picture in the levels (3D scenes); menus, movies and
  * loading screens stay 4:3 with side bars. The game's own assumptions that the screen is 4:3 (culling at the screen
  * edges, full-screen quads) are moved out by the same margin here, only while a wide view is active; at 4:3 the
- * margin is 0 and every hook leaves the original values.
+ * margin is 0 and every hook leaves the original values. Fixed widescreen choices and Fit to screen can reach 12:5;
+ * real 2560x1080 and 3440x1440 monitors are 2.370 and 2.389, wider than 21:9.
  * Test aid: SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option; SM_SIDE_FILL the side bars; SM_MOVIE_FIT the
  * movie size; the debug command "sm_widescreen" reports the margin. */
 #include <stdint.h>
@@ -15,6 +16,8 @@
 #include "mod_plugins.h"
 
 #define ID "sm.widescreen"
+#define WIDESCREEN_MAX_NUM 12u
+#define WIDESCREEN_MAX_DEN 5u
 
 /* Pixels added on each side of the 512-wide screen: 0 at 4:3. */
 static int margin(void) { const int m = (int)psx_mod_widescreen_x_margin(); return m > 0 ? m : 0; }
@@ -334,9 +337,12 @@ static void activate(void) {
     const int fit = !strcmp(aspect, "fit");
     if (!fit && sscanf(aspect, "%u%*[_:]%u", &num, &den) != 2) return;
     if (!num || !den || (uint64_t)num * 3u == (uint64_t)den * 4u) return; /* 4:3 is the original view */
-    if ((uint64_t)num * 9u > (uint64_t)den * 21u) { num = 21u; den = 9u; }
+    if ((uint64_t)num * WIDESCREEN_MAX_DEN > (uint64_t)den * WIDESCREEN_MAX_NUM) {
+        num = WIDESCREEN_MAX_NUM;
+        den = WIDESCREEN_MAX_DEN;
+    }
     if (!psx_mod_set_fixed_display_aspect(num, den)) return;
-    if (fit) (void)psx_mod_set_adaptive_display_aspect(21u, 9u);
+    if (fit) (void)psx_mod_set_adaptive_display_aspect(WIDESCREEN_MAX_NUM, WIDESCREEN_MAX_DEN);
     psx_mod_set_retained_scene_predicate(retained_picture);
     side_fill_activate();
     movie_fit_activate();

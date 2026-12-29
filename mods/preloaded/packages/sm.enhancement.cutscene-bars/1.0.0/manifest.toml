@@ -1,0 +1,39 @@
+format_version = 5
+id = "sm.enhancement.cutscene-bars"
+version = "1.0.0"
+name = "Cutscene Bars"
+author = "spider-man-recomp"
+description = "In-game cutscenes can fill the whole screen while keeping the original framing. SM_CUTSCENE_BARS=original or filled overrides the option for a test run."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "cutscene-bars"
+name = "Cutscene Bars"
+description = "The black bars at the top and bottom of in-game cutscenes."
+group = "Video"
+default_enabled = true
+
+[[option]]
+feature = "cutscene-bars"
+id = "bars"
+label = "Cutscene bars"
+description = "Filled shows the in-game cutscene in widescreen with the original framing. Original keeps the PS1 black bars."
+group = "Video"
+type = "choice"
+default = "filled"
+
+[[option.choice]]
+value = "original"
+label = "Black bars (original)"
+
+[[option.choice]]
+value = "filled"
+label = "Filled (default)"
+
+[[plugin]]
+feature = "cutscene-bars"
+id = "sm.cutscene-bars"
