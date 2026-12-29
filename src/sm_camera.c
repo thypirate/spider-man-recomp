@@ -67,6 +67,15 @@
 #define FAR_VIEW 1000
 #define FAR_DROP 60
 #define UNITS_PER_RADIAN 651.9
+/* On a ceiling (player on a wall or ceiling, surface normal +0xA6 pointing down; +y is down) the surface is 96 units
+ * above him. The game's collision does not always stop the camera there: next to a shaft in the ceiling of Hidden
+ * Switches it finds nothing, and the stick lifted the camera out of the room. So the camera may stand only this far
+ * above the target point. */
+#define ON_WALL 0xBC4u
+#define NORMAL_Y 0xA6u
+#define CEILING_NORMAL 0x600
+#define CEILING_RISE 30
+#define PITCH_SETTLE 40 /* a view past the limit when he reaches the ceiling comes back at this rate per vblank */
 #define PITCH_RETURN 10     /* let go: a tenth of the way back per vblank */
 
 static int s_on, s_env = -1, s_sign = 1;
@@ -109,7 +118,13 @@ static void pitch_limits(int* up, int* down) {
     if (*down > VIEW_TOP - elev) *down = VIEW_TOP - elev;
     if (elev >= 0 && *up < VIEW_LOWEST - elev)
         *up = VIEW_LOWEST - elev > PITCH_UP_LOW ? PITCH_UP_LOW : VIEW_LOWEST - elev;
-    if (elev >= 0 && dist > FAR_VIEW && in_ram(player) && psx_mod_read_word(player + 0xBC4u) == 0) {
+    if (in_ram(player) && psx_mod_read_word(player + ON_WALL) != 0 &&
+        (int16_t)psx_mod_read_half(player + NORMAL_Y) > CEILING_NORMAL) {
+        const double rise = dist > CEILING_RISE ? (double)CEILING_RISE / dist : 1.0;
+        const int high = (int)(asin(rise) * UNITS_PER_RADIAN) - elev;
+        if (*down > high) *down = high;
+    }
+    if (elev >= 0 && dist > FAR_VIEW && in_ram(player) && psx_mod_read_word(player + ON_WALL) == 0) {
         const int low = -elev - (int)(asin((double)FAR_DROP / dist) * UNITS_PER_RADIAN);
         if (*up < low) *up = low;
     }
@@ -135,7 +150,10 @@ static void tilt(uint32_t cam, int push, int32_t dt) {
     if (pitch != 0) {
         int up, down;
         pitch_limits(&up, &down);
-        if (pitch > down) pitch = down;
+        if (pitch > down) {
+            const int settle = old - PITCH_SETTLE * dt;
+            if (pitch > settle) pitch = settle > down ? settle : down;
+        }
         if (pitch < up) pitch = up;
     }
     if (pitch == old) return;
