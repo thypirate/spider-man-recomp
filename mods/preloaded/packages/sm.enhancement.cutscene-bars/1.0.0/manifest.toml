@@ -3,7 +3,7 @@ id = "sm.enhancement.cutscene-bars"
 version = "1.0.0"
 name = "Cutscene Bars"
 author = "spider-man-recomp"
-description = "In-game cutscenes can fill the whole screen while keeping the original framing. SM_CUTSCENE_BARS=original or filled overrides the option for a test run."
+description = "In-game cutscenes can fill the whole screen while keeping the original framing."
 resolver = "declarative"
 save_compatibility = "shared"
 

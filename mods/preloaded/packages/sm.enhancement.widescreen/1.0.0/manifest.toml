@@ -3,7 +3,7 @@ id = "sm.enhancement.widescreen"
 version = "1.0.0"
 name = "Widescreen"
 author = "spider-man-recomp"
-description = "Wider levels, up to ultrawide (21:9) monitors. Menus and loading screens stay 4:3; movies can fill the width. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror or repeat overrides the side bars; SM_MOVIE_FIT=full or original overrides the movie size."
+description = "Wider levels, up to ultrawide (21:9) monitors. Menus and loading screens stay 4:3; movies can fill the width."
 resolver = "declarative"
 save_compatibility = "shared"
 

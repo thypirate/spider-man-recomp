@@ -3,7 +3,7 @@ id = "sm.enhancement.animation-blend"
 version = "1.0.0"
 name = "Smooth Animation Changes"
 author = "spider-man-recomp"
-description = "Blends each character from one animation into the next instead of snapping between them. Works with Smooth 60 fps. SM_BLEND=0 or 1 overrides the option for a test run."
+description = "Blends each character from one animation into the next instead of snapping between them. Works with Smooth 60 fps."
 resolver = "declarative"
 save_compatibility = "shared"
 

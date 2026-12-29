@@ -3,7 +3,7 @@ id = "sm.enhancement.camera"
 version = "1.0.0"
 name = "Right-Stick Camera"
 author = "spider-man-recomp"
-description = "Lets the right stick of an analog pad turn the camera around Spider-Man. Let go and the game's own camera carries on from there. SM_CAMERA=0 or 1 and SM_CAMERA_Y=normal, inverted or off override the options for a test run."
+description = "Lets the right stick of an analog pad turn the camera around Spider-Man. Let go and the game's own camera carries on from there."
 resolver = "declarative"
 save_compatibility = "shared"
 

@@ -3,7 +3,7 @@ id = "sm.enhancement.menu-stick"
 version = "1.0.0"
 name = "Menu Stick"
 author = "spider-man-recomp"
-description = "The left stick moves through the game's menus like the D-pad. This is a normal part of the game, not a choice. SM_MENU_STICK=0 switches it off for a test run."
+description = "The left stick moves through the game's menus like the D-pad. This is a normal part of the game, not a choice."
 resolver = "declarative"
 save_compatibility = "shared"
 
