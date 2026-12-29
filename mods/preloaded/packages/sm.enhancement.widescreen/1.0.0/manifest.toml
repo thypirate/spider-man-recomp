@@ -3,7 +3,7 @@ id = "sm.enhancement.widescreen"
 version = "1.0.0"
 name = "Widescreen"
 author = "spider-man-recomp"
-description = "Wider levels, up to 21:9. Menus and loading screens stay 4:3; movies can fill the width. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror, stretch or repeat overrides the side bars; SM_MOVIE_FIT=full or original overrides the movie size."
+description = "Wider levels, up to ultrawide (21:9) monitors. Menus and loading screens stay 4:3; movies can fill the width. SM_WIDESCREEN=16:9, 21:9, 4:3 or fit overrides the option for a test run; SM_SIDE_FILL=black, mirror, stretch or repeat overrides the side bars; SM_MOVIE_FIT=full or original overrides the movie size."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -17,15 +17,15 @@ description = "Shows more at the sides in the levels. Menus and loading screens 
 group = "Video"
 default_enabled = true
 
-# Values are W_H, or "fit": start at 16:9 and follow the window from 4:3 up to 21:9. The plugin caps any request at 21:9.
+# Values are W_H, or "fit": start at 16:9 and follow the window from 4:3 up to 12:5. The plugin caps any request at 12:5.
 [[option]]
 feature = "widescreen"
 id = "aspect"
 label = "Aspect ratio"
-description = "Choose 4:3 or 16:9, or fit the window up to 21:9."
+description = "Choose 4:3 or 16:9, or fit the screen, up to ultrawide (21:9) monitors."
 group = "Video"
 type = "choice"
-default = "16_9"
+default = "fit"
 
 [[option.choice]]
 value = "4_3"
@@ -33,11 +33,11 @@ label = "4:3 (original)"
 
 [[option.choice]]
 value = "16_9"
-label = "16:9 (default)"
+label = "16:9"
 
 [[option.choice]]
 value = "fit"
-label = "Fit to window (up to 21:9)"
+label = "Fit to screen (default, up to 21:9)"
 
 [[option]]
 feature = "widescreen"

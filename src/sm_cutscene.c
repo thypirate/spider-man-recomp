@@ -16,7 +16,7 @@
  * position (+0x1A4; some scenes have him wait below the map). Control always comes back: if the bars stay up although
  * the scene is over, X (after a second) or time frees Spider-Man until the next scene.
  *
- * Test aid: SM_CUTSCENE_LOCK=0 or 1 overrides the option for a run. */
+ * Test aid: SM_CUTSCENE_LOCK=0 or 1 overrides the lock for a run. */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,7 +39,7 @@
 #define FREE_AFTER 600      /* the same without X */
 #define FREE_AFTER_ANY 3600 /* whatever the camera does */
 
-static int s_on = 1, s_env = -1;
+static int s_env = -1;
 static int32_t s_expect;      /* the lock left after our last write; another value is the game's own lock */
 static int32_t s_held;        /* vblanks of this hold */
 static int32_t s_plain;       /* of these, in a row without a scripted camera */
@@ -63,7 +63,7 @@ static void read_lock(struct CPUState* cpu, uint32_t address) {
     if (s_ours && lock != s_expect) s_ours = 0; /* the game set its own lock meanwhile */
 
     const int bars = (int32_t)psx_mod_read_word(BARS) > 0;
-    if (!(s_env >= 0 ? s_env : s_on) || !bars) {
+    if (s_env == 0 || !bars) {
         let_go(obj);
         s_held = s_plain = s_letting_go = s_freed = s_skippable = 0;
         return;
@@ -112,25 +112,19 @@ static void read_lock(struct CPUState* cpu, uint32_t address) {
     s_passes++;
 }
 
-static void activate(void) {
-    char v[8];
-    s_on = psx_mod_current_option_value("hold", v, sizeof v) ? strcmp(v, "false") != 0 : 1;
-}
-
 /* Debug server: mod_cmd sm_cutscene "" (state and counters), for test runs. */
 static int command(const char* args, char* reply, int cap) {
     (void)args;
     return snprintf(reply, (size_t)cap,
-                    "{\"on\":%d,\"env\":%d,\"ours\":%d,\"held\":%d,\"freed\":%d,\"holds\":%llu,\"passes\":%llu,"
+                    "{\"env\":%d,\"ours\":%d,\"held\":%d,\"freed\":%d,\"holds\":%llu,\"passes\":%llu,"
                     "\"skips\":%llu,\"releases\":%llu}",
-                    s_on, s_env, s_ours, s_held, s_freed, (unsigned long long)s_holds, (unsigned long long)s_passes,
+                    s_env, s_ours, s_held, s_freed, (unsigned long long)s_holds, (unsigned long long)s_passes,
                     (unsigned long long)s_skips, (unsigned long long)s_releases) < cap ? 0 : -1;
 }
 
 PSX_MOD_CONSTRUCTOR(sm_register_cutscene) {
     const char* e = getenv("SM_CUTSCENE_LOCK");
     s_env = e && *e ? (e[0] != '0') : -1;
-    (void)psx_mod_register_activation_plugin(ID, activate);
     (void)psx_mod_register_command("sm_cutscene", command);
     (void)psx_mod_register_instruction_plugin(ID, READ_LOCK, LW_V1_F38_S0, read_lock);
 }
