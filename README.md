@@ -39,8 +39,8 @@ and controls stay as they were.
 - **Smooth animation changes**: with Smooth 60 fps, Spider-Man and most characters move from one animation into the
   next (idle, walk, fight, crawl, swing) over a tenth of a second instead of snapping to it. Only the picture changes;
   speed, timing and hits stay the game's.
-- **No control during cutscenes**: you get control of Spider-Man when an in-game cutscene is over or you skip it (X).
-  The PS1 game gives it back a moment early in some cutscenes.
+- **No control during cutscenes**: Spider-Man cannot move while an in-game cutscene is running. You get control back
+  when the scene is over or skipped (X).
 
 Always on:
 

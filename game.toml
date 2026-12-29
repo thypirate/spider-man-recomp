@@ -69,6 +69,8 @@ mod_instruction_sites = ["0x8005A308", "0x800359A0", "0x80036104", "0x80036338",
 window_title = "SpiderMan Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# Hidden mod features stay always on and are not shown on the Mods page.
+hide_hidden_mod_features = true
 # The game waits for each vblank in a loop with no stores (0x8005E748, back edge 0x8005E760: reload the vblank count
 # gp+0xC74, compare, branch). At Smooth 60 fps the 4x CPU gate makes every vblank a long wait, which the host ran pass
 # by pass: about a quarter of the game thread. Idle skip jumps the clock over whole passes of it, stopping before the

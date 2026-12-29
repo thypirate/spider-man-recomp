@@ -44,8 +44,7 @@ The first release.
   ceiling, the camera stays in the room. `SM_CAMERA=0` gives the original.
 - **Smooth animation changes.** At Smooth 60 fps, Spider-Man and most characters move from one animation into the next
   over a tenth of a second instead of snapping to it. Only the picture changes. `SM_BLEND=0` gives the original.
-- **No control during cutscenes.** Spider-Man can be moved again when an in-game cutscene is over or skipped (X). The
-  PS1 game gives control back a moment early in some cutscenes. `SM_CUTSCENE_LOCK=0` gives the original.
+- **No control during cutscenes.** Spider-Man cannot move while an in-game cutscene is running. It always stays on.
 - **In-game menu.** F10, Ctrl+L, or Select + L3 on a controller opens a full menu
   in the game's own style: a wheel with hooked arms on purple scanlines, drawn for this port in coarse pixels.
   Five pages: Display (fullscreen, window size, scanlines, smoothing, dithering), Graphics (renderer, internal
