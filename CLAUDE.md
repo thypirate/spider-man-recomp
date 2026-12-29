@@ -20,14 +20,13 @@ their hook sites, byte patterns and addresses do not. The layout is PSXRecomp's 
 config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `main`, and
 `recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `master`.
 
-Status (2026-12-24): the game builds and runs natively on Windows. All 34 levels and the 18 training stages load
-and run from savestates (full playthrough test under way); the 30 code modules are compiled ahead of time. Merged features: Smooth Motion (60 fps),
-widescreen up to 12:5, full-width movies, full models for distant characters, right-stick camera, analog pad by
-default, console-accurate
-XA resampling, and two options off by default: Steady Geometry (PGXP; the build uses the PGXP flavour; with the option
-on, 60 fps needs a fast CPU) and View Distance (fog start 1.5x farther).
-No release yet: the build kit tooling is in (Windows kit tested from the disc); the Linux and macOS kit check and the
-owner's full playtest come first. Next steps: `plan.md` (local) and the newest entries in `scratchpad.md` (local).
+Status (2026-12-29): v0.1.0 is the first release (build kits only). The game builds and runs natively on Windows.
+All 34 levels and 18 training stages load and run; all 30 code modules are compiled ahead of time. On by default:
+Smooth Motion (60 fps), widescreen up to 12:5, full-width movies, filled cutscenes, full distant models, the right-stick
+camera, smooth animation changes, analog pad, left-stick menus, no control during cutscenes and console-accurate XA
+resampling. Off by default: Steady Geometry (PGXP; Light is the first mode, Full needs a fast CPU at 60 fps) and View
+Distance (fog 1.5x farther). Linux and macOS kits are test-built only: nobody has built from a disc or played there.
+Next steps: `plan.md` (local) and the newest entries in `scratchpad.md` (local).
 
 ## Disc facts
 

@@ -1,62 +1,59 @@
 # Spider-Man Recompiled
+
+![The recompiled port in widescreen: Spider-Man on a rooftop in the Venom chase](assets/sm-rooftop-chase.jpg)
+
 Static recompilation of **Spider-Man** (PlayStation, USA, SLUS-00875) built on
 [psxrecomp](https://github.com/mstan/psxrecomp), using the fork
 [thypirate/psxrecomp](https://github.com/thypirate/psxrecomp) for this game's fixes.
 
-> [!WARNING]
-> **Work in progress.** This is an unofficial port and there is no release yet. The game builds and runs on
-> Windows; it is being playtested before the first release. You need your own copy of the game, which is not
-> included. A BIOS dump of your own console is recommended; without one the free OpenBIOS is used.
+> [!NOTE]
+> Unofficial port. **The game is playable.** You need your own copy of the game, which is not included. A BIOS dump of
+> your own console is recommended; without one the free OpenBIOS is used.
 
 # Status
 
 - **Disc**: USA (SLUS-00875), one data track. Music and speech are XA audio on the data track. The build checks the
   data track's checksum and refuses other versions.
-- **Game code**: the boot program and the 30 code modules the game loads from `CD.WAD` (enemies, bosses, level
-  scripts, training) are all recompiled to native code.
-- **Levels**: all 34 levels and the 18 training stages load and run on Windows; a full playthrough test is under
-  way.
-- **Next**: the build kits for Windows, Linux and macOS are ready for testing; a full playtest comes before the first
-  release.
+- **Game code**: the boot program and all 30 code modules in `CD.WAD` are recompiled to native code.
+- **Levels**: all 34 levels and 18 training stages load and run on Windows.
+- **Linux and macOS**: build kits exist, but nobody has built or played the game there yet.
 
 # Features
 
-On by default, on the launcher's Mods page, where it can be switched back to the original. The levels, characters
-and controls stay as they were.
+On by default. Each one can be switched back to the original on the launcher's Mods page. The levels, characters and
+controls stay as they were.
 
-- **Smooth 60 fps**: the levels update every vblank, 60 times a second instead of 30. Spider-Man, enemies, effects and
-  the camera keep their original speed. Menus and movies run as on the PS1.
-- **Widescreen**: it fits your screen, from 4:3 up to ultrawide (21:9) monitors, or stays at 16:9. The levels show
-  more at the sides and the HUD stays in place. Menus and loading screens stay 4:3, with black or filled side bars.
-- **Cutscene bars**: "Filled" keeps the original framing and fills widescreen cutscenes. "Black bars (original)" keeps
+- **Smooth 60 fps**: levels update 60 times a second instead of 30. Spider-Man, enemies, effects and the camera keep
+  their original speed; menus and movies run as on the PS1.
+- **Widescreen**: the picture fits your screen, from 4:3 up to ultrawide (21:9), or stays at 16:9. Levels show more at
+  the sides and the HUD stays in place. The pause and game-over screens fill the width; other menus and loading
+  screens stay 4:3, with black or filled side bars.
+- **Cutscene bars**: "Filled" fills widescreen cutscenes and keeps the original framing. "Black bars (original)" keeps
   the PS1 bars.
-- **Full-width movies**: the letterboxed movies are enlarged to the sides of a wide screen and can lose a thin
-  strip at the top and bottom. Pictures that fill the 4:3 screen, like the Activision logo, keep their size.
-- **Full models at a distance**: characters far from the camera keep the model they have up close; on the PS1 they
-  switched to simpler models and changed shape as they came closer. What the original leaves out at a distance stays
-  out.
-- **Right-stick camera**: the right stick, which the game never used, turns the camera around Spider-Man and
-  looks up and down (up and down can be inverted or switched off); let go and the game's own follow camera carries
-  on. Boss fights and scripted cameras keep the game's camera.
-- **Smooth animation changes**: with Smooth 60 fps, Spider-Man and most characters move from one animation into the
-  next (idle, walk, fight, crawl, swing) over a tenth of a second instead of snapping to it. Only the picture changes;
-  speed, timing and hits stay the game's.
+- **Full-width movies**: at 16:9 the letterboxed movies reach both sides and lose a thin strip at the top and bottom. On
+  ultrawide screens they keep side bars. Pictures that fill the 4:3 screen, like the Activision logo, keep their size.
+- **Full models at a distance**: distant characters keep the model they have up close, so they no longer change
+  shape as they come closer.
+- **Right-stick camera**: the right stick turns the camera and looks up and down (up and down can be inverted or
+  switched off). Let go and the game's own camera carries on. Boss fights and scripted cameras keep the game's camera.
+- **Smooth animation changes**: on Smooth 60 fps, Spider-Man and most characters blend between animations over a tenth
+  of a second instead of snapping. Gameplay, timing and hits do not change.
 
 Always on:
 
-- **No control during cutscenes**: Spider-Man cannot move while an in-game cutscene is running. You get control back
-  when the scene is over or skipped (X).
+- **No control during cutscenes**: Spider-Man cannot move during in-game cutscenes. Control returns when the scene ends
+  or is skipped with X.
 - **Analog pad**: the game switches the pad to analog itself, as on the console; the Analog button still works. With
   several pads connected, the one you press a button on takes over.
-- **Left-stick menus**: the left stick moves through the menus like the D-pad.
+- **Left-stick menus**: the left stick moves through menus like the D-pad.
 - **Console-accurate XA audio**: music and speech are resampled the way the PlayStation does it.
 
 Off by default:
 
-- **Steady Geometry** (PGXP): walls, floors and characters no longer wobble. "Light" does that at a small cost in
-  speed. "Full" also keeps textures from bending; it is heavy and needs a fast CPU to hold Smooth 60 fps.
-- **View distance** (Farther, 1.5x): the fog starts farther away, so the levels show more far buildings; the fog
-  keeps its colour and fade. It costs a little speed in the busiest roof levels.
+- **Steady Geometry** (PGXP): walls, floors and characters no longer wobble. "Light", its default mode, costs little
+  speed. "Full" also keeps textures from bending, but needs a fast CPU to hold Smooth 60 fps.
+- **View distance** (Farther, 1.5x): the fog starts farther away, so the levels show more. It keeps its colour and
+  fade, and costs a little speed in the busiest roof levels.
 
 |           |                              |
 | --------- | ---------------------------- |
@@ -74,9 +71,27 @@ You need:
 - **Your own copy of Spider-Man** (PlayStation, USA, SLUS-00875), dumped as BIN + CUE.
 - **Recommended: an SCPH-1001 BIOS** dumped from your own console. Without one, the bundled
   [OpenBIOS](https://github.com/grumpycoders/pcsx-redux) (a free PS1 BIOS) is used.
+- Windows 10 or later (64-bit) and about 3 GB of free disk space. Linux and macOS kits exist but have not been played.
 
-There is no release yet. Releases will be **build kits**, not the game: the source plus a launcher that builds the
+Get the newest **build kit** from the [Releases](../../releases) page (on Windows,
+`SpiderMan-vX.Y.Z-windows-x64-build-kit.zip`). A kit is not the game: it is the source plus a launcher that builds the
 game on your computer from your own disc. A kit holds no game code, disc data or Sony BIOS.
+
+1. Extract the kit to a short folder, such as `C:\SpiderMan`.
+2. Double-click **`SpiderMan.exe`**. The first time, it downloads the build tools (about 200 MB, with their own Python).
+3. Press **Browse Disc** and pick your disc's `.cue` file. A BIOS is optional.
+4. Press **Generate & rebuild**. It checks the disc, builds the game in a few minutes and starts it.
+5. Double-click `SpiderMan.exe` to play again.
+
+A disc that is not the expected dump stops the build and changes nothing. `Build_From_Disc.cmd` does the same build from a
+console window. `BUILD_FROM_DISC.txt` contains the full Windows, Linux and macOS steps.
+
+# Report a bug
+
+Found a bug? [Open a bug report](https://github.com/thypirate/spider-man-recomp/issues/new?template=bug_report.yml).
+The form asks for the kit version, your system, your settings and where in the game it happened. A screenshot, a short
+video or a save state helps most. For a crash or freeze, also attach `psx_last_run_report.json` from the kit folder or
+its `build-release` folder. It holds folder paths, so replace your user name in it first.
 
 # Build from source
 

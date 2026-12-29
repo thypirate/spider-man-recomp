@@ -1,74 +1,82 @@
 Spider-Man Recompiled - Windows x64 (needs Windows 10 or later)
 
-1. Double-click SpiderMan_Recompiled.exe (or, in the build kit's folder,
-   SpiderMan.exe, which starts it). The launcher opens.
-2. The disc is found by itself: the build keeps a copy in the kit's disc
-   folder. If the launcher asks for it, choose your disc's CUE, with its BIN
-   file next to it. To use your own SCPH1001.BIN instead of the bundled
-   OpenBIOS, choose it under Settings > General > BIOS.
-3. Press Play. Your choices are saved; next time just press Play.
+1. Double-click SpiderMan_Recompiled.exe, or SpiderMan.exe in the kit folder.
+   The launcher opens.
+2. The build keeps a copy of the disc in the kit's disc folder. If the
+   launcher asks for it, choose the CUE with its BIN beside it. To use
+   SCPH1001.BIN instead of bundled OpenBIOS, choose it under
+   Settings > General > BIOS.
+3. Press Play. Choices are saved; next time, press Play again.
 
-The defaults are the recommended setup: 60 fps, 16:9, full-width movies, full
-models for distant characters and the analog pad, in a window. Change anything
-in the launcher before you press Play; settings apply on the next launch.
+The defaults are the recommended setup: 60 fps, widescreen fitted to the
+screen, full-width movies, filled cutscenes, full distant models, the
+right-stick camera and the analog pad. Change settings before you press Play;
+they apply on the next launch.
 
 Settings (in the launcher)
 
   Settings > Display
     Renderer             OpenGL (default, recommended)
     Fullscreen           off by default
-    Internal resolution  4x by default; pick the highest that still runs
-                         smoothly
+    Internal resolution  4x by default; use the highest setting that stays
+                         smooth
     Texture filtering, Dithering, Scanlines and others are optional.
 
   Mods
     Smooth Motion > Frame rate
-                         Smooth 60 fps (default) or Original 30 fps. The
-                         levels update every vblank; Spider-Man, enemies,
+                         Smooth 60 fps (default) or Original 30 fps.
+                         Levels update every vblank. Spider-Man, enemies,
                          effects and the camera keep their original speed.
                          Menus and movies run as on the PS1.
     Widescreen > Aspect ratio
-                         16:9 (default), 4:3 (original) or Fit to window (up
-                         to 21:9). The levels show more at the sides; menus
+                         Fit to screen (default, up to 21:9), 16:9 or 4:3
+                         (original). Levels show more at the sides. Menus
                          and loading screens stay 4:3.
     Widescreen > Side bars on 4:3 screens
-                         Black (original), or a dimmed copy of the picture's
-                         edges: Mirror or Repeat.
+                         Black (original), Mirror or Repeat. Mirror and
+                         Repeat show a dimmed copy of the picture's edges.
     Widescreen > Movies in widescreen
-                         Full width (default) enlarges the letterboxed movies
-                         to the width of the screen; they can lose a thin
-                         strip at the top and bottom. Original size keeps
-                         them as on the PS1.
-    Distant Characters   On (default): characters far away keep their full
-                         model, so they no longer change shape as they come
-                         closer. Off gives the original.
-    View Distance        Original (default) keeps the PS1's fog. Farther
-                         (1.5x) shows more of the levels, costs speed, and
+                         Full width (default) enlarges letterboxed movies.
+                         At 16:9 they lose a thin strip at the top and
+                         bottom; ultrawide screens keep side bars.
+                         Original size keeps the PS1 size.
+    Cutscene Bars        Filled (default) fills wide cutscenes.
+                         Black bars (original) keeps the bars.
+    Smooth Animation Changes
+                         On (default): characters blend between animations
+                         instead of snapping. Needs Smooth 60 fps.
+                         Off gives the original.
+    Right-Stick Camera   On (default): the right stick turns the camera
+                         and looks up and down (can be inverted or off).
+                         Off gives the original.
+    Distant Characters   On (default): distant characters keep their full
+                         model and do not change shape as they approach.
+                         Off gives the original.
+    View Distance        Original (default) keeps the PS1 fog. Farther
+                         (1.5x) shows more of the level. It costs speed;
                          dark places such as the sewers lose some gloom.
-    Steady Geometry      Off by default. On: walls, floors and characters do
-                         not wobble. Light costs little speed. Full also
-                         keeps textures straight, but it is heavy: at
-                         Smooth 60 fps it needs a fast CPU to hold 60.
+    Steady Geometry      Off by default. Light costs little speed and
+                         removes wobble. Full also straightens textures but
+                         is heavy: Smooth 60 fps then needs a fast CPU.
 
-  To go back to the defaults, delete settings.toml and mods\state.toml next to
-  the exe.
+  To restore the defaults, delete settings.toml and mods\state.toml
+  beside the exe.
 
-Gamepad: the game switches the pad to analog itself, as on the console; the
-Analog button still works. With several pads connected, the one you press a
-button on takes over.
+The game switches the pad to analog itself, as on the console; the Analog
+button still works. With several pads, the one you press a button on takes over.
+The left stick also moves through menus.
 
-To change the buttons, choose Keyboard or your gamepad under Player 1 > Input,
-then open Configure.
+Under Player 1 > Input, choose Keyboard or your gamepad, then Configure
+to change buttons.
 
-In game: F10 opens the game menu. F7 (or Select + R1 on the gamepad) opens the
-save states. F shows the frame rate. Ctrl+F switches fullscreen. Change the keys
-on the launcher's Hotkeys page.
+In game: F10 opens the game menu. F7, or Select + R1 on the gamepad,
+opens save states. F shows frame rate. Ctrl+F toggles fullscreen. Change
+hotkeys on the launcher's Hotkeys page.
 
-Cover art: none is included. To show your own in the launcher, put a PNG, JPG
-or TGA image in artwork\SLUS-00875\ next to the exe. A file with "front" in its
-name is shown first.
+No cover art is included. To add art, put a PNG, JPG or TGA in
+artwork\SLUS-00875\ beside the exe. A file with "front" in its name
+is shown first.
 
-Updating: memory card saves always carry over to a new build. Save states only
-load in the exact build that made them, so save to the memory card before you
-update. Copy settings.toml and the mods folder's state.toml to keep your
-settings.
+Updating: memory card saves carry over to a new build. Save states load
+only in the build that made them, so save to the memory card before
+updating. Copy settings.toml and mods\state.toml to keep settings.
