@@ -17,7 +17,7 @@ launcher.
   a console. Builds with the Vulkan renderer now follow the dithering setting there too; OpenGL draws the same picture
   as before.
 
-## [0.1.0] - 2026-12-29
+## [0.1.0] - 2026-12-30
 
 The first release.
 
