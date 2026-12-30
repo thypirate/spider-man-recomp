@@ -13,9 +13,12 @@ launcher.
 
 ### Changed
 
-- **Framework updated to PSXRecomp 12a19be4.** Reading the disc right after the game pauses it now takes as long as on
+- **Framework updated to PSXRecomp b0ffcf29.** Reading the disc right after the game pauses it now takes as long as on
   a console. Builds with the Vulkan renderer now follow the dithering setting there too; OpenGL draws the same picture
   as before.
+  With the free OpenBIOS, numbers in a game's data files that are followed by
+  letters are now read correctly. **Save states made with OpenBIOS in an older build no longer load**; memory cards
+  keep working, and save states made with your own BIOS are not affected by this change.
 
 ## [0.1.0] - 2026-12-30
 
