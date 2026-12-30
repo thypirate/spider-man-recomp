@@ -189,15 +189,24 @@ rm -f "${STAGE}"/psxrecomp/runtime/tests/fixtures/memcards/*.mcd \
       "${STAGE}"/psxrecomp/runtime/tests/fixtures/memcards/*.mcr \
       "${STAGE}"/psxrecomp/runtime/tests/test_card_synth.mcd \
       "${STAGE}"/psxrecomp/runtime/tests/test_dir/card1.mcd
-# Not read by the kit's build or by the game, and the largest such files in the kit (about 8 MB compressed):
-# - recomp-ui's PS2 controller photograph. A PSX build stages only the psx console art (runtime.cmake: CONSOLE psx);
-#   the ps2 manifest entry is checked only by recomp-ui's standalone BUILD_TESTING suite
-#   (tests/asset_manifest_test.cmake), which the kit never configures. Its NOTICE.txt stays.
+# Not read by the kit's build or by the game:
+# - the controller art of the other consoles in recomp-ui (removed with the pictures below). A PSX build stages only
+#   the psx console art (runtime.cmake: CONSOLE psx); the other entries are checked only by recomp-ui's standalone
+#   BUILD_TESTING suite (tests/asset_manifest_test.cmake), which the kit never configures. The NOTICE files stay.
 # - the test suites of two vendored libraries: ELFIO is header-only and never configured, and fmt adds test/ only
 #   under FMT_TEST, which is off when fmt is a subproject (recompiler/CMakeLists.txt: add_subdirectory(lib/fmt)).
 # The framework-side alternative is export-ignore in psxrecomp's and recomp-ui's .gitattributes.
-rm -f "${STAGE}/recomp-ui/assets/consoles/ps2/img/pad_ps2.png"
 rm -rf "${STAGE}/psxrecomp/recompiler/lib/ELFIO/tests" "${STAGE}/psxrecomp/recompiler/lib/fmt/test"
+# Pictures the build and the game never read, as in port-common/kit/package_source_kit.sh: the README screenshot, the
+# other games' screenshots in the framework's docs, and the controller art of other consoles.
+rm -rf "${STAGE}/psxrecomp/docs/assets" "${STAGE}/recomp-ui/docs/assets"
+find "${STAGE}/assets" -maxdepth 1 -type f ! -name 'psxrecomp.*' \
+  \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) -delete
+find "${STAGE}/psxrecomp" -type f -name 'raid-discord.png' -delete
+for console in "${STAGE}"/recomp-ui/assets/consoles/*/; do
+  [[ "$(basename "${console}")" == psx || ! -d "${console}img" ]] && continue
+  find "${console}img" -type f \( -iname '*.tga' -o -iname '*.png' -o -iname '*.jpg' \) -delete
+done
 
 # --- Vendored dependency archives (verified against psxrecomp/third_party/deps.manifest). ---
 if [[ "${VENDOR}" == 1 ]]; then
@@ -304,16 +313,9 @@ printf '%s\n' "${VERSION}" > "${STAGE}/VERSION"
 } > "${STAGE}/KIT_MANIFEST.txt"
 
 # --- Gate 2: the staged tree, whatever produced it. ---
-STAGED_BAD="$(cd "${STAGE}" && find . -type f | sed 's|^\./||' | grep -iE \
-  '^(generated|disc|bios|saves|evidence|analysis|prepared_disc|gameplay-recording)/|\.(cue|iso|img|chd|ccd|sub|mcd|mcr|car|mp4)$|(^|/)SCPH[^/]*\.(bin|c|h)$|(^|/)SCPH[0-9]*_(full|dispatch)[^/]*\.c$|_full_[0-9]+\.c$|(^|/)overlays_static[^/]*\.c$' \
-  | grep -vxE 'bios/(openbios\.bin|OpenBIOS\.LICENSE)' || true)"
-# The setup launcher's OpenBIOS copy (bios/) is the only bios/ content allowed at the kit root.
-STAGED_BIN="$(cd "${STAGE}" && find . -type f -iname '*.bin' | sed 's|^\./||' | grep -vxE '(psxrecomp/)?bios/openbios\.bin' || true)"
-if [[ -n "${STAGED_BAD}${STAGED_BIN}" ]]; then
-  die "refusing to package: staged kit holds disc/BIOS/card/generated content:
-${STAGED_BAD}
-${STAGED_BIN}"
-fi
+# The shared rules (port-common): no disc, BIOS, save, generated or private content, and no picture, sound or video that
+# is not on its allow list.
+bash "${ROOT}/scripts/check_release_assets.sh" --stage "${STAGE}" || die "staged kit failed the release checks"
 for f in LICENSE LICENSE-PolyForm.md psxrecomp/LICENSE psxrecomp/PERMISSIONS.md; do
   [[ -f "${STAGE}/${f}" ]] || die "staged kit is incomplete: no ${f}"
 done

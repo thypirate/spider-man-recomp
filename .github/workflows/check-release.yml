@@ -27,7 +27,10 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-          sparse-checkout: scripts
+
+      # scripts/check_release_assets.sh runs the shared rules from it.
+      - name: Shared kit check
+        run: git submodule update --init port-common
 
       - name: Download assets
         env:
