@@ -34,21 +34,7 @@ On by default. Each one can be switched back to the original on the launcher's M
 - **Smooth animation changes**: at 60 fps, Spider-Man and most characters blend between animations instead of snapping.
   Gameplay and timing do not change.
 
-Always on:
 
-- **No control during cutscenes**: Spider-Man cannot move during in-game cutscenes. X or the scene's end restores
-  control.
-- **Analog pad**: the game switches the pad to analog itself. With several pads, the one you press a button on takes
-  over.
-- **Left-stick menus**: the left stick moves through menus like the D-pad.
-- **Console-accurate XA audio**: music and speech are resampled the way the PlayStation does it.
-
-Off by default:
-
-- **Steady Geometry** (PGXP): walls, floors and characters no longer wobble. "Light", its default mode, costs little
-  speed; "Full" also keeps textures from bending, but needs a fast CPU.
-- **View distance** (Farther, 1.5x): the fog starts farther away, so the levels show more. It costs a little speed in
-  the busiest roof levels.
 
 |           |                              |
 | --------- | ---------------------------- |
