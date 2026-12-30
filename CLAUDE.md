@@ -100,12 +100,9 @@ build-win/SpiderMan_Recompiled.exe
 ## Beetle PSX reference
 
 `psx-beetle` (Beetle PSX standalone with the framework's hook patches) runs the same disc with the same JSON debug
-protocol. Set up 2026-12-20 from the Circuit Breakers recipe, built in `psxrecomp/runtime/build-win-beetle`:
-`libretro/beetle-psx-libretro` at 5759277b plus the
-framework's 7 `psxrecomp/docs/beetle_*.patch` hooks, applied in the order of `psxrecomp/docs/beetle-linux.md`, in
-`analysis/oracle/beetle-psx-src` (gitignored), with `psxrecomp/beetle-psx` as a junction to it. Remove that junction
-with `rmdir` before deleting the checkout around it, or the delete goes through it. Beetle picks its BIOS by filename:
-copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS without a message.
+protocol. `port-common/docs/BEETLE_ON_WINDOWS.md` says how to build and run it, muted and without a window. This port's
+values: `--disc "disc/Spider-Man (USA).cue"` and a free port from 4900-4999.
+Its source copy is `analysis/oracle/beetle-psx-src` (set up 2026-12-20); never build into another port's copy.
 
 ## Layout
 
@@ -133,7 +130,8 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `sm.enhancement.cutscene-control`, `sm.enhancement.cutscene-bars`, `sm.enhancement.menu-stick`). Cutscene control and
   the menu stick are hidden and always on; the other packages are shown on the launcher's Mods page.
 - `aot/overlays.json`: the ahead-of-time list for the `CD.WAD` code modules.
-- `VERSION`, `CHANGELOG.md`, `docs/RELEASING.md`: versions, kit build and release steps (ported from Circuit Breakers).
+- `VERSION`, `CHANGELOG.md`, `docs/RELEASING.md`: versions, and what this port does differently from the
+  shared release guide, `port-common/docs/RELEASING.md`.
   `VERSION` is the only version source; a release is a `chore: release X.Y.Z` commit. `packaging/kit/`,
   `packaging/windows/`, `recomplauncher.json`: what a player gets. `scripts/`: `build_setup_host.sh`,
   `package_source_kit.sh`, `build_kit_cache.sh` and `check_release_assets.sh` (the kits), `smoke_boot.py` (boot test;
@@ -145,8 +143,9 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `scripts/build_kit_cache.sh`, the CI compile check in `release.yml` and the setup launcher's wizard
   (`codegen_setup.c`'s `rebuild_cmake_options_file`) all pass it to `psxrecomp_cli.py rebuild --cmake-options-file`.
   `scripts/check_kit_options.py` fails when a path's effective options drift; run it after touching any of them.
-- `port-common/` (submodule, `thypirate/psx-port-common`, MIT, branch `main`): tools shared by the ports, here the
-  boot smoke test and the exe audit.
+- `port-common/` (submodule, `thypirate/psx-port-common`, MIT, branch `main`): code, tools and
+  guides shared by the ports, here the CMake setup steps, the in-game menu's drawing, the boot smoke test, the exe audit
+  and the release and Beetle guides.
 
 ## Rules
 
