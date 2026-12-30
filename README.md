@@ -122,7 +122,7 @@ first.
 ```text
 spider-man-recomp/
 ├── game.toml, game_options.toml   title config: disc identity, video defaults, options
-├── symbols.toml, psx_symbols.h    names of identified game routines and addresses
+├── symbols.toml                   names of identified game routines and addresses
 ├── seeds/, codegen_setup.*        recompiler inputs (function entry points)
 ├── catalog_identity.json, disc_probe.json, .recomp.json   disc identity from the scaffold's probe
 ├── src/                           this game's hooks: 60 fps (sm_rate.c), widescreen and movies (sm_widescreen.c),
@@ -133,9 +133,10 @@ spider-man-recomp/
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon and the README picture
-├── packaging/                     release recipe and player instructions
+├── packaging/                     kit scripts and player instructions
 ├── scripts/                       packaging scripts
-├── tools/                         icon drawing, symbol sync
+├── docs/                          RELEASING.md (how a release is made), TESTING.md (test variables)
+├── tools/                         icon drawing
 ├── psxrecomp/                     the framework (submodule: thypirate/psxrecomp fork)
 ├── recomp-ui/                     the launcher (submodule: thypirate/recomp-ui fork)
 └── VERSION                        base version

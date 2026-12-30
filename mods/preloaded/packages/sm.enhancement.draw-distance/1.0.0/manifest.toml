@@ -3,7 +3,7 @@ id = "sm.enhancement.draw-distance"
 version = "1.0.0"
 name = "View Distance"
 author = "spider-man-recomp"
-description = "Moves the fog farther away so the levels show more. The fog keeps its colour and fade; the original distance is the default. SM_VIEW_DISTANCE=original or 1_5 overrides the option for a test run."
+description = "Moves the fog farther away so the levels show more. The fog keeps its colour and fade; the original distance is the default."
 resolver = "declarative"
 save_compatibility = "shared"
 

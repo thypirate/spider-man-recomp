@@ -138,8 +138,7 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `packaging/windows/`, `recomplauncher.json`: what a player gets. `scripts/`: `build_setup_host.sh`,
   `package_source_kit.sh`, `build_kit_cache.sh` and `check_release_assets.sh` (the kits), `smoke_boot.py` (boot test;
   the test itself is `port-common/tools/smoke_boot.py`), `port-common/tools/audit_exe.py` (no disc bytes in the exe).
-  `.github/workflows/`: `release.yml`, `check-release.yml`. The scaffold's `package_release.sh`,
-  `package_prebuilt_release.sh`, `packaging/release*` and `packaging/linux/` make prebuilt packages: not used.
+  `.github/workflows/`: `release.yml`, `check-release.yml`.
 - The kit's build flavor (the cmake options of every player build) is in one file, `packaging/kit/cmake_options.txt`:
   the development build's values, so a kit plays like `build-win/`, plus link-time optimisation on Windows (faster,
   same behaviour; measured 2026-12-24). `Build_From_Disc.cmd`, `build_from_disc.sh`,
@@ -148,8 +147,6 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `scripts/check_kit_options.py` fails when a path's effective options drift; run it after touching any of them.
 - `port-common/` (submodule, `thypirate/psx-port-common`, MIT, branch `main`): tools shared by the ports, here the
   boot smoke test and the exe audit.
-- `framework_pins.txt`: a record of the submodule commits. Refresh it after every bump
-  (`psxrecomp/tools/ci/record_pins.sh`).
 
 ## Rules
 
@@ -190,5 +187,5 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   `../_circuit-breakers-recomp` (newest release tooling), `../_porsche-challenge-recomp`, `../_syphon-filter-1-recomp`,
   `../_syphon-filter-2-recomp` and `../_syphon-filter-3-recomp/syphon-filter-3-recomp`. Port the approach, then find
   every hook site in this game from its own code.
-- Bump a submodule deliberately, record why in `scratchpad.md`, and refresh `framework_pins.txt`.
+- Bump a submodule deliberately and record why in `scratchpad.md`. The submodule pointers are the record of the commits.
 - Python that reads disc data runs with `-I`; extractor output goes in `analysis/`, never next to scripts.

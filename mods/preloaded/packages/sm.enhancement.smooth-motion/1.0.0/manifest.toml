@@ -3,7 +3,7 @@ id = "sm.enhancement.smooth-motion"
 version = "1.0.0"
 name = "Smooth Motion"
 author = "spider-man-recomp"
-description = "Runs the game's update every vblank (60 fps) instead of every other one (30 fps) in the levels. Spider-Man, enemies, effects and the camera keep their original speed; menus and movies run as on the PS1. SM_RATE=30 or 60 overrides the choice for a test run."
+description = "Runs the game's update every vblank (60 fps) instead of every other one (30 fps) in the levels. Spider-Man, enemies, effects and the camera keep their original speed; menus and movies run as on the PS1."
 resolver = "declarative"
 save_compatibility = "shared"
 

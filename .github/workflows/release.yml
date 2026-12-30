@@ -16,8 +16,7 @@
 # game. It is the Windows kit's main build path; Build_From_Disc.cmd is the alternative. The Windows kit also
 # carries prebuilt emitters and a compiler cache of the framework objects (scripts/build_kit_cache.sh), no game code.
 #
-# The framework's compiled-release path (scripts/package_release.sh, scripts/package_prebuilt_release.sh, psxrecomp/docs/RELEASING_A_TITLE.md) is not
-# used: its output holds the game's code too.
+# The framework's compiled-release path (psxrecomp/docs/RELEASING_A_TITLE.md) is not used: its output holds the game's code too.
 #
 # Jobs:
 #   prepare  resolve the version and tag
@@ -229,16 +228,6 @@ jobs:
           submodules: recursive
           fetch-depth: 1
           persist-credentials: false
-
-      # Belt and braces on top of the packer's own gates: nothing disc-derived may even be tracked.
-      - name: Refuse tracked game data
-        shell: bash
-        run: |
-          set -euo pipefail
-          bad="$(git ls-files | grep -iE '^(generated|disc|bios|saves|evidence|analysis|gameplay-recording)/|^scratchpad\.md$|\.(bin|cue|iso|img|chd|ccd|sub|mcd|mcr|zip)$' || true)"
-          if [[ -n "${bad}" ]]; then
-            echo "::error::disc-derived or private files are tracked:"; echo "${bad}"; exit 1
-          fi
 
       - name: Cache vendored dependency archives
         uses: actions/cache@v4

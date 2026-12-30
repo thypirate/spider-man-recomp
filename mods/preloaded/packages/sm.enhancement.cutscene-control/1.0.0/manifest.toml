@@ -3,7 +3,7 @@ id = "sm.enhancement.cutscene-control"
 version = "1.0.0"
 name = "Cutscene Control"
 author = "spider-man-recomp"
-description = "Spider-Man cannot be moved while an in-game cutscene runs. SM_CUTSCENE_LOCK=0 or 1 overrides the lock for a test run."
+description = "Spider-Man cannot be moved while an in-game cutscene runs."
 resolver = "declarative"
 save_compatibility = "shared"
 
