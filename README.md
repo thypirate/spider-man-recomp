@@ -132,10 +132,10 @@ spider-man-recomp/
 │                                  left-stick menus (sm_menu_stick.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
-├── assets/                        the app icon
+├── assets/                        the app icon and the README picture
 ├── packaging/                     release recipe and player instructions
 ├── scripts/                       packaging scripts
-├── tools/                         symbol sync
+├── tools/                         icon drawing, symbol sync
 ├── psxrecomp/                     the framework (submodule: thypirate/psxrecomp fork)
 ├── recomp-ui/                     the launcher (submodule: thypirate/recomp-ui fork)
 └── VERSION                        base version
