@@ -170,10 +170,9 @@ copy SCPH-1001 as `analysis/oracle/bios/scph5501.bin`, or it boots OpenBIOS with
   README or kits; the app icon is our own drawing.
 - **Branches and commits.** Every fix, feature or chore gets its own new branch from `main`. Commit only after the user
   has tested and OK'd the change; push and open PRs only when asked (push the fork first when the submodule pointer
-  moved). Subjects `feat: …`, `fix: …`, `chore: …`; the body says why and gives the evidence. The repo's local git
-  config commits as "Ricardo Barros" with the GitHub noreply email. PRs are merged with merge commits; afterwards,
-  offer to delete the branch.
-- **Remote.** GitHub `thypirate/spider-man-recomp`, private until the first release. Non-commercial use only: players
+  moved). Subjects `feat: …`, `fix: …`, `chore: …`; the body says why and gives the evidence. Commits use the
+  GitHub noreply email. PRs are merged with merge commits; afterwards, offer to delete the branch.
+- **Remote.** GitHub `thypirate/spider-man-recomp`, public since v0.1.0 (2026-12-30). Non-commercial use only: players
   bring their own disc and BIOS. Releases are build kits only.
 
 ## Conventions
