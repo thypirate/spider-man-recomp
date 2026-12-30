@@ -29,7 +29,9 @@ player's machine.
 This port does not use the shared kit pipeline (`port-common/kit/`) yet. Its `scripts/build_setup_host.sh`,
 `package_source_kit.sh`, `build_kit_cache.sh`, `check_release_assets.sh` and `check_kit_options.py`, its player scripts
 in `packaging/kit/`, and `.github/workflows/release.yml` and `check-release.yml` are its own copies. The commands and
-their options are the ones in the guide. A change to the pipeline is made here, not in `port-common`.
+their options are the ones in the guide. A change to the pipeline is made here, not in `port-common`. One part is shared:
+`check_release_assets.sh` runs the rules in `port-common/kit/check_release_assets.py`, on the staged kit and on the
+finished archives, so its picture allow list is the same as in the other ports.
 
 The kit's flavor is `packaging/kit/cmake_options.txt`, which the setup launcher's wizard, both player scripts, the kit
 cache and CI pass to `rebuild --cmake-options-file`. Its game-facing values are the development build's (`CLAUDE.md`,
