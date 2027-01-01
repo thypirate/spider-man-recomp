@@ -1,0 +1,39 @@
+format_version = 5
+id = "sm.enhancement.response"
+version = "1.0.0"
+name = "Quick Controls"
+author = "spider-man-recomp"
+description = "Spider-Man turns and aims sooner after you move the stick."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00875"
+
+[[feature]]
+id = "response"
+name = "Quick Controls"
+description = "How soon Spider-Man turns and aims after you move the stick."
+group = "Gameplay"
+default_enabled = true
+
+[[option]]
+feature = "response"
+id = "mode"
+label = "Turning and aiming"
+description = "Quick turns him about one and a half times as fast, and the aim with L1 reaches full speed sooner. Original keeps the PlayStation timing."
+group = "Gameplay"
+type = "choice"
+default = "quick"
+
+[[option.choice]]
+value = "quick"
+label = "Quick (default)"
+
+[[option.choice]]
+value = "original"
+label = "Original"
+
+[[plugin]]
+feature = "response"
+id = "sm.response"

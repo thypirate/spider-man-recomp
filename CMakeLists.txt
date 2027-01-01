@@ -49,6 +49,7 @@ psxrecomp_add_game_runtime(psx-runtime
     # Our own feature code, one file per package in mods/preloaded/packages/.
     EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_rate.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_widescreen.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_geometry.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_detail.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_distance.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_camera.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_blend.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_cutscene.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_bars.c"
                    "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_menu_stick.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_response.c"
                    "${CMAKE_CURRENT_SOURCE_DIR}/src/sm_game_menu.c"
 )
 

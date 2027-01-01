@@ -23,10 +23,15 @@ static const char *const k_off_on[] = {"Off", "On"};
 static const char *const k_false_true[] = {"false", "true"};
 static const char *const k_distance[] = {"Original", "Farther"};
 static const char *const k_fog[] = {"original", "1_5"};
+static const char *const k_response[] = {"Original", "Quick"};
+static const char *const k_response_values[] = {"original", "quick"};
 static const RecompUiPsxMenuRow k_game_rows[] = {
     {.page = "Game", .label = "Camera stick", .help = "Turn the camera around the hero with the right stick.",
      .choices = k_off_on, .choice_count = 2, .package = "sm.enhancement.camera", .feature = "camera",
      .option = "right_stick", .values = k_false_true},
+    {.page = "Game", .label = "Turning and aiming", .help = "Quick reacts sooner. Original is the PlayStation timing.",
+     .choices = k_response, .choice_count = 2, .package = "sm.enhancement.response", .feature = "response",
+     .option = "mode", .values = k_response_values},
     {.page = "Game", .label = "View distance", .help = "How far the city is drawn.",
      .choices = k_distance, .choice_count = 2, .package = "sm.enhancement.draw-distance", .feature = "draw-distance",
      .option = "view_distance", .values = k_fog},

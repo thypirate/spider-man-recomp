@@ -23,8 +23,8 @@ config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp
 Status (2026-12-30): latest release v0.1.1 (`CHANGELOG.md`); v0.1.0 was the first (build kits only). The game builds and runs natively on Windows.
 All 34 levels and 18 training stages load and run; all 30 code modules are compiled ahead of time. On by default:
 Smooth Motion (60 fps), widescreen up to 12:5, full-width movies, filled cutscenes, full distant models, the right-stick
-camera, smooth animation changes, analog pad, left-stick menus, no control during cutscenes and console-accurate XA
-resampling. Off by default: Steady Geometry (PGXP; Light is the first mode, Full needs a fast CPU at 60 fps) and View
+camera, quick controls, smooth animation changes, analog pad, left-stick menus, no control during cutscenes and
+console-accurate XA resampling. Off by default: Steady Geometry (PGXP; Light is the first mode, Full needs a fast CPU at 60 fps) and View
 Distance (fog 1.5x farther). Linux and macOS kits are test-built only: nobody has built from a disc or played there.
 Next steps: `plan.md` (local) and the newest entries in `scratchpad.md` (local).
 
@@ -88,7 +88,8 @@ build-win/SpiderMan_Recompiled.exe
   `SM_VIEW_DISTANCE=original|1_5`, `SM_CAMERA=0|1` (right-stick camera),
   `SM_CAMERA_Y=normal|inverted|off` (its up and down), `SM_BLEND=0|1` (smooth animation changes; 2 to 30 also sets the
   length in vblanks), `SM_CUTSCENE_LOCK=0|1` (test aid for cutscene control; the lock is always on),
-  `SM_CUTSCENE_BARS=original|filled` (black bars of in-game cutscenes), `SM_MENU_STICK=0|1` (left-stick menus).
+  `SM_CUTSCENE_BARS=original|filled` (black bars of in-game cutscenes), `SM_MENU_STICK=0|1` (left-stick menus),
+  `SM_RESPONSE=0|1` (Quick Controls). `PSX_VSYNC=1` turns VSync on (`[video] vsync` is off).
 - Savestates: `--memcard-dir <folder>` plus `PSX_LOAD_SLOT=<slot>` (12 slots per folder). A save from another
   framework savestate layout or build flavour is refused and the game boots normally: check that the load succeeded
   before trusting a measurement. The local library of every level, training stage and menu is in
@@ -120,14 +121,17 @@ Its source copy is `analysis/oracle/beetle-psx-src` (set up 2026-12-20); never b
   (full models for distant characters), `sm_distance.c` (View Distance: fog start and far plane reads),
   `sm_camera.c` (right-stick camera: turns the follow camera's stored yaw and pitch), `sm_blend.c` (smooth
   animation changes: blends the drawn pose when a character's animation changes), `sm_cutscene.c`
-  (renews the game's input lock while the cutscene bars are up), `sm_bars.c` (cutscenes without the black bars) and
-  `sm_menu_stick.c` (left-stick menus: maps the stick to the general menu's held bytes and the main-menu pad data).
+  (renews the game's input lock while the cutscene bars are up), `sm_bars.c` (cutscenes without the black bars),
+  `sm_menu_stick.c` (left-stick menus: maps the stick to the general menu's held bytes and the main-menu pad data) and
+  `sm_response.c` (Quick Controls: a turn that follows the stick takes 7 vblanks instead of 10, and the L1 aim builds up
+  one and a half times as fast).
   The functions
   and instructions they hook are listed in `game.toml`, with why.
 - `mods/preloaded/packages/`: option packages, one per feature (`sm.enhancement.smooth-motion`,
   `sm.enhancement.widescreen`, `sm.enhancement.geometry`, `sm.enhancement.distant-detail`,
   `sm.enhancement.draw-distance`, `sm.enhancement.camera`, `sm.enhancement.animation-blend`,
-  `sm.enhancement.cutscene-control`, `sm.enhancement.cutscene-bars`, `sm.enhancement.menu-stick`). Cutscene control and
+  `sm.enhancement.cutscene-control`, `sm.enhancement.cutscene-bars`, `sm.enhancement.menu-stick`,
+  `sm.enhancement.response`). Cutscene control and
   the menu stick are hidden and always on; the other packages are shown on the launcher's Mods page.
 - `aot/overlays.json`: the ahead-of-time list for the `CD.WAD` code modules.
 - `VERSION`, `CHANGELOG.md`, `docs/RELEASING.md`: versions, and what this port does differently from the
