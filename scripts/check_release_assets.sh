@@ -16,7 +16,7 @@ CHECK="$(cd "$(dirname "$0")/.." && pwd)/port-common/kit/check_release_assets.py
 [[ -f "${CHECK}" ]] || { echo "::error::no ${CHECK} (git submodule update --init port-common)" >&2; exit 1; }
 for py in python3 python py; do
   if "${py}" -I -B -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null; then
-    exec "${py}" -I -B "${CHECK}" "${MODE}" "${DIR}" SpiderMan_Recompiled SpiderMan.exe
+    exec "${py}" -I -B "${CHECK}" "${MODE}" "${DIR}" SpiderMan_Recompiled SpiderMan.exe .decompbuddy.json
   fi
 done
 echo "::error::the kit check needs Python 3.9+" >&2
