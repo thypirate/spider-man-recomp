@@ -17,6 +17,9 @@ launcher.
   reaches its full speed about one and a half times as soon. The full aiming speed is the same. Attacks, zips, cutscenes
   and turns in the air keep their timing. On by default; "Original" under Mods > Quick Controls, or "Turning and aiming"
   on the Game page of the in-game menu (F10), brings back the PlayStation timing.
+- **Cleaner movies.** Movies are now scaled with the Enhanced filter: it softens the compression blocks and smooths the
+  colour edges. No AI is used, and the levels look the same as before. OpenGL only. For the original pixels, set Movie
+  filtering to Nearest in the launcher under Display > Image filtering.
 
 ### Fixed
 
