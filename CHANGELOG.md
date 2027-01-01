@@ -11,21 +11,23 @@ launcher.
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Added
 
-- **Quick Controls.** Spider-Man turns about 1.4 times as fast when you move the stick or the D-pad, and the L1 aim
-  reaches its full speed about one and a half times as soon. The full aiming speed is the same. Attacks, zips, cutscenes
-  and turns in the air keep their timing. On by default; "Original" under Mods > Quick Controls, or "Turning and aiming"
-  on the Game page of the in-game menu (F10), brings back the PlayStation timing.
+- **Quick Controls.** Spider-Man turns about 1.4 times as fast with the stick or D-pad. The L1 aim reaches full speed
+  about one and a half times as soon, but its full speed is unchanged. Attacks, zips, cutscenes and turns in the air
+  keep their timing. On by default. "Original" brings back the PlayStation timing: Mods > Quick Controls in the
+  launcher, or "Turning and aiming" on the Game page of the in-game menu (F10).
 - **Cleaner movies.** Movies are now scaled with the Enhanced filter: it softens the compression blocks and smooths the
   colour edges. No AI is used, and the levels look the same as before. OpenGL only. For the original pixels, set Movie
   filtering to Nearest in the launcher under Display > Image filtering.
 
 ### Fixed
 
-- **Buttons and sticks no longer reach the screen late because of VSync.** VSync is now off by default. With it on,
+- **Buttons and sticks no longer reach the screen late because of VSync.** VSync is now off by default. With VSync on,
   finished pictures waited in a queue for the display. The game still runs at 60 fps. If the picture tears, turn VSync
-  on in the launcher under Settings > Display. A VSync setting you have already saved in the launcher stays as it is.
+  on under Settings > Display in the launcher. A VSync setting you have already saved stays as it is.
 - **Vulkan: changing the aspect ratio during play can no longer hang the game** or upset the graphics driver. After a
   serious graphics error, the picture now stops while the game keeps running, instead of a crash. Only builds made with
   the Vulkan SDK installed have the Vulkan renderer. OpenGL, the default, never had this fault.
