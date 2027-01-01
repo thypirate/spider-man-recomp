@@ -18,6 +18,8 @@ Settings (in the launcher)
   Settings > Display
     Renderer             OpenGL (default, recommended)
     Fullscreen           off by default
+    VSync                off by default, so that the controls respond sooner.
+                         If the picture tears, turn it on.
     Internal resolution  4x by default; use the highest setting that stays
                          smooth
     Texture filtering, Dithering, Scanlines and others are optional.

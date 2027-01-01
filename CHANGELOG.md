@@ -13,6 +13,9 @@ launcher.
 
 ### Fixed
 
+- **Buttons and sticks no longer reach the screen late because of VSync.** VSync is now off by default. With it on, finished
+  pictures waited in a queue for the display. The game still runs at 60 fps. If the picture tears, turn VSync on in the
+  launcher under Settings > Display. A VSync setting you have already saved in the launcher stays as it is.
 - **Vulkan: changing the aspect ratio during play can no longer hang the game** or upset the graphics driver. After a
   serious graphics error, the picture now stops while the game keeps running, instead of a crash. Only builds made with
   the Vulkan SDK installed have the Vulkan renderer. OpenGL, the default, never had this fault.

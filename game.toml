@@ -100,6 +100,10 @@ depth24_trailing_margin = 0
 # sm.enhancement.geometry (src/sm_geometry.c) is the switch, so no [video] geometry keys here.
 pgxp_mod_only = true
 pgxp_depth_buffer = false
+# Smooth Motion shows a new picture in every vblank. With vsync on, finished pictures wait in a queue for the display, and
+# the controls feel late. Off: no queue, and the runtime's own clock keeps 60 Hz. Cost: possible tearing. Without a value
+# here the launcher saves "on". PSX_VSYNC=1 turns it on for one run.
+vsync = "off"
 
 # Widescreen (sm.enhancement.widescreen picks the aspect): the levels are 3D gameplay drawn through the GTE.
 [widescreen]
