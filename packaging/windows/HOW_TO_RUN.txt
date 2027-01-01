@@ -10,14 +10,16 @@ Spider-Man Recompiled - Windows x64 (needs Windows 10 or later)
 
 The defaults are the recommended setup: 60 fps, widescreen fitted to the
 screen, full-width movies, filled cutscenes, full distant models, the
-right-stick camera and the analog pad. Change settings before you press Play;
-they apply on the next launch.
+right-stick camera, quick controls and the analog pad. Change settings before
+you press Play; they apply on the next launch.
 
 Settings (in the launcher)
 
   Settings > Display
     Renderer             OpenGL (default, recommended)
     Fullscreen           off by default
+    VSync                off by default, so that the controls respond sooner.
+                         If the picture tears, turn it on.
     Internal resolution  4x by default; use the highest setting that stays
                          smooth
     Texture filtering, Dithering, Scanlines and others are optional.
@@ -49,6 +51,10 @@ Settings (in the launcher)
     Right-Stick Camera   On (default): the right stick turns the camera
                          and looks up and down (can be inverted or off).
                          Off gives the original.
+    Quick Controls > Turning and aiming
+                         Quick (default): he turns about 1.4 times as fast
+                         and the L1 aim reaches full speed sooner.
+                         Original keeps the PS1 timing.
     Distant Characters   On (default): distant characters keep their full
                          model and do not change shape as they approach.
                          Off gives the original.

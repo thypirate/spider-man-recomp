@@ -31,6 +31,8 @@ On by default. Each one can be switched back to the original on the launcher's M
 - **Full models at a distance**: distant characters no longer change shape as they come closer.
 - **Right-stick camera**: turns the camera and looks up and down (can be inverted or switched off). Boss fights and
   scripted cameras keep the game's camera.
+- **Quick Controls**: Spider-Man turns about 1.4 times as fast, and the L1 aim reaches full speed sooner. "Original"
+  keeps the PS1 timing.
 - **Smooth animation changes**: at 60 fps, Spider-Man and most characters blend between animations instead of snapping.
   Gameplay and timing do not change.
 
@@ -110,7 +112,7 @@ spider-man-recomp/
 │                                  steady geometry (sm_geometry.c), full distant models (sm_detail.c),
 │                                  view distance (sm_distance.c), right-stick camera (sm_camera.c),
 │                                  no control during cutscenes (sm_cutscene.c), cutscene bars (sm_bars.c),
-│                                  left-stick menus (sm_menu_stick.c)
+│                                  left-stick menus (sm_menu_stick.c), quick controls (sm_response.c)
 ├── aot/                           ahead-of-time list for the code modules in CD.WAD
 ├── mods/preloaded/                option packages, one per feature (Mods page in the launcher)
 ├── assets/                        the app icon and the README picture
