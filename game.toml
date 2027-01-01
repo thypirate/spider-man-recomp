@@ -93,6 +93,10 @@ guest_cycle_scale_batch = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# Movies and other MDEC pictures: smooth the 8x8 compression blocks, rebuild the colour edges, then scale. Presentation
+# only, OpenGL only; the levels are not touched. Launcher: Display > Image filtering > Movie filtering. For one run:
+# PSX_FMV_FILTER=nearest (the original pixels).
+fmv_filter = "enhanced"
 # The movies, logos and title picture fill their last 8 columns with picture. The runtime blanks them by default (a guard
 # for other games' movies), which left a black strip at the right edge of every movie and of the title, also at
 # 4:3 (CGI intro: picture to x 1096 of 1120 at 1280x720; with 0, to 1119).

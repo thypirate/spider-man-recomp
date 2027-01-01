@@ -28,6 +28,8 @@ On by default. Each one can be switched back to the original on the launcher's M
   the PS1 bars.
 - **Full-width movies**: at 16:9, letterboxed movies reach both sides and lose a thin strip at the top and bottom.
   Ultrawide screens keep side bars, and full 4:3 pictures keep their size.
+- **Cleaner movies**: a filter softens the compression blocks and smooths the colour edges. This option is not on the
+  Mods page: in the launcher, go to Display > Image filtering and set Movie filtering to Nearest for the original pixels.
 - **Full models at a distance**: distant characters no longer change shape as they come closer.
 - **Right-stick camera**: turns the camera and looks up and down (can be inverted or switched off). Boss fights and
   scripted cameras keep the game's camera.
