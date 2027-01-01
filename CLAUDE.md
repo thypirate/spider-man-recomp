@@ -20,7 +20,7 @@ their hook sites, byte patterns and addresses do not. The layout is PSXRecomp's 
 config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp`, branch `main`, and
 `recomp-ui/` (the launcher) on the fork `thypirate/recomp-ui`, branch `master`.
 
-Status (2026-12-30): latest release v0.1.1 (`CHANGELOG.md`); v0.1.0 was the first (build kits only). The game builds and runs natively on Windows.
+Status (2027-01-01): latest release v0.2.0 (`CHANGELOG.md`); v0.1.0 was the first (build kits only). The game builds and runs natively on Windows.
 All 34 levels and 18 training stages load and run; all 30 code modules are compiled ahead of time. On by default:
 Smooth Motion (60 fps), widescreen up to 12:5, full-width movies, filled cutscenes, full distant models, the right-stick
 camera, quick controls, smooth animation changes, analog pad, left-stick menus, no control during cutscenes and
