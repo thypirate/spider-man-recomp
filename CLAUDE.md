@@ -22,11 +22,13 @@ config at the root, `psxrecomp/` as a submodule on the fork `thypirate/psxrecomp
 
 Status (2027-01-01): latest release v0.2.0 (`CHANGELOG.md`); v0.1.0 was the first (build kits only). The game builds and runs natively on Windows.
 All 34 levels and 18 training stages load and run; all 30 code modules are compiled ahead of time. On by default:
-Smooth Motion (60 fps), widescreen up to 12:5, full-width movies, filled cutscenes, full distant models, the right-stick
-camera, quick controls, smooth animation changes, analog pad, left-stick menus, no control during cutscenes and
-console-accurate XA resampling. Off by default: Steady Geometry (PGXP; Light is the first mode, Full needs a fast CPU at 60 fps) and View
-Distance (fog 1.5x farther). Linux and macOS kits are test-built only: nobody has built from a disc or played there.
-Next steps: `plan.md` (local) and the newest entries in `scratchpad.md` (local).
+Smooth Motion (60 fps), widescreen up to 12:5, full-width movies, the Enhanced movie filter (OpenGL only), filled
+cutscenes, full distant models, the right-stick camera, quick controls, smooth animation changes, analog pad,
+left-stick menus, no control during cutscenes and console-accurate XA resampling. Off by default: Steady Geometry
+(PGXP; Light is the first mode, Full needs a fast CPU at 60 fps) and View Distance (fog 1.5x farther). Linux and macOS
+kits are test-built only: nobody has built from a disc or played there.
+On `main`, not released yet: the launcher's notice of a new version (`update_repo` in `game.toml`).
+Next steps: `plan.md` (local) and the "Session handoff" in `scratchpad.md` (local).
 
 ## Disc facts
 
@@ -178,7 +180,7 @@ Its source copy is `analysis/oracle/beetle-psx-src` (set up 2026-12-20); never b
 ## Conventions
 
 - `scratchpad.md` (local) is the running log: baseline facts, findings, decisions, open questions, and a "Session
-  handoff" at the end. `plan.md` (local) holds the phases and the next steps. Read both first; update both after every
+  handoff" at the top. `plan.md` (local) holds the phases and the next steps. Read both first; update both after every
   change or decision.
 - **Agent skills.** Load `ps1-recomp` before PSXRecomp work. It is a copy from `thypirate/psx-recomp-skills` in
   `.claude/skills/` and `.agents/skills/` (gitignored). Re-copy it after each skills release. A new worktree doesn't get
