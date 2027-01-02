@@ -37,6 +37,9 @@ On by default. Each one can be switched back to the original on the launcher's M
   keeps the PS1 timing.
 - **Smooth animation changes**: at 60 fps, Spider-Man and most characters blend between animations instead of snapping.
   Gameplay and timing do not change.
+- **Notice of a new version** in the launcher. The launcher tells you when a new version is out. It asks GitHub at most
+  once a day and downloads nothing. GitHub sees your internet address, as with every visit. You can turn it
+  off under Settings, General.
 
 
 
