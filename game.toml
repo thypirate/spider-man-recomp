@@ -114,6 +114,10 @@ vsync = "off"
 [widescreen]
 gte_game_mode = true
 
+[launcher]
+# Where the launcher looks for a newer release, at most once a day. The player can turn it off.
+update_repo = "thypirate/spider-man-recomp"
+
 [controller]
 # Analog, not locked: the game switches a DualShock to analog itself (pad routine 0x8006B514 calls libpad's
 # set-main-mode 0x8008AF20 with analog, unlocked, once it finds a digital pad) and reads the left stick for movement
